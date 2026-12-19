@@ -1,0 +1,37 @@
+{
+  "toolkit": "Z9 Firmware Toolkit",
+  "version": "1.0.0",
+  "generated": "2026-12-19",
+  "base": {
+    "filename": "Z_9_0532.bin",
+    "model": "Nikon Z9",
+    "firmware": "C5.32",
+    "size": 101846611,
+    "sha256": "2f13e75d38cd5b65da5b1f21a7828bc8a65ab17dc4c1b435b040ee62d2ed1d81"
+  },
+  "modes": {
+    "stable": {
+      "label": "稳定版 FINAL35",
+      "patch": "final35_stable.patch.gz",
+      "patch_size": 8963165,
+      "patch_sha256": "7c7804e57bfb16bec99b47b8abfd55ebe33728abf27b6a5999b729a60fc2df72",
+      "output_size": 101846611,
+      "output_sha256": "d4db760c7bb625fadbe06952b614380f720d4049b3b57b96ce0309d9f1a275d3",
+      "output_eg_sha256": "9cfbd759cccdb1fa5a0505790c04bf89e3afaca8c17f48032e96645700c3eeb4",
+      "real_camera_verified": "partial (sibling FINAL34 confirmed no freeze entering Video file type page; FINAL35 not yet reported)",
+      "description": "ProRes LT/Proxy + H.265 五档 + Log 三档（非持久化）+ AF 优化模型等"
+    },
+    "experimental": {
+      "label": "实验版 FINAL38（未真机验证）",
+      "patch": "final38_experimental.patch.gz",
+      "patch_size": 8963927,
+      "patch_sha256": "616806b01e8ee79374745ffdaf27e5b6ba25b4a2ebeec28ed7601345573faa28",
+      "output_size": 101846611,
+      "output_sha256": "0b90858664207ca70aa23c05fccf75d30dbc7855bf2018044cac7c6d760d753c",
+      "output_eg_sha256": "aa6a8afb02e258486d5ea550c9f75478a15f030a3344a223280d5b3f1decfe80",
+      "real_camera_verified": "no",
+      "description": "FINAL35 + HN35 缓冲满续拍 + HN48 Detection 60/s（门控）"
+    }
+  },
+  "no_firmware_included": true
+}

@@ -1,6 +1,6 @@
 {
   "toolkit": "Z9 Firmware Toolkit",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "generated": "2026-12-22",
   "base": {
     "filename": "Z_9_0532.bin",
@@ -51,5 +51,12 @@
       "description": "FINAL35 + HN35 缓冲满续拍 + HN48 Detection 60/s（门控）"
     }
   },
-  "no_firmware_included": true
+  "no_firmware_included": true,
+  "bundled_official_firmware": {
+    "path": "official/Z_9_0532.bin",
+    "included_in_full_package": true,
+    "included_in_git_repo": false,
+    "sha256": "2f13e75d38cd5b65da5b1f21a7828bc8a65ab17dc4c1b435b040ee62d2ed1d81",
+    "note": "Full release zip includes official Nikon Z9 C5.32 firmware; git repository and patch-only zip do not."
+  }
 }

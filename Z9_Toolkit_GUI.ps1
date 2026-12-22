@@ -52,9 +52,9 @@ function New-Label {
 
 $lblTitle = New-Label -Text 'Z9 Firmware Toolkit' -X 30 -Y 18 -W 600 -H 42 -Font $fontTitle -Color $cText
 $form.Controls.Add($lblTitle)
-$lblSub1 = New-Label -Text '用户自备官方 Nikon Z9 C5.32 固件 · 只应用差异补丁（不含原厂固件）' -X 32 -Y 64 -W 830 -H 24 -Font $fontSub -Color $cMuted
+$lblSub1 = New-Label -Text 'Nikon Z9 C5.32 功能打包工具 · 应用差异补丁（完整便携包内含官方固件）' -X 32 -Y 64 -W 830 -H 24 -Font $fontSub -Color $cMuted
 $form.Controls.Add($lblSub1)
-$lblSub2 = New-Label -Text '本工具不包含、不分发尼康固件。请从尼康官网获取 Z_9_0532.bin（5.32）。' -X 32 -Y 88 -W 830 -H 22 -Font $fontSub -Color $cMuted
+$lblSub2 = New-Label -Text '官方固件版权归尼康所有；纯补丁包/源码不含固件，请自备 Z_9_0532.bin（5.32）。' -X 32 -Y 88 -W 830 -H 22 -Font $fontSub -Color $cMuted
 $form.Controls.Add($lblSub2)
 
 # Card 1
@@ -154,7 +154,7 @@ $btnOpen.Size = New-Object System.Drawing.Size(150, 32)
 $btnOpen.Font = $fontBody
 $btnOpen.Enabled = $false
 $form.Controls.Add($btnOpen)
-$lblFooter = New-Label -Text '本工具不分发原厂固件 · 刷机有风险，请保留官方固件用于回退' -X 210 -Y 660 -W 660 -H 28 -Font $fontSmall -Color $cMuted
+$lblFooter = New-Label -Text '官方固件版权归尼康 · 刷机有风险，请保留官方固件用于回退' -X 210 -Y 660 -W 660 -H 28 -Font $fontSmall -Color $cMuted
 $form.Controls.Add($lblFooter)
 
 function Set-Status {
@@ -180,6 +180,7 @@ function Check-Base {
         $lblBaseStatus.Text = ('✓ 官方固件校验通过  SHA-256 ' + $sha.Substring(0, 16) + '…  (' + (Get-Item -LiteralPath $p).Length.ToString('N0') + ' B)')
         $lblBaseStatus.ForeColor = $cGreen
         $btnBuild.Enabled = -not $script:building
+        Set-Status '官方固件已就绪，点击「生成并校验」。' $cGreen
         return $true
     } catch {
         $script:baseOk = $false
@@ -187,6 +188,7 @@ function Check-Base {
         $lblBaseStatus.Text = ('✗ ' + $_.Exception.Message)
         $lblBaseStatus.ForeColor = $cRed
         $btnBuild.Enabled = $false
+        Set-Status '请先选择官方固件。' $cMuted
         return $false
     }
 }
@@ -298,5 +300,11 @@ Enable-Drop -Control $panel2
 Enable-Drop -Control $txtPath
 Enable-Drop -Control $lblSub1
 Enable-Drop -Control $lblSub2
+
+$bundledOfficial = Join-Path $root 'official\Z_9_0532.bin'
+if (Test-Path -LiteralPath $bundledOfficial -PathType Leaf) {
+    $txtPath.Text = $bundledOfficial
+    [void](Check-Base)
+}
 
 [void]$form.ShowDialog()

@@ -15,7 +15,7 @@ from z9patch import MODES, OFFICIAL_SHA256, PatchError, build
 
 def main() -> int:
     ap = argparse.ArgumentParser(description="Z9 Firmware Toolkit (CLI)")
-    ap.add_argument("official", nargs="?", help="官方 Z9 C5.32 固件 Z_9_0532.bin")
+    ap.add_argument("official", nargs="?", help="官方 Z9 C5.32 固件 Z_9_0532.bin；省略时自动使用 official/Z_9_0532.bin")
     ap.add_argument("--mode", choices=sorted(MODES), default="final34", help="要生成的版本")
     ap.add_argument("--out", default=str(Path("out") / "Z_9_0532.bin"), help="输出文件")
     ap.add_argument("--list", action="store_true", help="列出可用版本")
@@ -27,7 +27,12 @@ def main() -> int:
             print(f"             {info['description']}")
         return 0
     if not args.official:
-        ap.error("需要提供官方 Z_9_0532.bin 路径")
+        bundled = Path(__file__).resolve().parent / "official" / "Z_9_0532.bin"
+        if bundled.is_file():
+            args.official = str(bundled)
+            print(f" - 使用内置官方固件: {bundled}")
+        else:
+            ap.error("需要提供官方 Z_9_0532.bin 路径（或把官方固件放到 official/Z_9_0532.bin）")
 
     try:
         result = build(args.official, args.mode, args.out, progress=lambda m: print(" -", m))

@@ -4,7 +4,7 @@
 
 > 非尼康官方项目，与 Nikon 无关联。刷机有变砖风险；请仅在理解风险、并准备好官方固件回退的前提下自用。
 
-当前工具版本：**v1.1.0（2026-12-22）**。本版把真正上过机的 **FINAL34**、**FINAL27_AF** 也加入了补丁模式；仍然不打包任何固件二进制。
+当前工具版本：**v1.2.0（2026-12-22）**。本版把真正上过机的 **FINAL34**、**FINAL27_AF** 加入补丁模式，并在 Release 提供包含官方 C5.32 固件的完整便携包（`official/Z_9_0532.bin`）；仓库源码和补丁包本身仍不含固件。
 
 ---
 
@@ -16,7 +16,7 @@
 | 大小 | 101,846,611 字节 |
 | SHA-256 | `2f13e75d38cd5b65da5b1f21a7828bc8a65ab17dc4c1b435b040ee62d2ed1d81` |
 
-请从尼康官网/官方渠道获取。工具会先校验大小与 SHA-256；不匹配会直接拒绝，不写入任何文件。
+从 v1.2.0 起，Release 的 `z9-toolkit-v1.2.0-with-official.zip` 完整便携包已内含官方 `Z_9_0532.bin`（位于 `official\Z_9_0532.bin`），GUI/CLI 会自动识别并校验；仓库本身、`z9-toolkit-v1.2.0.zip` 补丁包和旧版 v1.1.0 不含固件。工具会先校验大小与 SHA-256；不匹配会直接拒绝，不写入任何文件。
 
 ## 可生成的版本
 
@@ -54,9 +54,9 @@
 
 ## 使用方法（Windows，无需 Python）
 
-1. 解压/克隆本仓库。
+1. 解压完整便携包（内含 `official\Z_9_0532.bin`）或补丁包/克隆本仓库。
 2. 双击 `run_gui.bat`（调用系统自带 Windows PowerShell + WinForms，界面与常见打包工具类似）。
-3. 「选择原厂固件…」选择官方 `Z_9_0532.bin`，界面自动校验 SHA-256。
+3. 完整便携包会自动填入并校验内置官方固件；若使用补丁包，点击「选择原厂固件…」选择官方 `Z_9_0532.bin`，界面自动校验 SHA-256。
 4. 选择版本（默认「真机验证版 FINAL34（最后上机的版本）」；另有 FINAL27_AF、离线候选 FINAL35、实验版 FINAL38）。
 5. 点击「生成并校验」；输出在 `out\Z_9_0532.bin`，界面显示输出 SHA-256。
 
@@ -83,7 +83,7 @@ python build.py Z_9_0532.bin --mode experimental --out out/Z_9_0532.bin
 python build.py --list
 ```
 
-Python 图形界面（需要 tkinter）：`python gui.py`。
+Python 图形界面（需要 tkinter）：`python gui.py`。若当前目录存在 `official/Z_9_0532.bin`，CLI 和两种 GUI 都会自动填入并校验，无需再手选。
 
 ## 刷机提示
 
@@ -92,7 +92,13 @@ Python 图形界面（需要 tkinter）：`python gui.py`。
 3. **保留官方 Z_9_0532.bin**（以及可用的旧版稳定固件）用于回退。
 4. 刷机文件名必须是 `Z_9_0532.bin`。
 
-## 校验与测试记录（2026-12-22，工具 v1.1.0）
+## Release 资产（v1.2.0）
+
+- `z9-toolkit-v1.2.0.zip`：工具 + 补丁，**不含官方固件**。
+- `z9-toolkit-v1.2.0-with-official.zip`：工具 + 补丁 + `official/Z_9_0532.bin`（官方 Nikon Z9 C5.32），开箱即用。
+- `Z_9_0532.bin`：单独提供的官方 Nikon Z9 C5.32 固件（SHA-256 见上），仅供刷机配套/回退使用；版权归尼康，请遵守尼康软件许可。
+
+## 校验与测试记录（2026-12-22，工具 v1.2.0）
 
 - 官方 5.32 基线 SHA-256 校验：通过。
 - 补丁由官方镜像与目标镜像逐字节 diff 生成，只保存变化字节（不保存原厂旧字节）：
@@ -100,7 +106,8 @@ Python 图形界面（需要 tkinter）：`python gui.py`。
   - `final27_af`：758 个差异区间，8,965,249 字节新数据，补丁 8,965,268 B，sha256 `ca6bb71c4327c91bcaa7e131b1d991e83d0b7c4757525e3ef9cb257167a2c19a`。
   - `stable`：752 个差异区间，8,963,428 字节新数据，补丁 8,963,165 B，sha256 `7c7804e57bfb16bec99b47b8abfd55ebe33728abf27b6a5999b729a60fc2df72`。
   - `experimental`：758 个差异区间，8,964,180 字节新数据，补丁 8,963,927 B，sha256 `616806b01e8ee79374745ffdaf27e5b6ba25b4a2ebeec28ed7601345573faa28`。
-- 输出校验：Python CLI 与 Windows PowerShell 核心函数（`tools/z9patch.ps1`）四条路径均生成字节完全一致的输出，SHA-256 与上表一致；输出大小均为 101,846,611 B。
+- 输出校验：Python CLI 与 Windows PowerShell 核心函数（`tools/z9patch.ps1`）对四种模式均生成字节完全一致的输出，SHA-256 与上表一致；输出大小均为 101,846,611 B。
+- 内置固件自动识别：完整便携包目录内含 `official/Z_9_0532.bin` 时，`build.py` 省略官方路径参数会自动使用它；两种 GUI 启动时自动填入并通过 SHA-256 校验。
 - 结构/签名：`verify_image` 对 FINAL34 / FINAL35 / FINAL38 均 PASS（41 处校验、25 分支落点、3 处 `Ver.05.32.00`、header SHA-1 正确）；FINAL27_AF 为此前真机验证镜像。
 - 真机状态：
   - FINAL27_AF：真机确认五类 AF 5/5、Log 三档曲线/色域有样本、C15/C30 RAW 预拍可用；新增视频格式选中会回滚。
@@ -133,6 +140,7 @@ patches/final27_af.patch.gz
 patches/final35_stable.patch.gz
 patches/final38_experimental.patch.gz
 patches/manifest.json    版本、补丁、输出哈希清单
+official/Z_9_0532.bin   官方 C5.32 固件（仅完整便携包内含，仓库不存放）
 docs/                    交付说明与状态文档
 ```
 

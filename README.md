@@ -20,10 +20,12 @@
 
 | 模式 | 名称 | 输出 SHA-256 | 说明 |
 |---|---|---|---|
-| `stable` | **FINAL35（推荐）** | `d4db760c7bb625fadbe06952b614380f720d4049b3b57b96ce0309d9f1a275d3` | 当前稳定线；离线 qemu 回归通过；文件类型页在 FINAL34 已真机确认不卡，FINAL35 仅增加选中行高亮修正 |
+| `stable` | **FINAL35（qemu 稳定线；真机待反馈）** | `d4db760c7bb625fadbe06952b614380f720d4049b3b57b96ce0309d9f1a275d3` | 当前稳定线；离线 qemu 回归通过；文件类型页在 FINAL34 已真机确认不卡，FINAL35 仅增加选中行高亮修正（FINAL35 本身未真机验证） |
 | `experimental` | **FINAL38（未真机验证）** | `0b90858664207ca70aa23c05fccf75d30dbc7855bf2018044cac7c6d760d753c` | FINAL35 + HN35 缓冲满续拍 + HN48 Detection 60/s（带门控）；实验性，有崩溃/异常风险 |
 
 两个输出大小均为 101,846,611 字节，版本号显示 `Ver.05.32.00`。
+
+> **开发进度与真机验证状态（2026-12-22）**：[docs/PROGRESS_2026-12-22.md](docs/PROGRESS_2026-12-22.md) 逐项标注「真机已验证 / 仅 qemu / 仅静态 / 未做」。摘要：FINAL35、FINAL36、FINAL37、FINAL38 均未收到真机反馈；最后真机反馈在 FINAL34（VFT 页不卡，但选 LT 后高亮回到 HQ）；真机验证最充分的是 FINAL27_AF。
 
 ### 稳定版 FINAL35 包含什么
 

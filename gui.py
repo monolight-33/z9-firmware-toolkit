@@ -24,8 +24,8 @@ class App(tk.Tk):
     def __init__(self):
         super().__init__()
         self.title("Z9 Firmware Toolkit")
-        self.geometry("860x660")
-        self.minsize(860, 660)
+        self.geometry("860x740")
+        self.minsize(860, 740)
         self.configure(bg="#f4f6f8")
         self.base_path: str | None = None
         self.base_ok = False
@@ -77,37 +77,33 @@ class App(tk.Tk):
 
         # Card 2
         card2 = ttk.Frame(self, style="Card.TFrame")
-        card2.place(x=32, y=308, width=796, height=188)
+        card2.place(x=32, y=308, width=796, height=244)
         ttk.Label(card2, text="2   选择要生成的版本", style="Step.TLabel").place(x=20, y=14)
-        self.mode_var = tk.StringVar(value="stable")
-        ttk.Radiobutton(
-            card2, text="稳定版 FINAL35（推荐）", variable=self.mode_var, value="stable",
-            command=self.update_mode, style="Body.TLabel",
-        ).place(x=22, y=48)
-        self.desc_stable = ttk.Label(
-            card2, text=MODES["stable"]["description"], style="Small.TLabel", wraplength=730, justify="left",
-        )
-        self.desc_stable.place(x=44, y=74)
-        ttk.Radiobutton(
-            card2, text="实验版 FINAL38（未真机验证）", variable=self.mode_var, value="experimental",
-            command=self.update_mode, style="Body.TLabel",
-        ).place(x=22, y=108)
-        self.desc_exp = ttk.Label(
-            card2, text=MODES["experimental"]["description"], style="Small.TLabel", wraplength=730, justify="left",
-        )
-        self.desc_exp.place(x=44, y=134)
+        self.mode_var = tk.StringVar(value="final34")
+        self.desc_labels = {}
+        for i, (key, info) in enumerate(MODES.items()):
+            y = 44 + i * 48
+            ttk.Radiobutton(
+                card2, text=info["label"], variable=self.mode_var, value=key,
+                command=self.update_mode, style="Body.TLabel",
+            ).place(x=22, y=y)
+            desc = ttk.Label(
+                card2, text=info["description"], style="Small.TLabel", wraplength=730, justify="left",
+            )
+            desc.place(x=44, y=y + 22)
+            self.desc_labels[key] = desc
 
         # Action area
         self.status = ttk.Label(self, text="请先选择官方固件。", style="Sub.TLabel")
-        self.status.place(x=36, y=512)
+        self.status.place(x=36, y=566)
         self.progress = ttk.Progressbar(self, mode="indeterminate")
-        self.progress.place(x=36, y=540, width=620, height=14)
+        self.progress.place(x=36, y=594, width=620, height=14)
         self.btn_build = ttk.Button(self, text="生成并校验", style="Go.TButton", command=self.start_build, state="disabled")
-        self.btn_build.place(x=676, y=512, width=150, height=44)
+        self.btn_build.place(x=676, y=560, width=150, height=44)
         self.result = ttk.Label(self, text="", style="Sub.TLabel", wraplength=780, justify="left")
-        self.result.place(x=36, y=568)
+        self.result.place(x=36, y=618)
         self.btn_open = ttk.Button(self, text="打开输出文件夹", style="Pick.TButton", command=self.open_folder, state="disabled")
-        self.btn_open.place(x=36, y=612, width=150, height=32)
+        self.btn_open.place(x=36, y=670, width=150, height=32)
 
         # Drag and drop (TkDND is optional; plain Tk does not support it natively)
         self.bind("<Configure>", self._noop)
@@ -156,8 +152,8 @@ class App(tk.Tk):
 
     def update_mode(self):
         mode = self.mode_var.get()
-        self.desc_stable.configure(foreground="#34495e" if mode == "stable" else "#95a5a6")
-        self.desc_exp.configure(foreground="#34495e" if mode == "experimental" else "#95a5a6")
+        for key, lbl in self.desc_labels.items():
+            lbl.configure(foreground="#34495e" if key == mode else "#95a5a6")
 
     def start_build(self):
         if self.busy:

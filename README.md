@@ -4,6 +4,8 @@
 
 > 非尼康官方项目，与 Nikon 无关联。刷机有变砖风险；请仅在理解风险、并准备好官方固件回退的前提下自用。
 
+当前工具版本：**v1.1.0（2026-12-22）**。本版把真正上过机的 **FINAL34**、**FINAL27_AF** 也加入了补丁模式；仍然不打包任何固件二进制。
+
 ---
 
 ## 支持的原厂固件（必须完全匹配）
@@ -18,20 +20,28 @@
 
 ## 可生成的版本
 
-| 模式 | 名称 | 输出 SHA-256 | 说明 |
+| 模式 | 名称 | 输出 SHA-256 | 真机状态 / 说明 |
 |---|---|---|---|
-| `stable` | **FINAL35（qemu 稳定线；真机待反馈）** | `d4db760c7bb625fadbe06952b614380f720d4049b3b57b96ce0309d9f1a275d3` | 当前稳定线；离线 qemu 回归通过；文件类型页在 FINAL34 已真机确认不卡，FINAL35 仅增加选中行高亮修正（FINAL35 本身未真机验证） |
-| `experimental` | **FINAL38（未真机验证）** | `0b90858664207ca70aa23c05fccf75d30dbc7855bf2018044cac7c6d760d753c` | FINAL35 + HN35 缓冲满续拍 + HN48 Detection 60/s（带门控）；实验性，有崩溃/异常风险 |
+| `final34` | **真机验证版 FINAL34（最后上机的版本）** | `59463712dcce5193681f4a6867113cb34b3c7597a170455bc682bc58bb320e38` | 最后上机：Video file type 页确认不卡；选 ProRes LT/Proxy 后当前行高亮仍会回 HQ；ProRes 录制修复未真机反馈 |
+| `final27_af` | **真机验证版 FINAL27_AF（AF/Log/预拍）** | `03477ccb88578b73d84e57a7cf1658db3f22ae885578c2e4795786aaa532a1e1` | 真机验证最充分：五类 AF 5/5、Log 三档曲线/色域、C15/C30 RAW 预拍；含早期视频格式菜单，但新格式选中会回滚 |
+| `stable` | **离线候选 FINAL35（未真机反馈）** | `d4db760c7bb625fadbe06952b614380f720d4049b3b57b96ce0309d9f1a275d3` | FINAL34 + ProRes LT/Proxy 当前行高亮修复 + H.265 五档；仅 qemu/静态验证通过 |
+| `experimental` | **实验版 FINAL38（未真机验证）** | `0b90858664207ca70aa23c05fccf75d30dbc7855bf2018044cac7c6d760d753c` | FINAL35 + HN35 缓冲满续拍 + HN48 Detection 60/s（门控）；实验性，有崩溃/异常风险 |
 
-两个输出大小均为 101,846,611 字节，版本号显示 `Ver.05.32.00`。
+四种输出大小均为 101,846,611 字节，版本号显示 `Ver.05.32.00`。命令行与图形界面默认选中 `final34`（最后上机的版本）。
 
-> **开发进度与真机验证状态（2026-12-22）**：[docs/PROGRESS_2026-12-22.md](docs/PROGRESS_2026-12-22.md) 逐项标注「真机已验证 / 仅 qemu / 仅静态 / 未做」。摘要：FINAL35、FINAL36、FINAL37、FINAL38 均未收到真机反馈；最后真机反馈在 FINAL34（VFT 页不卡，但选 LT 后高亮回到 HQ）；真机验证最充分的是 FINAL27_AF。
+> **开发进度与真机验证状态（2026-12-22）**：[docs/PROGRESS_2026-12-22.md](docs/PROGRESS_2026-12-22.md) 逐项标注「真机已验证 / 仅 qemu / 仅静态 / 未做」。摘要：FINAL35、FINAL36、FINAL37、FINAL38 均未收到真机反馈；最后真机反馈在 FINAL34；真机验证最充分的是 FINAL27_AF。
 
-### 稳定版 FINAL35 包含什么
+### 真机验证版 FINAL34 / FINAL27_AF
+
+- **FINAL34**（最后上机）：在 FINAL27_AF 基础上加入 Video file type 17 行（ProRes 422 LT / Proxy、H.265 五档）、非持久化 Log 三档等；移除 Log 持久化后，真机确认进入 Video file type 页不卡。已知问题：选 ProRes LT/Proxy 后重开页面高亮仍回到 ProRes 422 HQ（FINAL35 在 qemu 中修复，但 FINAL35 本身未真机反馈）。
+- **FINAL27_AF**（真机验证最充分）：五类 AF 优化模型真机识别 5/5；N-Log / S-Log3 / Log3G10 三档成像曲线与色域矩阵有 7 段真机样本支持；底座 C15/C30 RAW 预拍真机验证过。已知问题：早期视频格式菜单中选 ProRes LT/Proxy、H.265 新档位会回到原格式。
+- 两者都不包含 Log 持久化（重启后需重新选择 Log 档位）；Log 元数据仍为 bt709，没有 View Assist / 回放标签。
+
+### 离线候选 FINAL35 包含什么
 
 - **ProRes 422 LT / Proxy**：Video file type 页新增两行；选中后写入格式与档位侧信道，重开页面高亮正确。
 - **H.265 五档**：100% / 60% / 45% / 30% / 20%（含各自码率表）；重开页面高亮对应档位。
-- **Log 三档**：N-Log、S-Log3 / S-Gamut3.Cine、Log3G10 / REDWideGamutRGB（**仅当次开机有效，不持久化**；成像曲线/色域矩阵真机抽样验证有效，文件元数据仍为 bt709）。
+- **Log 三档**：N-Log、S-Log3 / S-Gamut3.Cine、Log3G10 / REDWideGamutRGB（**仅当次开机有效，不持久化**；成像曲线/色域矩阵有真机样本支持，文件元数据仍为 bt709）。
 - **AF 优化模型**：五类主体检测 PCNNP 优化模型 + QDATA 自动飞机/车辆模型（等长模型数据替换，不改 AF 流程）。
 - **Open Gate N-RAW**：3:2 8.3K、4.1K 3:2 及 N-RAW 档位相关支持。
 - 其他：闪灯修正等既有补丁。
@@ -47,7 +57,7 @@
 1. 解压/克隆本仓库。
 2. 双击 `run_gui.bat`（调用系统自带 Windows PowerShell + WinForms，界面与常见打包工具类似）。
 3. 「选择原厂固件…」选择官方 `Z_9_0532.bin`，界面自动校验 SHA-256。
-4. 选择「稳定版 FINAL35」或「实验版 FINAL38」。
+4. 选择版本（默认「真机验证版 FINAL34（最后上机的版本）」；另有 FINAL27_AF、离线候选 FINAL35、实验版 FINAL38）。
 5. 点击「生成并校验」；输出在 `out\Z_9_0532.bin`，界面显示输出 SHA-256。
 
 也可以直接运行 `Z9_Toolkit_GUI.ps1`（`powershell -ExecutionPolicy Bypass -File Z9_Toolkit_GUI.ps1`）。需要 Windows PowerShell 5.1 或更高（Windows 10/11 自带）。
@@ -57,11 +67,20 @@
 需要 Python 3.10+（仅用标准库）：
 
 ```bash
-# 稳定版（推荐）
+# 真机验证版 FINAL34（最后上机的版本，默认）
+python build.py Z_9_0532.bin --mode final34 --out out/Z_9_0532.bin
+
+# 真机验证版 FINAL27_AF（AF/Log/预拍）
+python build.py Z_9_0532.bin --mode final27_af --out out/Z_9_0532.bin
+
+# 离线候选 FINAL35（未真机反馈）
 python build.py Z_9_0532.bin --mode stable --out out/Z_9_0532.bin
 
-# 实验版
+# 实验版 FINAL38（未真机验证）
 python build.py Z_9_0532.bin --mode experimental --out out/Z_9_0532.bin
+
+# 列出全部模式
+python build.py --list
 ```
 
 Python 图形界面（需要 tkinter）：`python gui.py`。
@@ -73,23 +92,27 @@ Python 图形界面（需要 tkinter）：`python gui.py`。
 3. **保留官方 Z_9_0532.bin**（以及可用的旧版稳定固件）用于回退。
 4. 刷机文件名必须是 `Z_9_0532.bin`。
 
-## 校验与测试记录（2026-12-19）
+## 校验与测试记录（2026-12-22，工具 v1.1.0）
 
 - 官方 5.32 基线 SHA-256 校验：通过。
-- 补丁生成：FINAL35（752 个差异区间，8,963,428 字节新数据）、FINAL38（758 个差异区间，8,964,180 字节新数据）；补丁只保存变化字节，不保存原厂旧字节。
-- 输出校验：Windows PowerShell GUI、PowerShell 核心函数、Python CLI 三条路径实测均生成字节完全一致的输出，SHA-256 与上表一致。
-- 结构/签名：`verify_image` 对 FINAL35 / FINAL38 均 PASS（41 处校验、25 分支落点、3 处 `Ver.05.32.00`、header SHA-1 正确）。
-- qemu 菜单回归：
-  - FINAL35：选 ProRes 422 LT → `format=4, grade=3`，重开 Video file type 高亮 LT；Proxy 与 H.265 60% 同样回归通过；Frame size 页正常打开。
-  - FINAL38：启动进入 PHOTO SHOOTING MENU；ProRes LT 回归通过。
+- 补丁由官方镜像与目标镜像逐字节 diff 生成，只保存变化字节（不保存原厂旧字节）：
+  - `final34`：750 个差异区间，8,963,253 字节新数据，补丁 8,962,965 B，sha256 `5cce21d542b674f4896d72830a3d7df1cebc12451047cab9a7ba66d5f97e3664`。
+  - `final27_af`：758 个差异区间，8,965,249 字节新数据，补丁 8,965,268 B，sha256 `ca6bb71c4327c91bcaa7e131b1d991e83d0b7c4757525e3ef9cb257167a2c19a`。
+  - `stable`：752 个差异区间，8,963,428 字节新数据，补丁 8,963,165 B，sha256 `7c7804e57bfb16bec99b47b8abfd55ebe33728abf27b6a5999b729a60fc2df72`。
+  - `experimental`：758 个差异区间，8,964,180 字节新数据，补丁 8,963,927 B，sha256 `616806b01e8ee79374745ffdaf27e5b6ba25b4a2ebeec28ed7601345573faa28`。
+- 输出校验：Python CLI 与 Windows PowerShell 核心函数（`tools/z9patch.ps1`）四条路径均生成字节完全一致的输出，SHA-256 与上表一致；输出大小均为 101,846,611 B。
+- 结构/签名：`verify_image` 对 FINAL34 / FINAL35 / FINAL38 均 PASS（41 处校验、25 分支落点、3 处 `Ver.05.32.00`、header SHA-1 正确）；FINAL27_AF 为此前真机验证镜像。
 - 真机状态：
-  - FINAL34（FINAL35 基础）真机确认进入 Video file type 页不再卡死。
-  - FINAL35 未收到真机测试反馈；ProRes LT/Proxy 是否真正录出对应码流、H.265 档位实际码率、Log 三档成像仍需真机验证。
-  - FINAL38 的 HN35/HN48 完全未经真机验证。
+  - FINAL27_AF：真机确认五类 AF 5/5、Log 三档曲线/色域有样本、C15/C30 RAW 预拍可用；新增视频格式选中会回滚。
+  - FINAL34：真机确认进入 Video file type 页不再卡死；选 ProRes LT 后重开页面高亮仍回 HQ。
+  - FINAL35：未收到真机测试反馈；ProRes LT/Proxy 是否真正录出对应码流、H.265 档位实际码率、Log 三档成像仍需真机验证。
+  - FINAL38：HN35/HN48 完全未经真机验证。
 
 ## 已知限制与风险
 
 - **变砖风险**：非官方固件可能导致无法开机、菜单卡死、看门狗重启等；务必先准备官方固件与可回退版本。
+- **FINAL34 的 LT/Proxy 高亮**：能选中并写入 format=4 + grade 侧信道，但重开页面当前行仍按 format 映射到 ProRes HQ 行；FINAL35 修了高亮但未真机验证。
+- **FINAL27_AF 的视频格式**：早期实现只写档位、不写 format，选新格式会回到原格式；需要视频格式修复请用 FINAL34/FINAL35，但注意它们各自的未验证项。
 - **ProRes 编码器**：Z9 原厂没有 Z8 式的 ProRes 档位入口；本补丁做了封装 fourcc/名字/码率/解析器和设置侧信道，真实硬件码流是否为 LT/Proxy 尚未真机确认。
 - **Log 持久化**：已搁置（此前的持久化实现会让文件类型页冻结/重启，根因已定位为占位地址未替换）。Log 三档仅当次开机内有效，重启回默认。
 - **Log 元数据**：MOV/HEVC 容器色彩标记仍为 bt709；FCP/Resolve 等需手动指定输入色彩空间/Log 曲线；View Assist/回放标注未移植。
@@ -105,6 +128,8 @@ tools/z9patch.ps1        PowerShell 补丁核心
 z9patch.py               Python 补丁核心
 build.py                 Python 命令行
 gui.py                   Python tkinter 图形界面
+patches/final34.patch.gz
+patches/final27_af.patch.gz
 patches/final35_stable.patch.gz
 patches/final38_experimental.patch.gz
 patches/manifest.json    版本、补丁、输出哈希清单

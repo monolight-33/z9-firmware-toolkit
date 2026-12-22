@@ -29,7 +29,7 @@ $cGray     = [System.Drawing.Color]::FromArgb(149, 165, 166)
 
 $form = New-Object System.Windows.Forms.Form
 $form.Text = 'Z9 Firmware Toolkit'
-$form.ClientSize = New-Object System.Drawing.Size(900, 680)
+$form.ClientSize = New-Object System.Drawing.Size(900, 700)
 $form.StartPosition = [System.Windows.Forms.FormStartPosition]::CenterScreen
 $form.FormBorderStyle = [System.Windows.Forms.FormBorderStyle]::FixedSingle
 $form.MaximizeBox = $false
@@ -84,45 +84,59 @@ $panel1.Controls.Add($lblHint)
 # Card 2
 $panel2 = New-Object System.Windows.Forms.Panel
 $panel2.Location = New-Object System.Drawing.Point(30, 296)
-$panel2.Size = New-Object System.Drawing.Size(840, 194)
+$panel2.Size = New-Object System.Drawing.Size(840, 250)
 $panel2.BackColor = [System.Drawing.Color]::White
 $form.Controls.Add($panel2)
 $panel2.Controls.Add((New-Label -Text '2   选择要生成的版本' -X 18 -Y 10 -W 400 -H 28 -Font $fontStep -Color $cText))
 
+$rbFinal34 = New-Object System.Windows.Forms.RadioButton
+$rbFinal34.Text = '真机验证版 FINAL34（最后上机的版本）'
+$rbFinal34.Location = New-Object System.Drawing.Point(18, 36)
+$rbFinal34.Size = New-Object System.Drawing.Size(640, 24)
+$rbFinal34.Font = $fontBody
+$rbFinal34.Checked = $true
+$panel2.Controls.Add($rbFinal34)
+$lblFinal341 = New-Label -Text '最后真机上机版本；VFT 页确认不卡；选 ProRes LT/Proxy 后高亮仍回 HQ' -X 40 -Y 58 -W 780 -H 18 -Font $fontSmall -Color $cMuted
+$panel2.Controls.Add($lblFinal341)
+
+$rbFinal27AF = New-Object System.Windows.Forms.RadioButton
+$rbFinal27AF.Text = '真机验证版 FINAL27_AF（AF/Log/预拍）'
+$rbFinal27AF.Location = New-Object System.Drawing.Point(18, 84)
+$rbFinal27AF.Size = New-Object System.Drawing.Size(640, 24)
+$rbFinal27AF.Font = $fontBody
+$panel2.Controls.Add($rbFinal27AF)
+$lblFinal27AF1 = New-Label -Text '真机验证 AF 5/5、Log 三档、C15/C30 RAW 预拍；新视频格式会回滚' -X 40 -Y 106 -W 780 -H 18 -Font $fontSmall -Color $cGray
+$panel2.Controls.Add($lblFinal27AF1)
+
 $rbStable = New-Object System.Windows.Forms.RadioButton
-$rbStable.Text = '稳定版 FINAL35（推荐）'
-$rbStable.Location = New-Object System.Drawing.Point(18, 42)
-$rbStable.Size = New-Object System.Drawing.Size(360, 26)
+$rbStable.Text = '离线候选 FINAL35（未真机反馈）'
+$rbStable.Location = New-Object System.Drawing.Point(18, 132)
+$rbStable.Size = New-Object System.Drawing.Size(640, 24)
 $rbStable.Font = $fontBody
-$rbStable.Checked = $true
 $panel2.Controls.Add($rbStable)
-$lblStable1 = New-Label -Text 'ProRes LT/Proxy + H.265 五档 + Log 三档（非持久化）+ AF 优化模型等' -X 40 -Y 68 -W 780 -H 20 -Font $fontSmall -Color $cText
+$lblStable1 = New-Label -Text 'FINAL34 + ProRes LT/Proxy 当前行高亮修复 + H.265 五档；未真机' -X 40 -Y 154 -W 780 -H 18 -Font $fontSmall -Color $cGray
 $panel2.Controls.Add($lblStable1)
-$lblStable2 = New-Label -Text '文件类型页已在真机确认不卡；建议首次使用。' -X 40 -Y 88 -W 780 -H 20 -Font $fontSmall -Color $cMuted
-$panel2.Controls.Add($lblStable2)
 
 $rbExp = New-Object System.Windows.Forms.RadioButton
 $rbExp.Text = '实验版 FINAL38（未真机验证）'
-$rbExp.Location = New-Object System.Drawing.Point(18, 114)
-$rbExp.Size = New-Object System.Drawing.Size(360, 26)
+$rbExp.Location = New-Object System.Drawing.Point(18, 180)
+$rbExp.Size = New-Object System.Drawing.Size(640, 24)
 $rbExp.Font = $fontBody
 $panel2.Controls.Add($rbExp)
-$lblExp1 = New-Label -Text 'FINAL35 + HN35 缓冲满续拍 + HN48 Detection 60/s（门控）' -X 40 -Y 140 -W 780 -H 20 -Font $fontSmall -Color $cMuted
+$lblExp1 = New-Label -Text 'FINAL35 + HN35 缓冲满续拍 + HN48 Detection 60/s（门控）；实验性' -X 40 -Y 202 -W 780 -H 18 -Font $fontSmall -Color $cGray
 $panel2.Controls.Add($lblExp1)
-$lblExp2 = New-Label -Text '实验性功能，未上真机，有崩溃/异常风险；仅供测试。' -X 40 -Y 160 -W 780 -H 20 -Font $fontSmall -Color $cMuted
-$panel2.Controls.Add($lblExp2)
 
 # Bottom area
-$lblStatus = New-Label -Text '请先选择官方固件。' -X 34 -Y 504 -W 660 -H 24 -Font $fontSub -Color $cMuted
+$lblStatus = New-Label -Text '请先选择官方固件。' -X 34 -Y 558 -W 660 -H 24 -Font $fontSub -Color $cMuted
 $form.Controls.Add($lblStatus)
 $progress = New-Object System.Windows.Forms.ProgressBar
-$progress.Location = New-Object System.Drawing.Point(34, 534)
+$progress.Location = New-Object System.Drawing.Point(34, 586)
 $progress.Size = New-Object System.Drawing.Size(660, 14)
 $progress.Style = [System.Windows.Forms.ProgressBarStyle]::Blocks
 $form.Controls.Add($progress)
 $btnBuild = New-Object System.Windows.Forms.Button
 $btnBuild.Text = '生成并校验'
-$btnBuild.Location = New-Object System.Drawing.Point(710, 498)
+$btnBuild.Location = New-Object System.Drawing.Point(710, 552)
 $btnBuild.Size = New-Object System.Drawing.Size(160, 48)
 $btnBuild.Font = $fontBtn
 $btnBuild.Enabled = $false
@@ -131,16 +145,16 @@ $btnBuild.ForeColor = [System.Drawing.Color]::White
 $btnBuild.FlatStyle = [System.Windows.Forms.FlatStyle]::Flat
 $btnBuild.FlatAppearance.BorderSize = 0
 $form.Controls.Add($btnBuild)
-$lblResult = New-Label -Text '' -X 34 -Y 558 -W 836 -H 50 -Font $fontSmall -Color $cGreen -Wrap $true
+$lblResult = New-Label -Text '' -X 34 -Y 608 -W 836 -H 50 -Font $fontSmall -Color $cGreen -Wrap $true
 $form.Controls.Add($lblResult)
 $btnOpen = New-Object System.Windows.Forms.Button
 $btnOpen.Text = '打开输出文件夹'
-$btnOpen.Location = New-Object System.Drawing.Point(34, 620)
+$btnOpen.Location = New-Object System.Drawing.Point(34, 658)
 $btnOpen.Size = New-Object System.Drawing.Size(150, 32)
 $btnOpen.Font = $fontBody
 $btnOpen.Enabled = $false
 $form.Controls.Add($btnOpen)
-$lblFooter = New-Label -Text '本工具不分发原厂固件 · 刷机有风险，请保留官方固件用于回退' -X 210 -Y 622 -W 660 -H 28 -Font $fontSmall -Color $cMuted
+$lblFooter = New-Label -Text '本工具不分发原厂固件 · 刷机有风险，请保留官方固件用于回退' -X 210 -Y 660 -W 660 -H 28 -Font $fontSmall -Color $cMuted
 $form.Controls.Add($lblFooter)
 
 function Set-Status {
@@ -214,18 +228,21 @@ $txtPath.Add_KeyDown({
     if ($e.KeyCode -eq [System.Windows.Forms.Keys]::Enter) { [void](Check-Base); $e.SuppressKeyPress = $true }
 })
 
-$rbStable.Add_CheckedChanged({
-    if ($rbStable.Checked) {
-        $lblStable1.ForeColor = $cText; $lblStable2.ForeColor = $cMuted
-        $lblExp1.ForeColor = $cMuted; $lblExp2.ForeColor = $cMuted
+function Update-ModeLabels {
+    $rows = @(
+        @{ Rb = $rbFinal34; L1 = $lblFinal341 },
+        @{ Rb = $rbFinal27AF; L1 = $lblFinal27AF1 },
+        @{ Rb = $rbStable; L1 = $lblStable1 },
+        @{ Rb = $rbExp; L1 = $lblExp1 }
+    )
+    foreach ($row in $rows) {
+        if ($row.Rb.Checked) { $row.L1.ForeColor = $cMuted } else { $row.L1.ForeColor = $cGray }
     }
-})
-$rbExp.Add_CheckedChanged({
-    if ($rbExp.Checked) {
-        $lblExp1.ForeColor = $cText; $lblExp2.ForeColor = $cMuted
-        $lblStable1.ForeColor = $cMuted; $lblStable2.ForeColor = $cMuted
-    }
-})
+}
+$rbFinal34.Add_CheckedChanged({ Update-ModeLabels })
+$rbFinal27AF.Add_CheckedChanged({ Update-ModeLabels })
+$rbStable.Add_CheckedChanged({ Update-ModeLabels })
+$rbExp.Add_CheckedChanged({ Update-ModeLabels })
 
 $btnBuild.Add_Click({
     if ($script:building) { return }
@@ -243,7 +260,7 @@ $btnBuild.Add_Click({
     $form.Refresh()
     $out = Join-Path $root 'out\Z_9_0532.bin'
     try {
-        $mode = if ($rbExp.Checked) { 'experimental' } else { 'stable' }
+        $mode = if ($rbFinal27AF.Checked) { 'final27_af' } elseif ($rbStable.Checked) { 'stable' } elseif ($rbExp.Checked) { 'experimental' } else { 'final34' }
         $res = Invoke-Z9Build -OfficialPath $script:basePath -Mode $mode -OutPath $out -PatchDir (Join-Path $root 'patches')
     } catch {
         $progress.Style = [System.Windows.Forms.ProgressBarStyle]::Blocks

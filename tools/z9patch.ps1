@@ -4,19 +4,33 @@
 $script:Z9OfficialSize = 101846611
 $script:Z9OfficialSha  = '2f13e75d38cd5b65da5b1f21a7828bc8a65ab17dc4c1b435b040ee62d2ed1d81'
 $script:Z9Modes = @{
+    final34 = @{
+        Label = '真机验证版 FINAL34（VFT 不卡）'
+        Patch = 'final34.patch.gz'
+        OutputSize = 101846611
+        OutputSha = '59463712dcce5193681f4a6867113cb34b3c7597a170455bc682bc58bb320e38'
+        Description = '最后真机上机版本：进入 Video file type 页不卡；LT/Proxy 高亮仍回 HQ，ProRes 录制未修'
+    }
+    final27_af = @{
+        Label = '真机验证版 FINAL27_AF（AF/Log/预拍）'
+        Patch = 'final27_af.patch.gz'
+        OutputSize = 101846611
+        OutputSha = '03477ccb88578b73d84e57a7cf1658db3f22ae885578c2e4795786aaa532a1e1'
+        Description = '真机验证最充分：五类 AF 5/5、Log 三档、C15/C30 RAW 预拍；新视频格式会回滚'
+    }
     stable = @{
-        Label = '稳定版 FINAL35'
+        Label = '离线候选 FINAL35（未真机反馈）'
         Patch = 'final35_stable.patch.gz'
         OutputSize = 101846611
         OutputSha = 'd4db760c7bb625fadbe06952b614380f720d4049b3b57b96ce0309d9f1a275d3'
-        Description = 'ProRes LT/Proxy + H.265 五档 + Log 三档（非持久化）+ AF 优化模型等；文件类型页已真机确认不卡。'
+        Description = 'FINAL34 + LT/Proxy 当前行高亮修复 + H.265 五档；仅 qemu 回归，未真机'
     }
     experimental = @{
         Label = '实验版 FINAL38（未真机验证）'
         Patch = 'final38_experimental.patch.gz'
         OutputSize = 101846611
         OutputSha = '0b90858664207ca70aa23c05fccf75d30dbc7855bf2018044cac7c6d760d753c'
-        Description = 'FINAL35 + HN35 缓冲满续拍 + HN48 Detection 60/s（门控）；实验性，有崩溃/异常风险。'
+        Description = 'FINAL35 + HN35 缓冲满续拍 + HN48 Detection 60/s（门控）；实验性，有风险'
     }
 }
 

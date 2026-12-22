@@ -2,7 +2,7 @@
 """Command-line builder for Z9 firmware patches.
 
 Usage:
-    python build.py Z_9_0532.bin --mode stable --out out/Z_9_0532.bin
+    python build.py Z_9_0532.bin --mode final34 --out out/Z_9_0532.bin
 """
 from __future__ import annotations
 
@@ -16,7 +16,7 @@ from z9patch import MODES, OFFICIAL_SHA256, PatchError, build
 def main() -> int:
     ap = argparse.ArgumentParser(description="Z9 Firmware Toolkit (CLI)")
     ap.add_argument("official", nargs="?", help="官方 Z9 C5.32 固件 Z_9_0532.bin")
-    ap.add_argument("--mode", choices=sorted(MODES), default="stable", help="要生成的版本")
+    ap.add_argument("--mode", choices=sorted(MODES), default="final34", help="要生成的版本")
     ap.add_argument("--out", default=str(Path("out") / "Z_9_0532.bin"), help="输出文件")
     ap.add_argument("--list", action="store_true", help="列出可用版本")
     args = ap.parse_args()

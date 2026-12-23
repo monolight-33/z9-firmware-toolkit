@@ -25,6 +25,7 @@
 
 ## 验证记录
 
+1. 2026-12-23：新增 `dev/` 开发资料包（base_v3 补丁 + FINAL35 features + 实验 features + 工具/映射/报告）。以官方 5.32 为输入实测：`apply_patch.py` 产出 base v3 `34ada2fe...`，`build_dev.py` 的 final35/36/37/38 分别输出 `d4db760c...`、`0f3f9854...`、`b5d134ac...`、`0b908586...`，全部匹配。
 1. 2026-12-22（v1.2.0）：新增 FINAL34、FINAL27_AF 两个真机验证版补丁；Python CLI 与 Windows PowerShell 核心函数对四种模式全部生成与目标完全一致的 SHA-256。Release 另提供带官方 C5.32 固件的完整便携包（`official/Z_9_0532.bin`），GUI/CLI 自动识别并校验；仓库源码和纯补丁包仍不含固件。
 2. 2026-12-22：Windows WinForms GUI 已启动并截图检查四模式布局；生成按钮复用已验证的 `Invoke-Z9Build` 核心。
 3. 2026-12-19（v1.0.0）：Windows PowerShell GUI/核心、Python CLI 三条路径生成 FINAL35/FINAL38，SHA-256 与上表一致。
@@ -51,3 +52,4 @@
 
 - 官方 C5.32：`Z_9_0532.bin`（SHA-256 见上）。
 - 需准备可正常使用的旧版镜像用于回退；本仓库不含任何固件二进制。
+

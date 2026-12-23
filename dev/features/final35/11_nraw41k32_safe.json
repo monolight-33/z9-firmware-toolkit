@@ -1,0 +1,1326 @@
+{
+ "name": "nraw41k32_safe",
+ "note": "4.1K 3:2 for <=60p only; rows 05/06 (119.9p/100p) keep stock 4140x2330 16:9",
+ "patch": [
+  {
+   "name": "Fine group-1 row 07: height 2330->2760",
+   "eg_offset": "0x1E3026A",
+   "old": "1a09",
+   "new": "c80a",
+   "va": "0x41F9026A",
+   "why": "N-RAW 4.1K 3:2 record geometry: height 2330->2760 (2752 effective +8 alignment). Width stays 4140 (4128+12). num/den/res untouched so the resolver still picks this row (row choice depends only on size class + rate)."
+  },
+  {
+   "name": "Fine group-1 row 07: bps 1796000000->2128000000",
+   "eg_offset": "0x1E30278",
+   "old": "00c90c6b00000000",
+   "new": "00b4d67e00000000",
+   "va": "0x41F90278",
+   "why": "bits/px preserved: bps * 2760/2330 rounded up to whole Mbps (same rule as opengate_3254)"
+  },
+  {
+   "name": "Fine group-1 row 08: height 2330->2760",
+   "eg_offset": "0x1E30282",
+   "old": "1a09",
+   "new": "c80a",
+   "va": "0x41F90282",
+   "why": "N-RAW 4.1K 3:2 record geometry: height 2330->2760 (2752 effective +8 alignment). Width stays 4140 (4128+12). num/den/res untouched so the resolver still picks this row (row choice depends only on size class + rate)."
+  },
+  {
+   "name": "Fine group-1 row 08: bps 1506000000->1784000000",
+   "eg_offset": "0x1E30290",
+   "old": "80bcc35900000000",
+   "new": "00ae556a00000000",
+   "va": "0x41F90290",
+   "why": "bits/px preserved: bps * 2760/2330 rounded up to whole Mbps (same rule as opengate_3254)"
+  },
+  {
+   "name": "Fine group-1 row 09: height 2330->2760",
+   "eg_offset": "0x1E3029A",
+   "old": "1a09",
+   "new": "c80a",
+   "va": "0x41F9029A",
+   "why": "N-RAW 4.1K 3:2 record geometry: height 2330->2760 (2752 effective +8 alignment). Width stays 4140 (4128+12). num/den/res untouched so the resolver still picks this row (row choice depends only on size class + rate)."
+  },
+  {
+   "name": "Fine group-1 row 09: bps 898000000->1064000000",
+   "eg_offset": "0x1E302A8",
+   "old": "8064863500000000",
+   "new": "005a6b3f00000000",
+   "va": "0x41F902A8",
+   "why": "bits/px preserved: bps * 2760/2330 rounded up to whole Mbps (same rule as opengate_3254)"
+  },
+  {
+   "name": "Fine group-1 row 10: height 2330->2760",
+   "eg_offset": "0x1E302B2",
+   "old": "1a09",
+   "new": "c80a",
+   "va": "0x41F902B2",
+   "why": "N-RAW 4.1K 3:2 record geometry: height 2330->2760 (2752 effective +8 alignment). Width stays 4140 (4128+12). num/den/res untouched so the resolver still picks this row (row choice depends only on size class + rate)."
+  },
+  {
+   "name": "Fine group-1 row 10: bps 758000000->898000000",
+   "eg_offset": "0x1E302C0",
+   "old": "80292e2d00000000",
+   "new": "8064863500000000",
+   "va": "0x41F902C0",
+   "why": "bits/px preserved: bps * 2760/2330 rounded up to whole Mbps (same rule as opengate_3254)"
+  },
+  {
+   "name": "Fine group-1 row 11: height 2330->2760",
+   "eg_offset": "0x1E302CA",
+   "old": "1a09",
+   "new": "c80a",
+   "va": "0x41F902CA",
+   "why": "N-RAW 4.1K 3:2 record geometry: height 2330->2760 (2752 effective +8 alignment). Width stays 4140 (4128+12). num/den/res untouched so the resolver still picks this row (row choice depends only on size class + rate)."
+  },
+  {
+   "name": "Fine group-1 row 11: bps 728000000->863000000",
+   "eg_offset": "0x1E302D8",
+   "old": "0066642b00000000",
+   "new": "c055703300000000",
+   "va": "0x41F902D8",
+   "why": "bits/px preserved: bps * 2760/2330 rounded up to whole Mbps (same rule as opengate_3254)"
+  },
+  {
+   "name": "Basic group-1 row 07: height 2330->2760",
+   "eg_offset": "0x1E30462",
+   "old": "1a09",
+   "new": "c80a",
+   "va": "0x41F90462",
+   "why": "N-RAW 4.1K 3:2 record geometry: height 2330->2760 (2752 effective +8 alignment). Width stays 4140 (4128+12). num/den/res untouched so the resolver still picks this row (row choice depends only on size class + rate)."
+  },
+  {
+   "name": "Basic group-1 row 07: bps 936000000->1109000000",
+   "eg_offset": "0x1E30470",
+   "old": "003aca3700000000",
+   "new": "40ff194200000000",
+   "va": "0x41F90470",
+   "why": "bits/px preserved: bps * 2760/2330 rounded up to whole Mbps (same rule as opengate_3254)"
+  },
+  {
+   "name": "Basic group-1 row 08: height 2330->2760",
+   "eg_offset": "0x1E3047A",
+   "old": "1a09",
+   "new": "c80a",
+   "va": "0x41F9047A",
+   "why": "N-RAW 4.1K 3:2 record geometry: height 2330->2760 (2752 effective +8 alignment). Width stays 4140 (4128+12). num/den/res untouched so the resolver still picks this row (row choice depends only on size class + rate)."
+  },
+  {
+   "name": "Basic group-1 row 08: bps 786000000->932000000",
+   "eg_offset": "0x1E30488",
+   "old": "8068d92e00000000",
+   "new": "00318d3700000000",
+   "va": "0x41F90488",
+   "why": "bits/px preserved: bps * 2760/2330 rounded up to whole Mbps (same rule as opengate_3254)"
+  },
+  {
+   "name": "Basic group-1 row 09: height 2330->2760",
+   "eg_offset": "0x1E30492",
+   "old": "1a09",
+   "new": "c80a",
+   "va": "0x41F90492",
+   "why": "N-RAW 4.1K 3:2 record geometry: height 2330->2760 (2752 effective +8 alignment). Width stays 4140 (4128+12). num/den/res untouched so the resolver still picks this row (row choice depends only on size class + rate)."
+  },
+  {
+   "name": "Basic group-1 row 09: bps 468000000->555000000",
+   "eg_offset": "0x1E304A0",
+   "old": "001de51b00000000",
+   "new": "c0a0142100000000",
+   "va": "0x41F904A0",
+   "why": "bits/px preserved: bps * 2760/2330 rounded up to whole Mbps (same rule as opengate_3254)"
+  },
+  {
+   "name": "Basic group-1 row 10: height 2330->2760",
+   "eg_offset": "0x1E304AA",
+   "old": "1a09",
+   "new": "c80a",
+   "va": "0x41F904AA",
+   "why": "N-RAW 4.1K 3:2 record geometry: height 2330->2760 (2752 effective +8 alignment). Width stays 4140 (4128+12). num/den/res untouched so the resolver still picks this row (row choice depends only on size class + rate)."
+  },
+  {
+   "name": "Basic group-1 row 10: bps 398000000->472000000",
+   "eg_offset": "0x1E304B8",
+   "old": "80ffb81700000000",
+   "new": "0026221c00000000",
+   "va": "0x41F904B8",
+   "why": "bits/px preserved: bps * 2760/2330 rounded up to whole Mbps (same rule as opengate_3254)"
+  },
+  {
+   "name": "Basic group-1 row 11: height 2330->2760",
+   "eg_offset": "0x1E304C2",
+   "old": "1a09",
+   "new": "c80a",
+   "va": "0x41F904C2",
+   "why": "N-RAW 4.1K 3:2 record geometry: height 2330->2760 (2752 effective +8 alignment). Width stays 4140 (4128+12). num/den/res untouched so the resolver still picks this row (row choice depends only on size class + rate)."
+  },
+  {
+   "name": "Basic group-1 row 11: bps 378000000->448000000",
+   "eg_offset": "0x1E304D0",
+   "old": "80d2871600000000",
+   "new": "00f0b31a00000000",
+   "va": "0x41F904D0",
+   "why": "bits/px preserved: bps * 2760/2330 rounded up to whole Mbps (same rule as opengate_3254)"
+  },
+  {
+   "name": "frame-size label id 2099 lang 0: 2322->2752",
+   "eg_offset": "0x2602814",
+   "old": "330032003200",
+   "new": "370035003200",
+   "va": "0x42762814",
+   "why": "'[FX] 4128x2322; ...' -> '[FX] 4128x2752; ...' for the seven 4.1K N-RAW rows. In-place, identical UTF-16 length, no pool table/offset moves. Census: ids 2097..2103 are referenced only by P80 rows 56-62 and 70-74 (all N-RAW 4.1K, both quality tiers)."
+  },
+  {
+   "name": "frame-size label id 2099 lang 1: 2322->2752",
+   "eg_offset": "0x262E596",
+   "old": "330032003200",
+   "new": "370035003200",
+   "va": "0x4278E596",
+   "why": "'[FX] 4128x2322; ...' -> '[FX] 4128x2752; ...' for the seven 4.1K N-RAW rows. In-place, identical UTF-16 length, no pool table/offset moves. Census: ids 2097..2103 are referenced only by P80 rows 56-62 and 70-74 (all N-RAW 4.1K, both quality tiers)."
+  },
+  {
+   "name": "frame-size label id 2099 lang 2: 2322->2752",
+   "eg_offset": "0x266EFAC",
+   "old": "330032003200",
+   "new": "370035003200",
+   "va": "0x427CEFAC",
+   "why": "'[FX] 4128x2322; ...' -> '[FX] 4128x2752; ...' for the seven 4.1K N-RAW rows. In-place, identical UTF-16 length, no pool table/offset moves. Census: ids 2097..2103 are referenced only by P80 rows 56-62 and 70-74 (all N-RAW 4.1K, both quality tiers)."
+  },
+  {
+   "name": "frame-size label id 2099 lang 3: 2322->2752",
+   "eg_offset": "0x26B6220",
+   "old": "330032003200",
+   "new": "370035003200",
+   "va": "0x42816220",
+   "why": "'[FX] 4128x2322; ...' -> '[FX] 4128x2752; ...' for the seven 4.1K N-RAW rows. In-place, identical UTF-16 length, no pool table/offset moves. Census: ids 2097..2103 are referenced only by P80 rows 56-62 and 70-74 (all N-RAW 4.1K, both quality tiers)."
+  },
+  {
+   "name": "frame-size label id 2099 lang 4: 2322->2752",
+   "eg_offset": "0x26FC110",
+   "old": "330032003200",
+   "new": "370035003200",
+   "va": "0x4285C110",
+   "why": "'[FX] 4128x2322; ...' -> '[FX] 4128x2752; ...' for the seven 4.1K N-RAW rows. In-place, identical UTF-16 length, no pool table/offset moves. Census: ids 2097..2103 are referenced only by P80 rows 56-62 and 70-74 (all N-RAW 4.1K, both quality tiers)."
+  },
+  {
+   "name": "frame-size label id 2099 lang 5: 2322->2752",
+   "eg_offset": "0x273F6FA",
+   "old": "330032003200",
+   "new": "370035003200",
+   "va": "0x4289F6FA",
+   "why": "'[FX] 4128x2322; ...' -> '[FX] 4128x2752; ...' for the seven 4.1K N-RAW rows. In-place, identical UTF-16 length, no pool table/offset moves. Census: ids 2097..2103 are referenced only by P80 rows 56-62 and 70-74 (all N-RAW 4.1K, both quality tiers)."
+  },
+  {
+   "name": "frame-size label id 2099 lang 6: 2322->2752",
+   "eg_offset": "0x278092A",
+   "old": "330032003200",
+   "new": "370035003200",
+   "va": "0x428E092A",
+   "why": "'[FX] 4128x2322; ...' -> '[FX] 4128x2752; ...' for the seven 4.1K N-RAW rows. In-place, identical UTF-16 length, no pool table/offset moves. Census: ids 2097..2103 are referenced only by P80 rows 56-62 and 70-74 (all N-RAW 4.1K, both quality tiers)."
+  },
+  {
+   "name": "frame-size label id 2099 lang 7: 2322->2752",
+   "eg_offset": "0x27BFC3A",
+   "old": "330032003200",
+   "new": "370035003200",
+   "va": "0x4291FC3A",
+   "why": "'[FX] 4128x2322; ...' -> '[FX] 4128x2752; ...' for the seven 4.1K N-RAW rows. In-place, identical UTF-16 length, no pool table/offset moves. Census: ids 2097..2103 are referenced only by P80 rows 56-62 and 70-74 (all N-RAW 4.1K, both quality tiers)."
+  },
+  {
+   "name": "frame-size label id 2099 lang 8: 2322->2752",
+   "eg_offset": "0x27E9FD8",
+   "old": "330032003200",
+   "new": "370035003200",
+   "va": "0x42949FD8",
+   "why": "'[FX] 4128x2322; ...' -> '[FX] 4128x2752; ...' for the seven 4.1K N-RAW rows. In-place, identical UTF-16 length, no pool table/offset moves. Census: ids 2097..2103 are referenced only by P80 rows 56-62 and 70-74 (all N-RAW 4.1K, both quality tiers)."
+  },
+  {
+   "name": "frame-size label id 2099 lang 9: 2322->2752",
+   "eg_offset": "0x27FF9C4",
+   "old": "330032003200",
+   "new": "370035003200",
+   "va": "0x4295F9C4",
+   "why": "'[FX] 4128x2322; ...' -> '[FX] 4128x2752; ...' for the seven 4.1K N-RAW rows. In-place, identical UTF-16 length, no pool table/offset moves. Census: ids 2097..2103 are referenced only by P80 rows 56-62 and 70-74 (all N-RAW 4.1K, both quality tiers)."
+  },
+  {
+   "name": "frame-size label id 2099 lang 10: 2322->2752",
+   "eg_offset": "0x28199DA",
+   "old": "330032003200",
+   "new": "370035003200",
+   "va": "0x429799DA",
+   "why": "'[FX] 4128x2322; ...' -> '[FX] 4128x2752; ...' for the seven 4.1K N-RAW rows. In-place, identical UTF-16 length, no pool table/offset moves. Census: ids 2097..2103 are referenced only by P80 rows 56-62 and 70-74 (all N-RAW 4.1K, both quality tiers)."
+  },
+  {
+   "name": "frame-size label id 2099 lang 11: 2322->2752",
+   "eg_offset": "0x284971C",
+   "old": "330032003200",
+   "new": "370035003200",
+   "va": "0x429A971C",
+   "why": "'[FX] 4128x2322; ...' -> '[FX] 4128x2752; ...' for the seven 4.1K N-RAW rows. In-place, identical UTF-16 length, no pool table/offset moves. Census: ids 2097..2103 are referenced only by P80 rows 56-62 and 70-74 (all N-RAW 4.1K, both quality tiers)."
+  },
+  {
+   "name": "frame-size label id 2099 lang 12: 2322->2752",
+   "eg_offset": "0x2883554",
+   "old": "330032003200",
+   "new": "370035003200",
+   "va": "0x429E3554",
+   "why": "'[FX] 4128x2322; ...' -> '[FX] 4128x2752; ...' for the seven 4.1K N-RAW rows. In-place, identical UTF-16 length, no pool table/offset moves. Census: ids 2097..2103 are referenced only by P80 rows 56-62 and 70-74 (all N-RAW 4.1K, both quality tiers)."
+  },
+  {
+   "name": "frame-size label id 2099 lang 13: 2322->2752",
+   "eg_offset": "0x28BCC5E",
+   "old": "330032003200",
+   "new": "370035003200",
+   "va": "0x42A1CC5E",
+   "why": "'[FX] 4128x2322; ...' -> '[FX] 4128x2752; ...' for the seven 4.1K N-RAW rows. In-place, identical UTF-16 length, no pool table/offset moves. Census: ids 2097..2103 are referenced only by P80 rows 56-62 and 70-74 (all N-RAW 4.1K, both quality tiers)."
+  },
+  {
+   "name": "frame-size label id 2099 lang 14: 2322->2752",
+   "eg_offset": "0x28FD810",
+   "old": "330032003200",
+   "new": "370035003200",
+   "va": "0x42A5D810",
+   "why": "'[FX] 4128x2322; ...' -> '[FX] 4128x2752; ...' for the seven 4.1K N-RAW rows. In-place, identical UTF-16 length, no pool table/offset moves. Census: ids 2097..2103 are referenced only by P80 rows 56-62 and 70-74 (all N-RAW 4.1K, both quality tiers)."
+  },
+  {
+   "name": "frame-size label id 2099 lang 15: 2322->2752",
+   "eg_offset": "0x29405F8",
+   "old": "330032003200",
+   "new": "370035003200",
+   "va": "0x42AA05F8",
+   "why": "'[FX] 4128x2322; ...' -> '[FX] 4128x2752; ...' for the seven 4.1K N-RAW rows. In-place, identical UTF-16 length, no pool table/offset moves. Census: ids 2097..2103 are referenced only by P80 rows 56-62 and 70-74 (all N-RAW 4.1K, both quality tiers)."
+  },
+  {
+   "name": "frame-size label id 2099 lang 16: 2322->2752",
+   "eg_offset": "0x297F4C2",
+   "old": "330032003200",
+   "new": "370035003200",
+   "va": "0x42ADF4C2",
+   "why": "'[FX] 4128x2322; ...' -> '[FX] 4128x2752; ...' for the seven 4.1K N-RAW rows. In-place, identical UTF-16 length, no pool table/offset moves. Census: ids 2097..2103 are referenced only by P80 rows 56-62 and 70-74 (all N-RAW 4.1K, both quality tiers)."
+  },
+  {
+   "name": "frame-size label id 2099 lang 17: 2322->2752",
+   "eg_offset": "0x29BCF08",
+   "old": "330032003200",
+   "new": "370035003200",
+   "va": "0x42B1CF08",
+   "why": "'[FX] 4128x2322; ...' -> '[FX] 4128x2752; ...' for the seven 4.1K N-RAW rows. In-place, identical UTF-16 length, no pool table/offset moves. Census: ids 2097..2103 are referenced only by P80 rows 56-62 and 70-74 (all N-RAW 4.1K, both quality tiers)."
+  },
+  {
+   "name": "frame-size label id 2099 lang 18: 2322->2752",
+   "eg_offset": "0x29F937C",
+   "old": "330032003200",
+   "new": "370035003200",
+   "va": "0x42B5937C",
+   "why": "'[FX] 4128x2322; ...' -> '[FX] 4128x2752; ...' for the seven 4.1K N-RAW rows. In-place, identical UTF-16 length, no pool table/offset moves. Census: ids 2097..2103 are referenced only by P80 rows 56-62 and 70-74 (all N-RAW 4.1K, both quality tiers)."
+  },
+  {
+   "name": "frame-size label id 2099 lang 19: 2322->2752",
+   "eg_offset": "0x2A37F5E",
+   "old": "330032003200",
+   "new": "370035003200",
+   "va": "0x42B97F5E",
+   "why": "'[FX] 4128x2322; ...' -> '[FX] 4128x2752; ...' for the seven 4.1K N-RAW rows. In-place, identical UTF-16 length, no pool table/offset moves. Census: ids 2097..2103 are referenced only by P80 rows 56-62 and 70-74 (all N-RAW 4.1K, both quality tiers)."
+  },
+  {
+   "name": "frame-size label id 2099 lang 20: 2322->2752",
+   "eg_offset": "0x2A75D74",
+   "old": "330032003200",
+   "new": "370035003200",
+   "va": "0x42BD5D74",
+   "why": "'[FX] 4128x2322; ...' -> '[FX] 4128x2752; ...' for the seven 4.1K N-RAW rows. In-place, identical UTF-16 length, no pool table/offset moves. Census: ids 2097..2103 are referenced only by P80 rows 56-62 and 70-74 (all N-RAW 4.1K, both quality tiers)."
+  },
+  {
+   "name": "frame-size label id 2099 lang 21: 2322->2752",
+   "eg_offset": "0x2AB504A",
+   "old": "330032003200",
+   "new": "370035003200",
+   "va": "0x42C1504A",
+   "why": "'[FX] 4128x2322; ...' -> '[FX] 4128x2752; ...' for the seven 4.1K N-RAW rows. In-place, identical UTF-16 length, no pool table/offset moves. Census: ids 2097..2103 are referenced only by P80 rows 56-62 and 70-74 (all N-RAW 4.1K, both quality tiers)."
+  },
+  {
+   "name": "frame-size label id 2099 lang 22: 2322->2752",
+   "eg_offset": "0x2AF980C",
+   "old": "330032003200",
+   "new": "370035003200",
+   "va": "0x42C5980C",
+   "why": "'[FX] 4128x2322; ...' -> '[FX] 4128x2752; ...' for the seven 4.1K N-RAW rows. In-place, identical UTF-16 length, no pool table/offset moves. Census: ids 2097..2103 are referenced only by P80 rows 56-62 and 70-74 (all N-RAW 4.1K, both quality tiers)."
+  },
+  {
+   "name": "frame-size label id 2099 lang 23: 2322->2752",
+   "eg_offset": "0x2B3DA68",
+   "old": "330032003200",
+   "new": "370035003200",
+   "va": "0x42C9DA68",
+   "why": "'[FX] 4128x2322; ...' -> '[FX] 4128x2752; ...' for the seven 4.1K N-RAW rows. In-place, identical UTF-16 length, no pool table/offset moves. Census: ids 2097..2103 are referenced only by P80 rows 56-62 and 70-74 (all N-RAW 4.1K, both quality tiers)."
+  },
+  {
+   "name": "frame-size label id 2099 lang 24: 2322->2752",
+   "eg_offset": "0x2B80276",
+   "old": "330032003200",
+   "new": "370035003200",
+   "va": "0x42CE0276",
+   "why": "'[FX] 4128x2322; ...' -> '[FX] 4128x2752; ...' for the seven 4.1K N-RAW rows. In-place, identical UTF-16 length, no pool table/offset moves. Census: ids 2097..2103 are referenced only by P80 rows 56-62 and 70-74 (all N-RAW 4.1K, both quality tiers)."
+  },
+  {
+   "name": "frame-size label id 2099 lang 25: 2322->2752",
+   "eg_offset": "0x2BBD484",
+   "old": "330032003200",
+   "new": "370035003200",
+   "va": "0x42D1D484",
+   "why": "'[FX] 4128x2322; ...' -> '[FX] 4128x2752; ...' for the seven 4.1K N-RAW rows. In-place, identical UTF-16 length, no pool table/offset moves. Census: ids 2097..2103 are referenced only by P80 rows 56-62 and 70-74 (all N-RAW 4.1K, both quality tiers)."
+  },
+  {
+   "name": "frame-size label id 2099 lang 26: 2322->2752",
+   "eg_offset": "0x2BFCD06",
+   "old": "330032003200",
+   "new": "370035003200",
+   "va": "0x42D5CD06",
+   "why": "'[FX] 4128x2322; ...' -> '[FX] 4128x2752; ...' for the seven 4.1K N-RAW rows. In-place, identical UTF-16 length, no pool table/offset moves. Census: ids 2097..2103 are referenced only by P80 rows 56-62 and 70-74 (all N-RAW 4.1K, both quality tiers)."
+  },
+  {
+   "name": "frame-size label id 2099 lang 27: 2322->2752",
+   "eg_offset": "0x2C3F2A4",
+   "old": "330032003200",
+   "new": "370035003200",
+   "va": "0x42D9F2A4",
+   "why": "'[FX] 4128x2322; ...' -> '[FX] 4128x2752; ...' for the seven 4.1K N-RAW rows. In-place, identical UTF-16 length, no pool table/offset moves. Census: ids 2097..2103 are referenced only by P80 rows 56-62 and 70-74 (all N-RAW 4.1K, both quality tiers)."
+  },
+  {
+   "name": "frame-size label id 2099 lang 28: 2322->2752",
+   "eg_offset": "0x2C7B16A",
+   "old": "330032003200",
+   "new": "370035003200",
+   "va": "0x42DDB16A",
+   "why": "'[FX] 4128x2322; ...' -> '[FX] 4128x2752; ...' for the seven 4.1K N-RAW rows. In-place, identical UTF-16 length, no pool table/offset moves. Census: ids 2097..2103 are referenced only by P80 rows 56-62 and 70-74 (all N-RAW 4.1K, both quality tiers)."
+  },
+  {
+   "name": "frame-size label id 2100 lang 0: 2322->2752",
+   "eg_offset": "0x260283A",
+   "old": "330032003200",
+   "new": "370035003200",
+   "va": "0x4276283A",
+   "why": "'[FX] 4128x2322; ...' -> '[FX] 4128x2752; ...' for the seven 4.1K N-RAW rows. In-place, identical UTF-16 length, no pool table/offset moves. Census: ids 2097..2103 are referenced only by P80 rows 56-62 and 70-74 (all N-RAW 4.1K, both quality tiers)."
+  },
+  {
+   "name": "frame-size label id 2100 lang 1: 2322->2752",
+   "eg_offset": "0x262E5C0",
+   "old": "330032003200",
+   "new": "370035003200",
+   "va": "0x4278E5C0",
+   "why": "'[FX] 4128x2322; ...' -> '[FX] 4128x2752; ...' for the seven 4.1K N-RAW rows. In-place, identical UTF-16 length, no pool table/offset moves. Census: ids 2097..2103 are referenced only by P80 rows 56-62 and 70-74 (all N-RAW 4.1K, both quality tiers)."
+  },
+  {
+   "name": "frame-size label id 2100 lang 2: 2322->2752",
+   "eg_offset": "0x266EFD6",
+   "old": "330032003200",
+   "new": "370035003200",
+   "va": "0x427CEFD6",
+   "why": "'[FX] 4128x2322; ...' -> '[FX] 4128x2752; ...' for the seven 4.1K N-RAW rows. In-place, identical UTF-16 length, no pool table/offset moves. Census: ids 2097..2103 are referenced only by P80 rows 56-62 and 70-74 (all N-RAW 4.1K, both quality tiers)."
+  },
+  {
+   "name": "frame-size label id 2100 lang 3: 2322->2752",
+   "eg_offset": "0x26B624C",
+   "old": "330032003200",
+   "new": "370035003200",
+   "va": "0x4281624C",
+   "why": "'[FX] 4128x2322; ...' -> '[FX] 4128x2752; ...' for the seven 4.1K N-RAW rows. In-place, identical UTF-16 length, no pool table/offset moves. Census: ids 2097..2103 are referenced only by P80 rows 56-62 and 70-74 (all N-RAW 4.1K, both quality tiers)."
+  },
+  {
+   "name": "frame-size label id 2100 lang 4: 2322->2752",
+   "eg_offset": "0x26FC13E",
+   "old": "330032003200",
+   "new": "370035003200",
+   "va": "0x4285C13E",
+   "why": "'[FX] 4128x2322; ...' -> '[FX] 4128x2752; ...' for the seven 4.1K N-RAW rows. In-place, identical UTF-16 length, no pool table/offset moves. Census: ids 2097..2103 are referenced only by P80 rows 56-62 and 70-74 (all N-RAW 4.1K, both quality tiers)."
+  },
+  {
+   "name": "frame-size label id 2100 lang 5: 2322->2752",
+   "eg_offset": "0x273F724",
+   "old": "330032003200",
+   "new": "370035003200",
+   "va": "0x4289F724",
+   "why": "'[FX] 4128x2322; ...' -> '[FX] 4128x2752; ...' for the seven 4.1K N-RAW rows. In-place, identical UTF-16 length, no pool table/offset moves. Census: ids 2097..2103 are referenced only by P80 rows 56-62 and 70-74 (all N-RAW 4.1K, both quality tiers)."
+  },
+  {
+   "name": "frame-size label id 2100 lang 6: 2322->2752",
+   "eg_offset": "0x278095C",
+   "old": "330032003200",
+   "new": "370035003200",
+   "va": "0x428E095C",
+   "why": "'[FX] 4128x2322; ...' -> '[FX] 4128x2752; ...' for the seven 4.1K N-RAW rows. In-place, identical UTF-16 length, no pool table/offset moves. Census: ids 2097..2103 are referenced only by P80 rows 56-62 and 70-74 (all N-RAW 4.1K, both quality tiers)."
+  },
+  {
+   "name": "frame-size label id 2100 lang 7: 2322->2752",
+   "eg_offset": "0x27BFC64",
+   "old": "330032003200",
+   "new": "370035003200",
+   "va": "0x4291FC64",
+   "why": "'[FX] 4128x2322; ...' -> '[FX] 4128x2752; ...' for the seven 4.1K N-RAW rows. In-place, identical UTF-16 length, no pool table/offset moves. Census: ids 2097..2103 are referenced only by P80 rows 56-62 and 70-74 (all N-RAW 4.1K, both quality tiers)."
+  },
+  {
+   "name": "frame-size label id 2100 lang 8: 2322->2752",
+   "eg_offset": "0x27EA000",
+   "old": "330032003200",
+   "new": "370035003200",
+   "va": "0x4294A000",
+   "why": "'[FX] 4128x2322; ...' -> '[FX] 4128x2752; ...' for the seven 4.1K N-RAW rows. In-place, identical UTF-16 length, no pool table/offset moves. Census: ids 2097..2103 are referenced only by P80 rows 56-62 and 70-74 (all N-RAW 4.1K, both quality tiers)."
+  },
+  {
+   "name": "frame-size label id 2100 lang 9: 2322->2752",
+   "eg_offset": "0x27FF9EC",
+   "old": "330032003200",
+   "new": "370035003200",
+   "va": "0x4295F9EC",
+   "why": "'[FX] 4128x2322; ...' -> '[FX] 4128x2752; ...' for the seven 4.1K N-RAW rows. In-place, identical UTF-16 length, no pool table/offset moves. Census: ids 2097..2103 are referenced only by P80 rows 56-62 and 70-74 (all N-RAW 4.1K, both quality tiers)."
+  },
+  {
+   "name": "frame-size label id 2100 lang 10: 2322->2752",
+   "eg_offset": "0x2819A06",
+   "old": "330032003200",
+   "new": "370035003200",
+   "va": "0x42979A06",
+   "why": "'[FX] 4128x2322; ...' -> '[FX] 4128x2752; ...' for the seven 4.1K N-RAW rows. In-place, identical UTF-16 length, no pool table/offset moves. Census: ids 2097..2103 are referenced only by P80 rows 56-62 and 70-74 (all N-RAW 4.1K, both quality tiers)."
+  },
+  {
+   "name": "frame-size label id 2100 lang 11: 2322->2752",
+   "eg_offset": "0x284974A",
+   "old": "330032003200",
+   "new": "370035003200",
+   "va": "0x429A974A",
+   "why": "'[FX] 4128x2322; ...' -> '[FX] 4128x2752; ...' for the seven 4.1K N-RAW rows. In-place, identical UTF-16 length, no pool table/offset moves. Census: ids 2097..2103 are referenced only by P80 rows 56-62 and 70-74 (all N-RAW 4.1K, both quality tiers)."
+  },
+  {
+   "name": "frame-size label id 2100 lang 12: 2322->2752",
+   "eg_offset": "0x288357E",
+   "old": "330032003200",
+   "new": "370035003200",
+   "va": "0x429E357E",
+   "why": "'[FX] 4128x2322; ...' -> '[FX] 4128x2752; ...' for the seven 4.1K N-RAW rows. In-place, identical UTF-16 length, no pool table/offset moves. Census: ids 2097..2103 are referenced only by P80 rows 56-62 and 70-74 (all N-RAW 4.1K, both quality tiers)."
+  },
+  {
+   "name": "frame-size label id 2100 lang 13: 2322->2752",
+   "eg_offset": "0x28BCC88",
+   "old": "330032003200",
+   "new": "370035003200",
+   "va": "0x42A1CC88",
+   "why": "'[FX] 4128x2322; ...' -> '[FX] 4128x2752; ...' for the seven 4.1K N-RAW rows. In-place, identical UTF-16 length, no pool table/offset moves. Census: ids 2097..2103 are referenced only by P80 rows 56-62 and 70-74 (all N-RAW 4.1K, both quality tiers)."
+  },
+  {
+   "name": "frame-size label id 2100 lang 14: 2322->2752",
+   "eg_offset": "0x28FD83A",
+   "old": "330032003200",
+   "new": "370035003200",
+   "va": "0x42A5D83A",
+   "why": "'[FX] 4128x2322; ...' -> '[FX] 4128x2752; ...' for the seven 4.1K N-RAW rows. In-place, identical UTF-16 length, no pool table/offset moves. Census: ids 2097..2103 are referenced only by P80 rows 56-62 and 70-74 (all N-RAW 4.1K, both quality tiers)."
+  },
+  {
+   "name": "frame-size label id 2100 lang 15: 2322->2752",
+   "eg_offset": "0x2940622",
+   "old": "330032003200",
+   "new": "370035003200",
+   "va": "0x42AA0622",
+   "why": "'[FX] 4128x2322; ...' -> '[FX] 4128x2752; ...' for the seven 4.1K N-RAW rows. In-place, identical UTF-16 length, no pool table/offset moves. Census: ids 2097..2103 are referenced only by P80 rows 56-62 and 70-74 (all N-RAW 4.1K, both quality tiers)."
+  },
+  {
+   "name": "frame-size label id 2100 lang 16: 2322->2752",
+   "eg_offset": "0x297F4F0",
+   "old": "330032003200",
+   "new": "370035003200",
+   "va": "0x42ADF4F0",
+   "why": "'[FX] 4128x2322; ...' -> '[FX] 4128x2752; ...' for the seven 4.1K N-RAW rows. In-place, identical UTF-16 length, no pool table/offset moves. Census: ids 2097..2103 are referenced only by P80 rows 56-62 and 70-74 (all N-RAW 4.1K, both quality tiers)."
+  },
+  {
+   "name": "frame-size label id 2100 lang 17: 2322->2752",
+   "eg_offset": "0x29BCF32",
+   "old": "330032003200",
+   "new": "370035003200",
+   "va": "0x42B1CF32",
+   "why": "'[FX] 4128x2322; ...' -> '[FX] 4128x2752; ...' for the seven 4.1K N-RAW rows. In-place, identical UTF-16 length, no pool table/offset moves. Census: ids 2097..2103 are referenced only by P80 rows 56-62 and 70-74 (all N-RAW 4.1K, both quality tiers)."
+  },
+  {
+   "name": "frame-size label id 2100 lang 18: 2322->2752",
+   "eg_offset": "0x29F93A8",
+   "old": "330032003200",
+   "new": "370035003200",
+   "va": "0x42B593A8",
+   "why": "'[FX] 4128x2322; ...' -> '[FX] 4128x2752; ...' for the seven 4.1K N-RAW rows. In-place, identical UTF-16 length, no pool table/offset moves. Census: ids 2097..2103 are referenced only by P80 rows 56-62 and 70-74 (all N-RAW 4.1K, both quality tiers)."
+  },
+  {
+   "name": "frame-size label id 2100 lang 19: 2322->2752",
+   "eg_offset": "0x2A37F88",
+   "old": "330032003200",
+   "new": "370035003200",
+   "va": "0x42B97F88",
+   "why": "'[FX] 4128x2322; ...' -> '[FX] 4128x2752; ...' for the seven 4.1K N-RAW rows. In-place, identical UTF-16 length, no pool table/offset moves. Census: ids 2097..2103 are referenced only by P80 rows 56-62 and 70-74 (all N-RAW 4.1K, both quality tiers)."
+  },
+  {
+   "name": "frame-size label id 2100 lang 20: 2322->2752",
+   "eg_offset": "0x2A75D9E",
+   "old": "330032003200",
+   "new": "370035003200",
+   "va": "0x42BD5D9E",
+   "why": "'[FX] 4128x2322; ...' -> '[FX] 4128x2752; ...' for the seven 4.1K N-RAW rows. In-place, identical UTF-16 length, no pool table/offset moves. Census: ids 2097..2103 are referenced only by P80 rows 56-62 and 70-74 (all N-RAW 4.1K, both quality tiers)."
+  },
+  {
+   "name": "frame-size label id 2100 lang 21: 2322->2752",
+   "eg_offset": "0x2AB5078",
+   "old": "330032003200",
+   "new": "370035003200",
+   "va": "0x42C15078",
+   "why": "'[FX] 4128x2322; ...' -> '[FX] 4128x2752; ...' for the seven 4.1K N-RAW rows. In-place, identical UTF-16 length, no pool table/offset moves. Census: ids 2097..2103 are referenced only by P80 rows 56-62 and 70-74 (all N-RAW 4.1K, both quality tiers)."
+  },
+  {
+   "name": "frame-size label id 2100 lang 22: 2322->2752",
+   "eg_offset": "0x2AF983A",
+   "old": "330032003200",
+   "new": "370035003200",
+   "va": "0x42C5983A",
+   "why": "'[FX] 4128x2322; ...' -> '[FX] 4128x2752; ...' for the seven 4.1K N-RAW rows. In-place, identical UTF-16 length, no pool table/offset moves. Census: ids 2097..2103 are referenced only by P80 rows 56-62 and 70-74 (all N-RAW 4.1K, both quality tiers)."
+  },
+  {
+   "name": "frame-size label id 2100 lang 23: 2322->2752",
+   "eg_offset": "0x2B3DA92",
+   "old": "330032003200",
+   "new": "370035003200",
+   "va": "0x42C9DA92",
+   "why": "'[FX] 4128x2322; ...' -> '[FX] 4128x2752; ...' for the seven 4.1K N-RAW rows. In-place, identical UTF-16 length, no pool table/offset moves. Census: ids 2097..2103 are referenced only by P80 rows 56-62 and 70-74 (all N-RAW 4.1K, both quality tiers)."
+  },
+  {
+   "name": "frame-size label id 2100 lang 24: 2322->2752",
+   "eg_offset": "0x2B802A4",
+   "old": "330032003200",
+   "new": "370035003200",
+   "va": "0x42CE02A4",
+   "why": "'[FX] 4128x2322; ...' -> '[FX] 4128x2752; ...' for the seven 4.1K N-RAW rows. In-place, identical UTF-16 length, no pool table/offset moves. Census: ids 2097..2103 are referenced only by P80 rows 56-62 and 70-74 (all N-RAW 4.1K, both quality tiers)."
+  },
+  {
+   "name": "frame-size label id 2100 lang 25: 2322->2752",
+   "eg_offset": "0x2BBD4AE",
+   "old": "330032003200",
+   "new": "370035003200",
+   "va": "0x42D1D4AE",
+   "why": "'[FX] 4128x2322; ...' -> '[FX] 4128x2752; ...' for the seven 4.1K N-RAW rows. In-place, identical UTF-16 length, no pool table/offset moves. Census: ids 2097..2103 are referenced only by P80 rows 56-62 and 70-74 (all N-RAW 4.1K, both quality tiers)."
+  },
+  {
+   "name": "frame-size label id 2100 lang 26: 2322->2752",
+   "eg_offset": "0x2BFCD30",
+   "old": "330032003200",
+   "new": "370035003200",
+   "va": "0x42D5CD30",
+   "why": "'[FX] 4128x2322; ...' -> '[FX] 4128x2752; ...' for the seven 4.1K N-RAW rows. In-place, identical UTF-16 length, no pool table/offset moves. Census: ids 2097..2103 are referenced only by P80 rows 56-62 and 70-74 (all N-RAW 4.1K, both quality tiers)."
+  },
+  {
+   "name": "frame-size label id 2100 lang 27: 2322->2752",
+   "eg_offset": "0x2C3F2CE",
+   "old": "330032003200",
+   "new": "370035003200",
+   "va": "0x42D9F2CE",
+   "why": "'[FX] 4128x2322; ...' -> '[FX] 4128x2752; ...' for the seven 4.1K N-RAW rows. In-place, identical UTF-16 length, no pool table/offset moves. Census: ids 2097..2103 are referenced only by P80 rows 56-62 and 70-74 (all N-RAW 4.1K, both quality tiers)."
+  },
+  {
+   "name": "frame-size label id 2100 lang 28: 2322->2752",
+   "eg_offset": "0x2C7B19C",
+   "old": "330032003200",
+   "new": "370035003200",
+   "va": "0x42DDB19C",
+   "why": "'[FX] 4128x2322; ...' -> '[FX] 4128x2752; ...' for the seven 4.1K N-RAW rows. In-place, identical UTF-16 length, no pool table/offset moves. Census: ids 2097..2103 are referenced only by P80 rows 56-62 and 70-74 (all N-RAW 4.1K, both quality tiers)."
+  },
+  {
+   "name": "frame-size label id 2101 lang 0: 2322->2752",
+   "eg_offset": "0x2602860",
+   "old": "330032003200",
+   "new": "370035003200",
+   "va": "0x42762860",
+   "why": "'[FX] 4128x2322; ...' -> '[FX] 4128x2752; ...' for the seven 4.1K N-RAW rows. In-place, identical UTF-16 length, no pool table/offset moves. Census: ids 2097..2103 are referenced only by P80 rows 56-62 and 70-74 (all N-RAW 4.1K, both quality tiers)."
+  },
+  {
+   "name": "frame-size label id 2101 lang 1: 2322->2752",
+   "eg_offset": "0x262E5EA",
+   "old": "330032003200",
+   "new": "370035003200",
+   "va": "0x4278E5EA",
+   "why": "'[FX] 4128x2322; ...' -> '[FX] 4128x2752; ...' for the seven 4.1K N-RAW rows. In-place, identical UTF-16 length, no pool table/offset moves. Census: ids 2097..2103 are referenced only by P80 rows 56-62 and 70-74 (all N-RAW 4.1K, both quality tiers)."
+  },
+  {
+   "name": "frame-size label id 2101 lang 2: 2322->2752",
+   "eg_offset": "0x266F000",
+   "old": "330032003200",
+   "new": "370035003200",
+   "va": "0x427CF000",
+   "why": "'[FX] 4128x2322; ...' -> '[FX] 4128x2752; ...' for the seven 4.1K N-RAW rows. In-place, identical UTF-16 length, no pool table/offset moves. Census: ids 2097..2103 are referenced only by P80 rows 56-62 and 70-74 (all N-RAW 4.1K, both quality tiers)."
+  },
+  {
+   "name": "frame-size label id 2101 lang 3: 2322->2752",
+   "eg_offset": "0x26B6278",
+   "old": "330032003200",
+   "new": "370035003200",
+   "va": "0x42816278",
+   "why": "'[FX] 4128x2322; ...' -> '[FX] 4128x2752; ...' for the seven 4.1K N-RAW rows. In-place, identical UTF-16 length, no pool table/offset moves. Census: ids 2097..2103 are referenced only by P80 rows 56-62 and 70-74 (all N-RAW 4.1K, both quality tiers)."
+  },
+  {
+   "name": "frame-size label id 2101 lang 4: 2322->2752",
+   "eg_offset": "0x26FC16C",
+   "old": "330032003200",
+   "new": "370035003200",
+   "va": "0x4285C16C",
+   "why": "'[FX] 4128x2322; ...' -> '[FX] 4128x2752; ...' for the seven 4.1K N-RAW rows. In-place, identical UTF-16 length, no pool table/offset moves. Census: ids 2097..2103 are referenced only by P80 rows 56-62 and 70-74 (all N-RAW 4.1K, both quality tiers)."
+  },
+  {
+   "name": "frame-size label id 2101 lang 5: 2322->2752",
+   "eg_offset": "0x273F74E",
+   "old": "330032003200",
+   "new": "370035003200",
+   "va": "0x4289F74E",
+   "why": "'[FX] 4128x2322; ...' -> '[FX] 4128x2752; ...' for the seven 4.1K N-RAW rows. In-place, identical UTF-16 length, no pool table/offset moves. Census: ids 2097..2103 are referenced only by P80 rows 56-62 and 70-74 (all N-RAW 4.1K, both quality tiers)."
+  },
+  {
+   "name": "frame-size label id 2101 lang 6: 2322->2752",
+   "eg_offset": "0x278098E",
+   "old": "330032003200",
+   "new": "370035003200",
+   "va": "0x428E098E",
+   "why": "'[FX] 4128x2322; ...' -> '[FX] 4128x2752; ...' for the seven 4.1K N-RAW rows. In-place, identical UTF-16 length, no pool table/offset moves. Census: ids 2097..2103 are referenced only by P80 rows 56-62 and 70-74 (all N-RAW 4.1K, both quality tiers)."
+  },
+  {
+   "name": "frame-size label id 2101 lang 7: 2322->2752",
+   "eg_offset": "0x27BFC8E",
+   "old": "330032003200",
+   "new": "370035003200",
+   "va": "0x4291FC8E",
+   "why": "'[FX] 4128x2322; ...' -> '[FX] 4128x2752; ...' for the seven 4.1K N-RAW rows. In-place, identical UTF-16 length, no pool table/offset moves. Census: ids 2097..2103 are referenced only by P80 rows 56-62 and 70-74 (all N-RAW 4.1K, both quality tiers)."
+  },
+  {
+   "name": "frame-size label id 2101 lang 8: 2322->2752",
+   "eg_offset": "0x27EA028",
+   "old": "330032003200",
+   "new": "370035003200",
+   "va": "0x4294A028",
+   "why": "'[FX] 4128x2322; ...' -> '[FX] 4128x2752; ...' for the seven 4.1K N-RAW rows. In-place, identical UTF-16 length, no pool table/offset moves. Census: ids 2097..2103 are referenced only by P80 rows 56-62 and 70-74 (all N-RAW 4.1K, both quality tiers)."
+  },
+  {
+   "name": "frame-size label id 2101 lang 9: 2322->2752",
+   "eg_offset": "0x27FFA14",
+   "old": "330032003200",
+   "new": "370035003200",
+   "va": "0x4295FA14",
+   "why": "'[FX] 4128x2322; ...' -> '[FX] 4128x2752; ...' for the seven 4.1K N-RAW rows. In-place, identical UTF-16 length, no pool table/offset moves. Census: ids 2097..2103 are referenced only by P80 rows 56-62 and 70-74 (all N-RAW 4.1K, both quality tiers)."
+  },
+  {
+   "name": "frame-size label id 2101 lang 10: 2322->2752",
+   "eg_offset": "0x2819A32",
+   "old": "330032003200",
+   "new": "370035003200",
+   "va": "0x42979A32",
+   "why": "'[FX] 4128x2322; ...' -> '[FX] 4128x2752; ...' for the seven 4.1K N-RAW rows. In-place, identical UTF-16 length, no pool table/offset moves. Census: ids 2097..2103 are referenced only by P80 rows 56-62 and 70-74 (all N-RAW 4.1K, both quality tiers)."
+  },
+  {
+   "name": "frame-size label id 2101 lang 11: 2322->2752",
+   "eg_offset": "0x2849778",
+   "old": "330032003200",
+   "new": "370035003200",
+   "va": "0x429A9778",
+   "why": "'[FX] 4128x2322; ...' -> '[FX] 4128x2752; ...' for the seven 4.1K N-RAW rows. In-place, identical UTF-16 length, no pool table/offset moves. Census: ids 2097..2103 are referenced only by P80 rows 56-62 and 70-74 (all N-RAW 4.1K, both quality tiers)."
+  },
+  {
+   "name": "frame-size label id 2101 lang 12: 2322->2752",
+   "eg_offset": "0x28835A8",
+   "old": "330032003200",
+   "new": "370035003200",
+   "va": "0x429E35A8",
+   "why": "'[FX] 4128x2322; ...' -> '[FX] 4128x2752; ...' for the seven 4.1K N-RAW rows. In-place, identical UTF-16 length, no pool table/offset moves. Census: ids 2097..2103 are referenced only by P80 rows 56-62 and 70-74 (all N-RAW 4.1K, both quality tiers)."
+  },
+  {
+   "name": "frame-size label id 2101 lang 13: 2322->2752",
+   "eg_offset": "0x28BCCB2",
+   "old": "330032003200",
+   "new": "370035003200",
+   "va": "0x42A1CCB2",
+   "why": "'[FX] 4128x2322; ...' -> '[FX] 4128x2752; ...' for the seven 4.1K N-RAW rows. In-place, identical UTF-16 length, no pool table/offset moves. Census: ids 2097..2103 are referenced only by P80 rows 56-62 and 70-74 (all N-RAW 4.1K, both quality tiers)."
+  },
+  {
+   "name": "frame-size label id 2101 lang 14: 2322->2752",
+   "eg_offset": "0x28FD864",
+   "old": "330032003200",
+   "new": "370035003200",
+   "va": "0x42A5D864",
+   "why": "'[FX] 4128x2322; ...' -> '[FX] 4128x2752; ...' for the seven 4.1K N-RAW rows. In-place, identical UTF-16 length, no pool table/offset moves. Census: ids 2097..2103 are referenced only by P80 rows 56-62 and 70-74 (all N-RAW 4.1K, both quality tiers)."
+  },
+  {
+   "name": "frame-size label id 2101 lang 15: 2322->2752",
+   "eg_offset": "0x294064C",
+   "old": "330032003200",
+   "new": "370035003200",
+   "va": "0x42AA064C",
+   "why": "'[FX] 4128x2322; ...' -> '[FX] 4128x2752; ...' for the seven 4.1K N-RAW rows. In-place, identical UTF-16 length, no pool table/offset moves. Census: ids 2097..2103 are referenced only by P80 rows 56-62 and 70-74 (all N-RAW 4.1K, both quality tiers)."
+  },
+  {
+   "name": "frame-size label id 2101 lang 16: 2322->2752",
+   "eg_offset": "0x297F51E",
+   "old": "330032003200",
+   "new": "370035003200",
+   "va": "0x42ADF51E",
+   "why": "'[FX] 4128x2322; ...' -> '[FX] 4128x2752; ...' for the seven 4.1K N-RAW rows. In-place, identical UTF-16 length, no pool table/offset moves. Census: ids 2097..2103 are referenced only by P80 rows 56-62 and 70-74 (all N-RAW 4.1K, both quality tiers)."
+  },
+  {
+   "name": "frame-size label id 2101 lang 17: 2322->2752",
+   "eg_offset": "0x29BCF5C",
+   "old": "330032003200",
+   "new": "370035003200",
+   "va": "0x42B1CF5C",
+   "why": "'[FX] 4128x2322; ...' -> '[FX] 4128x2752; ...' for the seven 4.1K N-RAW rows. In-place, identical UTF-16 length, no pool table/offset moves. Census: ids 2097..2103 are referenced only by P80 rows 56-62 and 70-74 (all N-RAW 4.1K, both quality tiers)."
+  },
+  {
+   "name": "frame-size label id 2101 lang 18: 2322->2752",
+   "eg_offset": "0x29F93D4",
+   "old": "330032003200",
+   "new": "370035003200",
+   "va": "0x42B593D4",
+   "why": "'[FX] 4128x2322; ...' -> '[FX] 4128x2752; ...' for the seven 4.1K N-RAW rows. In-place, identical UTF-16 length, no pool table/offset moves. Census: ids 2097..2103 are referenced only by P80 rows 56-62 and 70-74 (all N-RAW 4.1K, both quality tiers)."
+  },
+  {
+   "name": "frame-size label id 2101 lang 19: 2322->2752",
+   "eg_offset": "0x2A37FB2",
+   "old": "330032003200",
+   "new": "370035003200",
+   "va": "0x42B97FB2",
+   "why": "'[FX] 4128x2322; ...' -> '[FX] 4128x2752; ...' for the seven 4.1K N-RAW rows. In-place, identical UTF-16 length, no pool table/offset moves. Census: ids 2097..2103 are referenced only by P80 rows 56-62 and 70-74 (all N-RAW 4.1K, both quality tiers)."
+  },
+  {
+   "name": "frame-size label id 2101 lang 20: 2322->2752",
+   "eg_offset": "0x2A75DC8",
+   "old": "330032003200",
+   "new": "370035003200",
+   "va": "0x42BD5DC8",
+   "why": "'[FX] 4128x2322; ...' -> '[FX] 4128x2752; ...' for the seven 4.1K N-RAW rows. In-place, identical UTF-16 length, no pool table/offset moves. Census: ids 2097..2103 are referenced only by P80 rows 56-62 and 70-74 (all N-RAW 4.1K, both quality tiers)."
+  },
+  {
+   "name": "frame-size label id 2101 lang 21: 2322->2752",
+   "eg_offset": "0x2AB50A6",
+   "old": "330032003200",
+   "new": "370035003200",
+   "va": "0x42C150A6",
+   "why": "'[FX] 4128x2322; ...' -> '[FX] 4128x2752; ...' for the seven 4.1K N-RAW rows. In-place, identical UTF-16 length, no pool table/offset moves. Census: ids 2097..2103 are referenced only by P80 rows 56-62 and 70-74 (all N-RAW 4.1K, both quality tiers)."
+  },
+  {
+   "name": "frame-size label id 2101 lang 22: 2322->2752",
+   "eg_offset": "0x2AF9868",
+   "old": "330032003200",
+   "new": "370035003200",
+   "va": "0x42C59868",
+   "why": "'[FX] 4128x2322; ...' -> '[FX] 4128x2752; ...' for the seven 4.1K N-RAW rows. In-place, identical UTF-16 length, no pool table/offset moves. Census: ids 2097..2103 are referenced only by P80 rows 56-62 and 70-74 (all N-RAW 4.1K, both quality tiers)."
+  },
+  {
+   "name": "frame-size label id 2101 lang 23: 2322->2752",
+   "eg_offset": "0x2B3DABC",
+   "old": "330032003200",
+   "new": "370035003200",
+   "va": "0x42C9DABC",
+   "why": "'[FX] 4128x2322; ...' -> '[FX] 4128x2752; ...' for the seven 4.1K N-RAW rows. In-place, identical UTF-16 length, no pool table/offset moves. Census: ids 2097..2103 are referenced only by P80 rows 56-62 and 70-74 (all N-RAW 4.1K, both quality tiers)."
+  },
+  {
+   "name": "frame-size label id 2101 lang 24: 2322->2752",
+   "eg_offset": "0x2B802D2",
+   "old": "330032003200",
+   "new": "370035003200",
+   "va": "0x42CE02D2",
+   "why": "'[FX] 4128x2322; ...' -> '[FX] 4128x2752; ...' for the seven 4.1K N-RAW rows. In-place, identical UTF-16 length, no pool table/offset moves. Census: ids 2097..2103 are referenced only by P80 rows 56-62 and 70-74 (all N-RAW 4.1K, both quality tiers)."
+  },
+  {
+   "name": "frame-size label id 2101 lang 25: 2322->2752",
+   "eg_offset": "0x2BBD4D8",
+   "old": "330032003200",
+   "new": "370035003200",
+   "va": "0x42D1D4D8",
+   "why": "'[FX] 4128x2322; ...' -> '[FX] 4128x2752; ...' for the seven 4.1K N-RAW rows. In-place, identical UTF-16 length, no pool table/offset moves. Census: ids 2097..2103 are referenced only by P80 rows 56-62 and 70-74 (all N-RAW 4.1K, both quality tiers)."
+  },
+  {
+   "name": "frame-size label id 2101 lang 26: 2322->2752",
+   "eg_offset": "0x2BFCD5A",
+   "old": "330032003200",
+   "new": "370035003200",
+   "va": "0x42D5CD5A",
+   "why": "'[FX] 4128x2322; ...' -> '[FX] 4128x2752; ...' for the seven 4.1K N-RAW rows. In-place, identical UTF-16 length, no pool table/offset moves. Census: ids 2097..2103 are referenced only by P80 rows 56-62 and 70-74 (all N-RAW 4.1K, both quality tiers)."
+  },
+  {
+   "name": "frame-size label id 2101 lang 27: 2322->2752",
+   "eg_offset": "0x2C3F2F8",
+   "old": "330032003200",
+   "new": "370035003200",
+   "va": "0x42D9F2F8",
+   "why": "'[FX] 4128x2322; ...' -> '[FX] 4128x2752; ...' for the seven 4.1K N-RAW rows. In-place, identical UTF-16 length, no pool table/offset moves. Census: ids 2097..2103 are referenced only by P80 rows 56-62 and 70-74 (all N-RAW 4.1K, both quality tiers)."
+  },
+  {
+   "name": "frame-size label id 2101 lang 28: 2322->2752",
+   "eg_offset": "0x2C7B1CE",
+   "old": "330032003200",
+   "new": "370035003200",
+   "va": "0x42DDB1CE",
+   "why": "'[FX] 4128x2322; ...' -> '[FX] 4128x2752; ...' for the seven 4.1K N-RAW rows. In-place, identical UTF-16 length, no pool table/offset moves. Census: ids 2097..2103 are referenced only by P80 rows 56-62 and 70-74 (all N-RAW 4.1K, both quality tiers)."
+  },
+  {
+   "name": "frame-size label id 2102 lang 0: 2322->2752",
+   "eg_offset": "0x2602886",
+   "old": "330032003200",
+   "new": "370035003200",
+   "va": "0x42762886",
+   "why": "'[FX] 4128x2322; ...' -> '[FX] 4128x2752; ...' for the seven 4.1K N-RAW rows. In-place, identical UTF-16 length, no pool table/offset moves. Census: ids 2097..2103 are referenced only by P80 rows 56-62 and 70-74 (all N-RAW 4.1K, both quality tiers)."
+  },
+  {
+   "name": "frame-size label id 2102 lang 1: 2322->2752",
+   "eg_offset": "0x262E614",
+   "old": "330032003200",
+   "new": "370035003200",
+   "va": "0x4278E614",
+   "why": "'[FX] 4128x2322; ...' -> '[FX] 4128x2752; ...' for the seven 4.1K N-RAW rows. In-place, identical UTF-16 length, no pool table/offset moves. Census: ids 2097..2103 are referenced only by P80 rows 56-62 and 70-74 (all N-RAW 4.1K, both quality tiers)."
+  },
+  {
+   "name": "frame-size label id 2102 lang 2: 2322->2752",
+   "eg_offset": "0x266F02A",
+   "old": "330032003200",
+   "new": "370035003200",
+   "va": "0x427CF02A",
+   "why": "'[FX] 4128x2322; ...' -> '[FX] 4128x2752; ...' for the seven 4.1K N-RAW rows. In-place, identical UTF-16 length, no pool table/offset moves. Census: ids 2097..2103 are referenced only by P80 rows 56-62 and 70-74 (all N-RAW 4.1K, both quality tiers)."
+  },
+  {
+   "name": "frame-size label id 2102 lang 3: 2322->2752",
+   "eg_offset": "0x26B62A4",
+   "old": "330032003200",
+   "new": "370035003200",
+   "va": "0x428162A4",
+   "why": "'[FX] 4128x2322; ...' -> '[FX] 4128x2752; ...' for the seven 4.1K N-RAW rows. In-place, identical UTF-16 length, no pool table/offset moves. Census: ids 2097..2103 are referenced only by P80 rows 56-62 and 70-74 (all N-RAW 4.1K, both quality tiers)."
+  },
+  {
+   "name": "frame-size label id 2102 lang 4: 2322->2752",
+   "eg_offset": "0x26FC19A",
+   "old": "330032003200",
+   "new": "370035003200",
+   "va": "0x4285C19A",
+   "why": "'[FX] 4128x2322; ...' -> '[FX] 4128x2752; ...' for the seven 4.1K N-RAW rows. In-place, identical UTF-16 length, no pool table/offset moves. Census: ids 2097..2103 are referenced only by P80 rows 56-62 and 70-74 (all N-RAW 4.1K, both quality tiers)."
+  },
+  {
+   "name": "frame-size label id 2102 lang 5: 2322->2752",
+   "eg_offset": "0x273F778",
+   "old": "330032003200",
+   "new": "370035003200",
+   "va": "0x4289F778",
+   "why": "'[FX] 4128x2322; ...' -> '[FX] 4128x2752; ...' for the seven 4.1K N-RAW rows. In-place, identical UTF-16 length, no pool table/offset moves. Census: ids 2097..2103 are referenced only by P80 rows 56-62 and 70-74 (all N-RAW 4.1K, both quality tiers)."
+  },
+  {
+   "name": "frame-size label id 2102 lang 6: 2322->2752",
+   "eg_offset": "0x27809C0",
+   "old": "330032003200",
+   "new": "370035003200",
+   "va": "0x428E09C0",
+   "why": "'[FX] 4128x2322; ...' -> '[FX] 4128x2752; ...' for the seven 4.1K N-RAW rows. In-place, identical UTF-16 length, no pool table/offset moves. Census: ids 2097..2103 are referenced only by P80 rows 56-62 and 70-74 (all N-RAW 4.1K, both quality tiers)."
+  },
+  {
+   "name": "frame-size label id 2102 lang 7: 2322->2752",
+   "eg_offset": "0x27BFCB8",
+   "old": "330032003200",
+   "new": "370035003200",
+   "va": "0x4291FCB8",
+   "why": "'[FX] 4128x2322; ...' -> '[FX] 4128x2752; ...' for the seven 4.1K N-RAW rows. In-place, identical UTF-16 length, no pool table/offset moves. Census: ids 2097..2103 are referenced only by P80 rows 56-62 and 70-74 (all N-RAW 4.1K, both quality tiers)."
+  },
+  {
+   "name": "frame-size label id 2102 lang 8: 2322->2752",
+   "eg_offset": "0x27EA050",
+   "old": "330032003200",
+   "new": "370035003200",
+   "va": "0x4294A050",
+   "why": "'[FX] 4128x2322; ...' -> '[FX] 4128x2752; ...' for the seven 4.1K N-RAW rows. In-place, identical UTF-16 length, no pool table/offset moves. Census: ids 2097..2103 are referenced only by P80 rows 56-62 and 70-74 (all N-RAW 4.1K, both quality tiers)."
+  },
+  {
+   "name": "frame-size label id 2102 lang 9: 2322->2752",
+   "eg_offset": "0x27FFA3C",
+   "old": "330032003200",
+   "new": "370035003200",
+   "va": "0x4295FA3C",
+   "why": "'[FX] 4128x2322; ...' -> '[FX] 4128x2752; ...' for the seven 4.1K N-RAW rows. In-place, identical UTF-16 length, no pool table/offset moves. Census: ids 2097..2103 are referenced only by P80 rows 56-62 and 70-74 (all N-RAW 4.1K, both quality tiers)."
+  },
+  {
+   "name": "frame-size label id 2102 lang 10: 2322->2752",
+   "eg_offset": "0x2819A5E",
+   "old": "330032003200",
+   "new": "370035003200",
+   "va": "0x42979A5E",
+   "why": "'[FX] 4128x2322; ...' -> '[FX] 4128x2752; ...' for the seven 4.1K N-RAW rows. In-place, identical UTF-16 length, no pool table/offset moves. Census: ids 2097..2103 are referenced only by P80 rows 56-62 and 70-74 (all N-RAW 4.1K, both quality tiers)."
+  },
+  {
+   "name": "frame-size label id 2102 lang 11: 2322->2752",
+   "eg_offset": "0x28497A6",
+   "old": "330032003200",
+   "new": "370035003200",
+   "va": "0x429A97A6",
+   "why": "'[FX] 4128x2322; ...' -> '[FX] 4128x2752; ...' for the seven 4.1K N-RAW rows. In-place, identical UTF-16 length, no pool table/offset moves. Census: ids 2097..2103 are referenced only by P80 rows 56-62 and 70-74 (all N-RAW 4.1K, both quality tiers)."
+  },
+  {
+   "name": "frame-size label id 2102 lang 12: 2322->2752",
+   "eg_offset": "0x28835D2",
+   "old": "330032003200",
+   "new": "370035003200",
+   "va": "0x429E35D2",
+   "why": "'[FX] 4128x2322; ...' -> '[FX] 4128x2752; ...' for the seven 4.1K N-RAW rows. In-place, identical UTF-16 length, no pool table/offset moves. Census: ids 2097..2103 are referenced only by P80 rows 56-62 and 70-74 (all N-RAW 4.1K, both quality tiers)."
+  },
+  {
+   "name": "frame-size label id 2102 lang 13: 2322->2752",
+   "eg_offset": "0x28BCCDC",
+   "old": "330032003200",
+   "new": "370035003200",
+   "va": "0x42A1CCDC",
+   "why": "'[FX] 4128x2322; ...' -> '[FX] 4128x2752; ...' for the seven 4.1K N-RAW rows. In-place, identical UTF-16 length, no pool table/offset moves. Census: ids 2097..2103 are referenced only by P80 rows 56-62 and 70-74 (all N-RAW 4.1K, both quality tiers)."
+  },
+  {
+   "name": "frame-size label id 2102 lang 14: 2322->2752",
+   "eg_offset": "0x28FD88E",
+   "old": "330032003200",
+   "new": "370035003200",
+   "va": "0x42A5D88E",
+   "why": "'[FX] 4128x2322; ...' -> '[FX] 4128x2752; ...' for the seven 4.1K N-RAW rows. In-place, identical UTF-16 length, no pool table/offset moves. Census: ids 2097..2103 are referenced only by P80 rows 56-62 and 70-74 (all N-RAW 4.1K, both quality tiers)."
+  },
+  {
+   "name": "frame-size label id 2102 lang 15: 2322->2752",
+   "eg_offset": "0x2940676",
+   "old": "330032003200",
+   "new": "370035003200",
+   "va": "0x42AA0676",
+   "why": "'[FX] 4128x2322; ...' -> '[FX] 4128x2752; ...' for the seven 4.1K N-RAW rows. In-place, identical UTF-16 length, no pool table/offset moves. Census: ids 2097..2103 are referenced only by P80 rows 56-62 and 70-74 (all N-RAW 4.1K, both quality tiers)."
+  },
+  {
+   "name": "frame-size label id 2102 lang 16: 2322->2752",
+   "eg_offset": "0x297F54C",
+   "old": "330032003200",
+   "new": "370035003200",
+   "va": "0x42ADF54C",
+   "why": "'[FX] 4128x2322; ...' -> '[FX] 4128x2752; ...' for the seven 4.1K N-RAW rows. In-place, identical UTF-16 length, no pool table/offset moves. Census: ids 2097..2103 are referenced only by P80 rows 56-62 and 70-74 (all N-RAW 4.1K, both quality tiers)."
+  },
+  {
+   "name": "frame-size label id 2102 lang 17: 2322->2752",
+   "eg_offset": "0x29BCF86",
+   "old": "330032003200",
+   "new": "370035003200",
+   "va": "0x42B1CF86",
+   "why": "'[FX] 4128x2322; ...' -> '[FX] 4128x2752; ...' for the seven 4.1K N-RAW rows. In-place, identical UTF-16 length, no pool table/offset moves. Census: ids 2097..2103 are referenced only by P80 rows 56-62 and 70-74 (all N-RAW 4.1K, both quality tiers)."
+  },
+  {
+   "name": "frame-size label id 2102 lang 18: 2322->2752",
+   "eg_offset": "0x29F9400",
+   "old": "330032003200",
+   "new": "370035003200",
+   "va": "0x42B59400",
+   "why": "'[FX] 4128x2322; ...' -> '[FX] 4128x2752; ...' for the seven 4.1K N-RAW rows. In-place, identical UTF-16 length, no pool table/offset moves. Census: ids 2097..2103 are referenced only by P80 rows 56-62 and 70-74 (all N-RAW 4.1K, both quality tiers)."
+  },
+  {
+   "name": "frame-size label id 2102 lang 19: 2322->2752",
+   "eg_offset": "0x2A37FDC",
+   "old": "330032003200",
+   "new": "370035003200",
+   "va": "0x42B97FDC",
+   "why": "'[FX] 4128x2322; ...' -> '[FX] 4128x2752; ...' for the seven 4.1K N-RAW rows. In-place, identical UTF-16 length, no pool table/offset moves. Census: ids 2097..2103 are referenced only by P80 rows 56-62 and 70-74 (all N-RAW 4.1K, both quality tiers)."
+  },
+  {
+   "name": "frame-size label id 2102 lang 20: 2322->2752",
+   "eg_offset": "0x2A75DF2",
+   "old": "330032003200",
+   "new": "370035003200",
+   "va": "0x42BD5DF2",
+   "why": "'[FX] 4128x2322; ...' -> '[FX] 4128x2752; ...' for the seven 4.1K N-RAW rows. In-place, identical UTF-16 length, no pool table/offset moves. Census: ids 2097..2103 are referenced only by P80 rows 56-62 and 70-74 (all N-RAW 4.1K, both quality tiers)."
+  },
+  {
+   "name": "frame-size label id 2102 lang 21: 2322->2752",
+   "eg_offset": "0x2AB50D4",
+   "old": "330032003200",
+   "new": "370035003200",
+   "va": "0x42C150D4",
+   "why": "'[FX] 4128x2322; ...' -> '[FX] 4128x2752; ...' for the seven 4.1K N-RAW rows. In-place, identical UTF-16 length, no pool table/offset moves. Census: ids 2097..2103 are referenced only by P80 rows 56-62 and 70-74 (all N-RAW 4.1K, both quality tiers)."
+  },
+  {
+   "name": "frame-size label id 2102 lang 22: 2322->2752",
+   "eg_offset": "0x2AF9896",
+   "old": "330032003200",
+   "new": "370035003200",
+   "va": "0x42C59896",
+   "why": "'[FX] 4128x2322; ...' -> '[FX] 4128x2752; ...' for the seven 4.1K N-RAW rows. In-place, identical UTF-16 length, no pool table/offset moves. Census: ids 2097..2103 are referenced only by P80 rows 56-62 and 70-74 (all N-RAW 4.1K, both quality tiers)."
+  },
+  {
+   "name": "frame-size label id 2102 lang 23: 2322->2752",
+   "eg_offset": "0x2B3DAE6",
+   "old": "330032003200",
+   "new": "370035003200",
+   "va": "0x42C9DAE6",
+   "why": "'[FX] 4128x2322; ...' -> '[FX] 4128x2752; ...' for the seven 4.1K N-RAW rows. In-place, identical UTF-16 length, no pool table/offset moves. Census: ids 2097..2103 are referenced only by P80 rows 56-62 and 70-74 (all N-RAW 4.1K, both quality tiers)."
+  },
+  {
+   "name": "frame-size label id 2102 lang 24: 2322->2752",
+   "eg_offset": "0x2B80300",
+   "old": "330032003200",
+   "new": "370035003200",
+   "va": "0x42CE0300",
+   "why": "'[FX] 4128x2322; ...' -> '[FX] 4128x2752; ...' for the seven 4.1K N-RAW rows. In-place, identical UTF-16 length, no pool table/offset moves. Census: ids 2097..2103 are referenced only by P80 rows 56-62 and 70-74 (all N-RAW 4.1K, both quality tiers)."
+  },
+  {
+   "name": "frame-size label id 2102 lang 25: 2322->2752",
+   "eg_offset": "0x2BBD502",
+   "old": "330032003200",
+   "new": "370035003200",
+   "va": "0x42D1D502",
+   "why": "'[FX] 4128x2322; ...' -> '[FX] 4128x2752; ...' for the seven 4.1K N-RAW rows. In-place, identical UTF-16 length, no pool table/offset moves. Census: ids 2097..2103 are referenced only by P80 rows 56-62 and 70-74 (all N-RAW 4.1K, both quality tiers)."
+  },
+  {
+   "name": "frame-size label id 2102 lang 26: 2322->2752",
+   "eg_offset": "0x2BFCD84",
+   "old": "330032003200",
+   "new": "370035003200",
+   "va": "0x42D5CD84",
+   "why": "'[FX] 4128x2322; ...' -> '[FX] 4128x2752; ...' for the seven 4.1K N-RAW rows. In-place, identical UTF-16 length, no pool table/offset moves. Census: ids 2097..2103 are referenced only by P80 rows 56-62 and 70-74 (all N-RAW 4.1K, both quality tiers)."
+  },
+  {
+   "name": "frame-size label id 2102 lang 27: 2322->2752",
+   "eg_offset": "0x2C3F322",
+   "old": "330032003200",
+   "new": "370035003200",
+   "va": "0x42D9F322",
+   "why": "'[FX] 4128x2322; ...' -> '[FX] 4128x2752; ...' for the seven 4.1K N-RAW rows. In-place, identical UTF-16 length, no pool table/offset moves. Census: ids 2097..2103 are referenced only by P80 rows 56-62 and 70-74 (all N-RAW 4.1K, both quality tiers)."
+  },
+  {
+   "name": "frame-size label id 2102 lang 28: 2322->2752",
+   "eg_offset": "0x2C7B200",
+   "old": "330032003200",
+   "new": "370035003200",
+   "va": "0x42DDB200",
+   "why": "'[FX] 4128x2322; ...' -> '[FX] 4128x2752; ...' for the seven 4.1K N-RAW rows. In-place, identical UTF-16 length, no pool table/offset moves. Census: ids 2097..2103 are referenced only by P80 rows 56-62 and 70-74 (all N-RAW 4.1K, both quality tiers)."
+  },
+  {
+   "name": "frame-size label id 2103 lang 0: 2322->2752",
+   "eg_offset": "0x26028AC",
+   "old": "330032003200",
+   "new": "370035003200",
+   "va": "0x427628AC",
+   "why": "'[FX] 4128x2322; ...' -> '[FX] 4128x2752; ...' for the seven 4.1K N-RAW rows. In-place, identical UTF-16 length, no pool table/offset moves. Census: ids 2097..2103 are referenced only by P80 rows 56-62 and 70-74 (all N-RAW 4.1K, both quality tiers)."
+  },
+  {
+   "name": "frame-size label id 2103 lang 1: 2322->2752",
+   "eg_offset": "0x262E63E",
+   "old": "330032003200",
+   "new": "370035003200",
+   "va": "0x4278E63E",
+   "why": "'[FX] 4128x2322; ...' -> '[FX] 4128x2752; ...' for the seven 4.1K N-RAW rows. In-place, identical UTF-16 length, no pool table/offset moves. Census: ids 2097..2103 are referenced only by P80 rows 56-62 and 70-74 (all N-RAW 4.1K, both quality tiers)."
+  },
+  {
+   "name": "frame-size label id 2103 lang 2: 2322->2752",
+   "eg_offset": "0x266F054",
+   "old": "330032003200",
+   "new": "370035003200",
+   "va": "0x427CF054",
+   "why": "'[FX] 4128x2322; ...' -> '[FX] 4128x2752; ...' for the seven 4.1K N-RAW rows. In-place, identical UTF-16 length, no pool table/offset moves. Census: ids 2097..2103 are referenced only by P80 rows 56-62 and 70-74 (all N-RAW 4.1K, both quality tiers)."
+  },
+  {
+   "name": "frame-size label id 2103 lang 3: 2322->2752",
+   "eg_offset": "0x26B62D0",
+   "old": "330032003200",
+   "new": "370035003200",
+   "va": "0x428162D0",
+   "why": "'[FX] 4128x2322; ...' -> '[FX] 4128x2752; ...' for the seven 4.1K N-RAW rows. In-place, identical UTF-16 length, no pool table/offset moves. Census: ids 2097..2103 are referenced only by P80 rows 56-62 and 70-74 (all N-RAW 4.1K, both quality tiers)."
+  },
+  {
+   "name": "frame-size label id 2103 lang 4: 2322->2752",
+   "eg_offset": "0x26FC1C8",
+   "old": "330032003200",
+   "new": "370035003200",
+   "va": "0x4285C1C8",
+   "why": "'[FX] 4128x2322; ...' -> '[FX] 4128x2752; ...' for the seven 4.1K N-RAW rows. In-place, identical UTF-16 length, no pool table/offset moves. Census: ids 2097..2103 are referenced only by P80 rows 56-62 and 70-74 (all N-RAW 4.1K, both quality tiers)."
+  },
+  {
+   "name": "frame-size label id 2103 lang 5: 2322->2752",
+   "eg_offset": "0x273F7A2",
+   "old": "330032003200",
+   "new": "370035003200",
+   "va": "0x4289F7A2",
+   "why": "'[FX] 4128x2322; ...' -> '[FX] 4128x2752; ...' for the seven 4.1K N-RAW rows. In-place, identical UTF-16 length, no pool table/offset moves. Census: ids 2097..2103 are referenced only by P80 rows 56-62 and 70-74 (all N-RAW 4.1K, both quality tiers)."
+  },
+  {
+   "name": "frame-size label id 2103 lang 6: 2322->2752",
+   "eg_offset": "0x27809F2",
+   "old": "330032003200",
+   "new": "370035003200",
+   "va": "0x428E09F2",
+   "why": "'[FX] 4128x2322; ...' -> '[FX] 4128x2752; ...' for the seven 4.1K N-RAW rows. In-place, identical UTF-16 length, no pool table/offset moves. Census: ids 2097..2103 are referenced only by P80 rows 56-62 and 70-74 (all N-RAW 4.1K, both quality tiers)."
+  },
+  {
+   "name": "frame-size label id 2103 lang 7: 2322->2752",
+   "eg_offset": "0x27BFCE2",
+   "old": "330032003200",
+   "new": "370035003200",
+   "va": "0x4291FCE2",
+   "why": "'[FX] 4128x2322; ...' -> '[FX] 4128x2752; ...' for the seven 4.1K N-RAW rows. In-place, identical UTF-16 length, no pool table/offset moves. Census: ids 2097..2103 are referenced only by P80 rows 56-62 and 70-74 (all N-RAW 4.1K, both quality tiers)."
+  },
+  {
+   "name": "frame-size label id 2103 lang 8: 2322->2752",
+   "eg_offset": "0x27EA078",
+   "old": "330032003200",
+   "new": "370035003200",
+   "va": "0x4294A078",
+   "why": "'[FX] 4128x2322; ...' -> '[FX] 4128x2752; ...' for the seven 4.1K N-RAW rows. In-place, identical UTF-16 length, no pool table/offset moves. Census: ids 2097..2103 are referenced only by P80 rows 56-62 and 70-74 (all N-RAW 4.1K, both quality tiers)."
+  },
+  {
+   "name": "frame-size label id 2103 lang 9: 2322->2752",
+   "eg_offset": "0x27FFA64",
+   "old": "330032003200",
+   "new": "370035003200",
+   "va": "0x4295FA64",
+   "why": "'[FX] 4128x2322; ...' -> '[FX] 4128x2752; ...' for the seven 4.1K N-RAW rows. In-place, identical UTF-16 length, no pool table/offset moves. Census: ids 2097..2103 are referenced only by P80 rows 56-62 and 70-74 (all N-RAW 4.1K, both quality tiers)."
+  },
+  {
+   "name": "frame-size label id 2103 lang 10: 2322->2752",
+   "eg_offset": "0x2819A8A",
+   "old": "330032003200",
+   "new": "370035003200",
+   "va": "0x42979A8A",
+   "why": "'[FX] 4128x2322; ...' -> '[FX] 4128x2752; ...' for the seven 4.1K N-RAW rows. In-place, identical UTF-16 length, no pool table/offset moves. Census: ids 2097..2103 are referenced only by P80 rows 56-62 and 70-74 (all N-RAW 4.1K, both quality tiers)."
+  },
+  {
+   "name": "frame-size label id 2103 lang 11: 2322->2752",
+   "eg_offset": "0x28497D4",
+   "old": "330032003200",
+   "new": "370035003200",
+   "va": "0x429A97D4",
+   "why": "'[FX] 4128x2322; ...' -> '[FX] 4128x2752; ...' for the seven 4.1K N-RAW rows. In-place, identical UTF-16 length, no pool table/offset moves. Census: ids 2097..2103 are referenced only by P80 rows 56-62 and 70-74 (all N-RAW 4.1K, both quality tiers)."
+  },
+  {
+   "name": "frame-size label id 2103 lang 12: 2322->2752",
+   "eg_offset": "0x28835FC",
+   "old": "330032003200",
+   "new": "370035003200",
+   "va": "0x429E35FC",
+   "why": "'[FX] 4128x2322; ...' -> '[FX] 4128x2752; ...' for the seven 4.1K N-RAW rows. In-place, identical UTF-16 length, no pool table/offset moves. Census: ids 2097..2103 are referenced only by P80 rows 56-62 and 70-74 (all N-RAW 4.1K, both quality tiers)."
+  },
+  {
+   "name": "frame-size label id 2103 lang 13: 2322->2752",
+   "eg_offset": "0x28BCD06",
+   "old": "330032003200",
+   "new": "370035003200",
+   "va": "0x42A1CD06",
+   "why": "'[FX] 4128x2322; ...' -> '[FX] 4128x2752; ...' for the seven 4.1K N-RAW rows. In-place, identical UTF-16 length, no pool table/offset moves. Census: ids 2097..2103 are referenced only by P80 rows 56-62 and 70-74 (all N-RAW 4.1K, both quality tiers)."
+  },
+  {
+   "name": "frame-size label id 2103 lang 14: 2322->2752",
+   "eg_offset": "0x28FD8B8",
+   "old": "330032003200",
+   "new": "370035003200",
+   "va": "0x42A5D8B8",
+   "why": "'[FX] 4128x2322; ...' -> '[FX] 4128x2752; ...' for the seven 4.1K N-RAW rows. In-place, identical UTF-16 length, no pool table/offset moves. Census: ids 2097..2103 are referenced only by P80 rows 56-62 and 70-74 (all N-RAW 4.1K, both quality tiers)."
+  },
+  {
+   "name": "frame-size label id 2103 lang 15: 2322->2752",
+   "eg_offset": "0x29406A0",
+   "old": "330032003200",
+   "new": "370035003200",
+   "va": "0x42AA06A0",
+   "why": "'[FX] 4128x2322; ...' -> '[FX] 4128x2752; ...' for the seven 4.1K N-RAW rows. In-place, identical UTF-16 length, no pool table/offset moves. Census: ids 2097..2103 are referenced only by P80 rows 56-62 and 70-74 (all N-RAW 4.1K, both quality tiers)."
+  },
+  {
+   "name": "frame-size label id 2103 lang 16: 2322->2752",
+   "eg_offset": "0x297F57A",
+   "old": "330032003200",
+   "new": "370035003200",
+   "va": "0x42ADF57A",
+   "why": "'[FX] 4128x2322; ...' -> '[FX] 4128x2752; ...' for the seven 4.1K N-RAW rows. In-place, identical UTF-16 length, no pool table/offset moves. Census: ids 2097..2103 are referenced only by P80 rows 56-62 and 70-74 (all N-RAW 4.1K, both quality tiers)."
+  },
+  {
+   "name": "frame-size label id 2103 lang 17: 2322->2752",
+   "eg_offset": "0x29BCFB0",
+   "old": "330032003200",
+   "new": "370035003200",
+   "va": "0x42B1CFB0",
+   "why": "'[FX] 4128x2322; ...' -> '[FX] 4128x2752; ...' for the seven 4.1K N-RAW rows. In-place, identical UTF-16 length, no pool table/offset moves. Census: ids 2097..2103 are referenced only by P80 rows 56-62 and 70-74 (all N-RAW 4.1K, both quality tiers)."
+  },
+  {
+   "name": "frame-size label id 2103 lang 18: 2322->2752",
+   "eg_offset": "0x29F942C",
+   "old": "330032003200",
+   "new": "370035003200",
+   "va": "0x42B5942C",
+   "why": "'[FX] 4128x2322; ...' -> '[FX] 4128x2752; ...' for the seven 4.1K N-RAW rows. In-place, identical UTF-16 length, no pool table/offset moves. Census: ids 2097..2103 are referenced only by P80 rows 56-62 and 70-74 (all N-RAW 4.1K, both quality tiers)."
+  },
+  {
+   "name": "frame-size label id 2103 lang 19: 2322->2752",
+   "eg_offset": "0x2A38006",
+   "old": "330032003200",
+   "new": "370035003200",
+   "va": "0x42B98006",
+   "why": "'[FX] 4128x2322; ...' -> '[FX] 4128x2752; ...' for the seven 4.1K N-RAW rows. In-place, identical UTF-16 length, no pool table/offset moves. Census: ids 2097..2103 are referenced only by P80 rows 56-62 and 70-74 (all N-RAW 4.1K, both quality tiers)."
+  },
+  {
+   "name": "frame-size label id 2103 lang 20: 2322->2752",
+   "eg_offset": "0x2A75E1C",
+   "old": "330032003200",
+   "new": "370035003200",
+   "va": "0x42BD5E1C",
+   "why": "'[FX] 4128x2322; ...' -> '[FX] 4128x2752; ...' for the seven 4.1K N-RAW rows. In-place, identical UTF-16 length, no pool table/offset moves. Census: ids 2097..2103 are referenced only by P80 rows 56-62 and 70-74 (all N-RAW 4.1K, both quality tiers)."
+  },
+  {
+   "name": "frame-size label id 2103 lang 21: 2322->2752",
+   "eg_offset": "0x2AB5102",
+   "old": "330032003200",
+   "new": "370035003200",
+   "va": "0x42C15102",
+   "why": "'[FX] 4128x2322; ...' -> '[FX] 4128x2752; ...' for the seven 4.1K N-RAW rows. In-place, identical UTF-16 length, no pool table/offset moves. Census: ids 2097..2103 are referenced only by P80 rows 56-62 and 70-74 (all N-RAW 4.1K, both quality tiers)."
+  },
+  {
+   "name": "frame-size label id 2103 lang 22: 2322->2752",
+   "eg_offset": "0x2AF98C4",
+   "old": "330032003200",
+   "new": "370035003200",
+   "va": "0x42C598C4",
+   "why": "'[FX] 4128x2322; ...' -> '[FX] 4128x2752; ...' for the seven 4.1K N-RAW rows. In-place, identical UTF-16 length, no pool table/offset moves. Census: ids 2097..2103 are referenced only by P80 rows 56-62 and 70-74 (all N-RAW 4.1K, both quality tiers)."
+  },
+  {
+   "name": "frame-size label id 2103 lang 23: 2322->2752",
+   "eg_offset": "0x2B3DB10",
+   "old": "330032003200",
+   "new": "370035003200",
+   "va": "0x42C9DB10",
+   "why": "'[FX] 4128x2322; ...' -> '[FX] 4128x2752; ...' for the seven 4.1K N-RAW rows. In-place, identical UTF-16 length, no pool table/offset moves. Census: ids 2097..2103 are referenced only by P80 rows 56-62 and 70-74 (all N-RAW 4.1K, both quality tiers)."
+  },
+  {
+   "name": "frame-size label id 2103 lang 24: 2322->2752",
+   "eg_offset": "0x2B8032E",
+   "old": "330032003200",
+   "new": "370035003200",
+   "va": "0x42CE032E",
+   "why": "'[FX] 4128x2322; ...' -> '[FX] 4128x2752; ...' for the seven 4.1K N-RAW rows. In-place, identical UTF-16 length, no pool table/offset moves. Census: ids 2097..2103 are referenced only by P80 rows 56-62 and 70-74 (all N-RAW 4.1K, both quality tiers)."
+  },
+  {
+   "name": "frame-size label id 2103 lang 25: 2322->2752",
+   "eg_offset": "0x2BBD52C",
+   "old": "330032003200",
+   "new": "370035003200",
+   "va": "0x42D1D52C",
+   "why": "'[FX] 4128x2322; ...' -> '[FX] 4128x2752; ...' for the seven 4.1K N-RAW rows. In-place, identical UTF-16 length, no pool table/offset moves. Census: ids 2097..2103 are referenced only by P80 rows 56-62 and 70-74 (all N-RAW 4.1K, both quality tiers)."
+  },
+  {
+   "name": "frame-size label id 2103 lang 26: 2322->2752",
+   "eg_offset": "0x2BFCDAE",
+   "old": "330032003200",
+   "new": "370035003200",
+   "va": "0x42D5CDAE",
+   "why": "'[FX] 4128x2322; ...' -> '[FX] 4128x2752; ...' for the seven 4.1K N-RAW rows. In-place, identical UTF-16 length, no pool table/offset moves. Census: ids 2097..2103 are referenced only by P80 rows 56-62 and 70-74 (all N-RAW 4.1K, both quality tiers)."
+  },
+  {
+   "name": "frame-size label id 2103 lang 27: 2322->2752",
+   "eg_offset": "0x2C3F34C",
+   "old": "330032003200",
+   "new": "370035003200",
+   "va": "0x42D9F34C",
+   "why": "'[FX] 4128x2322; ...' -> '[FX] 4128x2752; ...' for the seven 4.1K N-RAW rows. In-place, identical UTF-16 length, no pool table/offset moves. Census: ids 2097..2103 are referenced only by P80 rows 56-62 and 70-74 (all N-RAW 4.1K, both quality tiers)."
+  },
+  {
+   "name": "frame-size label id 2103 lang 28: 2322->2752",
+   "eg_offset": "0x2C7B232",
+   "old": "330032003200",
+   "new": "370035003200",
+   "va": "0x42DDB232",
+   "why": "'[FX] 4128x2322; ...' -> '[FX] 4128x2752; ...' for the seven 4.1K N-RAW rows. In-place, identical UTF-16 length, no pool table/offset moves. Census: ids 2097..2103 are referenced only by P80 rows 56-62 and 70-74 (all N-RAW 4.1K, both quality tiers)."
+  }
+ ]
+}

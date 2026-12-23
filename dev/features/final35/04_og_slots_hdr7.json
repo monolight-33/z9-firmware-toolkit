@@ -1,0 +1,23 @@
+{
+ "name": "og_slots_hdr7",
+ "uses_ids": [],
+ "patch": [
+  {
+   "name": "hdr_sizeidx_7",
+   "eg_offset": "0x56fdd8",
+   "va": "0x406cfdd8",
+   "old": "3f110071",
+   "new": "3f150071",
+   "why": "frame-header dispatcher: allow size index 7 (was cmp w9,#4 after sub #2)"
+  },
+  {
+   "name": "hdr_dispatch_slot5",
+   "eg_offset": "0x33230a8",
+   "va": "0x434830a8",
+   "old": "7c216d4000000000",
+   "new": "0007ae4000000000",
+   "why": "size index 7 -> same stub as the 8.3K slot (port/og_extra og_dyn_hdr, height-driven 4644/5504 header). Requires og_dyn_hdr in the package."
+  }
+ ],
+ "note": "companion of og_slots: lets the N-RAW frame-header dispatcher 0x406CFDE0 accept size index 7 and route it to the og_dyn_hdr stub 0x40AE0700. Requires port/og_extra/features/og_dyn_hdr.json."
+}

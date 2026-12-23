@@ -85,6 +85,18 @@ python build.py --list
 
 Python 图形界面（需要 tkinter）：`python gui.py`。若当前目录存在 `official/Z_9_0532.bin`，CLI 和两种 GUI 都会自动填入并校验，无需再手选。
 
+## 开发资料（dev/，2026-12-23 起）
+
+仓库新增 [`dev/`](dev/README.md) 目录，开放复现所需的公开研究资料与工具（**不含官方固件**）：
+
+- `dev/patches/base_v3.patch.gz`：官方 C5.32 → base v3 底座（真机验证过 C15/C30 RAW 预拍）的补丁；
+- `dev/features/`：FINAL35 的 14 个 feature JSON 与 HN35/HN48 实验 feature；
+- `dev/tools/`：`build_dev.py` 一键从官方固件复现 FINAL35/36/37/38；另有 `gate.py`、`apply_patch.py`、`build_all.py` 及页面/字符串/密钥/反汇编工具；
+- `dev/maps/` 与 `dev/docs/`：地址映射、菜单/字符串机制、ProRes/Log/H.265/AF/预拍/HN35/HN48 报告与失败记录。
+
+复现入口：`python3 dev/tools/build_dev.py /path/Z_9_0532.bin --variant final35 --out out.bin`（Python 3.10+ 标准库）。详见 [dev/README.md](dev/README.md) 与 [dev/docs/INDEX.md](dev/docs/INDEX.md)。
+
+
 ## 刷机提示
 
 1. 把生成的 `Z_9_0532.bin` 复制到存储卡根目录（卡根只保留这一个 `.bin`，避免相机识别混乱）。
@@ -124,7 +136,7 @@ Python 图形界面（需要 tkinter）：`python gui.py`。若当前目录存�
 - **Log 持久化**：已搁置（此前的持久化实现会让文件类型页冻结/重启，根因已定位为占位地址未替换）。Log 三档仅当次开机内有效，重启回默认。
 - **Log 元数据**：MOV/HEVC 容器色彩标记仍为 bt709；FCP/Resolve 等需手动指定输入色彩空间/Log 曲线；View Assist/回放标注未移植。
 - **实验版**：HN35/HN48 属于 Z8 上游功能的 Z9 静态移植，可能影响连拍/AF/发热/稳定性；不建议日常使用。
-- 本工具不提供任何尼康固件或密钥；补丁为面向互操作性的用户自备固件修改数据。请遵守当地法律与尼康软件许可；因使用本工具产生的任何后果由使用者承担。
+- 纯补丁包与源码仓库不包含尼康官方固件（完整便携包在 Release 单独提供）；`dev/` 中的键/签名数据仅用于容器校验与重封装。补丁为面向互操作性的用户自备固件修改数据。请遵守当地法律与尼康软件许可；因使用本工具产生的任何后果由使用者承担。
 
 ## 目录结构
 
@@ -142,6 +154,7 @@ patches/final38_experimental.patch.gz
 patches/manifest.json    版本、补丁、输出哈希清单
 official/Z_9_0532.bin   官方 C5.32 固件（仅完整便携包内含，仓库不存放）
 docs/                    交付说明与状态文档
+dev/                     开发资料包（补丁/feature/工具/映射/报告，不含官方固件）
 ```
 
 ## 致谢
@@ -153,3 +166,4 @@ docs/                    交付说明与状态文档
 - expeed7 AF 优化模型与 South-Bridge / PIPA12344 等社区模型/工具
 
 本项目只分发打包脚本与差异补丁；原厂固件请支持正版。
+

@@ -1,0 +1,315 @@
+{
+ "name": "k41_32_delta",
+ "note": "stack-on-nraw41k32 delta: ProRes RAW HQ 4.1K rows 0..4 -> 4140x2760 + extended-shutter help id 2682 retarget 4128x2322->4128x2752. Use WITH port/nraw41k32/features/nraw41k32.json (which already carries the N-RAW Fine/Normal rows and labels 2097..2103). Byte-identical overlap with nraw41k32 -> final bytes equal either way.",
+ "uses_ids": {
+  "labels": [
+   2682
+  ]
+ },
+ "patch": [
+  {
+   "eg_offset": "0x1E3005A",
+   "old": "1a09",
+   "new": "c80a",
+   "va": "0x41F9005A",
+   "name": "ProRes RAW HQ row 00 (60p): height 2330->2760",
+   "why": "row h is copied into the record by 0x40D2315C (ldrh at 0x40D232EC -> str d0 at 0x40D23328, rec+0x14); 4140x2760 = 4128x2752 nominal +12/+8 alignment, exactly 3:2"
+  },
+  {
+   "eg_offset": "0x1E30068",
+   "old": "0046e71701000000",
+   "new": "c0a4944b01000000",
+   "va": "0x41F90068",
+   "name": "ProRes RAW HQ row 00 (60p): bps 4696000000->5563000000",
+   "why": "bits/px preserved: bps*2760/2330 rounded up to whole Mbps"
+  },
+  {
+   "eg_offset": "0x1E30072",
+   "old": "1a09",
+   "new": "c80a",
+   "va": "0x41F90072",
+   "name": "ProRes RAW HQ row 01 (50p): height 2330->2760",
+   "why": "row h is copied into the record by 0x40D2315C (ldrh at 0x40D232EC -> str d0 at 0x40D23328, rec+0x14); 4140x2760 = 4128x2752 nominal +12/+8 alignment, exactly 3:2"
+  },
+  {
+   "eg_offset": "0x1E30080",
+   "old": "800102ea00000000",
+   "new": "c0a0381501000000",
+   "va": "0x41F90080",
+   "name": "ProRes RAW HQ row 01 (50p): bps 3926000000->4651000000",
+   "why": "bits/px preserved: bps*2760/2330 rounded up to whole Mbps"
+  },
+  {
+   "eg_offset": "0x1E3008A",
+   "old": "1a09",
+   "new": "c80a",
+   "va": "0x41F9008A",
+   "name": "ProRes RAW HQ row 02 (30p): height 2330->2760",
+   "why": "row h is copied into the record by 0x40D2315C (ldrh at 0x40D232EC -> str d0 at 0x40D23328, rec+0x14); 4140x2760 = 4128x2752 nominal +12/+8 alignment, exactly 3:2"
+  },
+  {
+   "eg_offset": "0x1E30098",
+   "old": "00a3f38b00000000",
+   "new": "80f3d1a500000000",
+   "va": "0x41F90098",
+   "name": "ProRes RAW HQ row 02 (30p): bps 2348000000->2782000000",
+   "why": "bits/px preserved: bps*2760/2330 rounded up to whole Mbps"
+  },
+  {
+   "eg_offset": "0x1E300A2",
+   "old": "1a09",
+   "new": "c80a",
+   "va": "0x41F900A2",
+   "name": "ProRes RAW HQ row 03 (25p): height 2330->2760",
+   "why": "row h is copied into the record by 0x40D2315C (ldrh at 0x40D232EC -> str d0 at 0x40D23328, rec+0x14); 4140x2760 = 4128x2752 nominal +12/+8 alignment, exactly 3:2"
+  },
+  {
+   "eg_offset": "0x1E300B0",
+   "old": "004c4d7500000000",
+   "new": "007fff8a00000000",
+   "va": "0x41F900B0",
+   "name": "ProRes RAW HQ row 03 (25p): bps 1968000000->2332000000",
+   "why": "bits/px preserved: bps*2760/2330 rounded up to whole Mbps"
+  },
+  {
+   "eg_offset": "0x1E300BA",
+   "old": "1a09",
+   "new": "c80a",
+   "va": "0x41F900BA",
+   "name": "ProRes RAW HQ row 04 (24p): height 2330->2760",
+   "why": "row h is copied into the record by 0x40D2315C (ldrh at 0x40D232EC -> str d0 at 0x40D23328, rec+0x14); 4140x2760 = 4128x2752 nominal +12/+8 alignment, exactly 3:2"
+  },
+  {
+   "eg_offset": "0x1E300C8",
+   "old": "0098887000000000",
+   "new": "40e9558500000000",
+   "va": "0x41F900C8",
+   "name": "ProRes RAW HQ row 04 (24p): bps 1888000000->2237000000",
+   "why": "bits/px preserved: bps*2760/2330 rounded up to whole Mbps"
+  },
+  {
+   "eg_offset": "0x260B6DC",
+   "old": "3200330032003200",
+   "new": "3200370035003200",
+   "va": "0x4276B6DC",
+   "name": "label id 2682 lang 0: '2752'",
+   "why": "extended-shutter help text lists the frame sizes that do not offer it; keeps the list truthful after the 3:2 conversion (length preserving)"
+  },
+  {
+   "eg_offset": "0x2640366",
+   "old": "3200330032003200",
+   "new": "3200370035003200",
+   "va": "0x427A0366",
+   "name": "label id 2682 lang 1: '2752'",
+   "why": "extended-shutter help text lists the frame sizes that do not offer it; keeps the list truthful after the 3:2 conversion (length preserving)"
+  },
+  {
+   "eg_offset": "0x2684C72",
+   "old": "3200330032003200",
+   "new": "3200370035003200",
+   "va": "0x427E4C72",
+   "name": "label id 2682 lang 2: '2752'",
+   "why": "extended-shutter help text lists the frame sizes that do not offer it; keeps the list truthful after the 3:2 conversion (length preserving)"
+  },
+  {
+   "eg_offset": "0x26CD314",
+   "old": "3200330032003200",
+   "new": "3200370035003200",
+   "va": "0x4282D314",
+   "name": "label id 2682 lang 3: '2752'",
+   "why": "extended-shutter help text lists the frame sizes that do not offer it; keeps the list truthful after the 3:2 conversion (length preserving)"
+  },
+  {
+   "eg_offset": "0x2710E56",
+   "old": "32002e00330032003200",
+   "new": "32002e00370035003200",
+   "va": "0x42870E56",
+   "name": "label id 2682 lang 4: '2.752'",
+   "why": "extended-shutter help text lists the frame sizes that do not offer it; keeps the list truthful after the 3:2 conversion (length preserving)"
+  },
+  {
+   "eg_offset": "0x27558E6",
+   "old": "3200330032003200",
+   "new": "3200370035003200",
+   "va": "0x428B58E6",
+   "name": "label id 2682 lang 5: '2752'",
+   "why": "extended-shutter help text lists the frame sizes that do not offer it; keeps the list truthful after the 3:2 conversion (length preserving)"
+  },
+  {
+   "eg_offset": "0x2793814",
+   "old": "32002000330032003200",
+   "new": "32002000370035003200",
+   "va": "0x428F3814",
+   "name": "label id 2682 lang 6: '2 752'",
+   "why": "extended-shutter help text lists the frame sizes that do not offer it; keeps the list truthful after the 3:2 conversion (length preserving)"
+  },
+  {
+   "eg_offset": "0x27D47F4",
+   "old": "3200330032003200",
+   "new": "3200370035003200",
+   "va": "0x429347F4",
+   "name": "label id 2682 lang 7: '2752'",
+   "why": "extended-shutter help text lists the frame sizes that do not offer it; keeps the list truthful after the 3:2 conversion (length preserving)"
+  },
+  {
+   "eg_offset": "0x28063BA",
+   "old": "3200330032003200",
+   "new": "3200370035003200",
+   "va": "0x429663BA",
+   "name": "label id 2682 lang 9: '2752'",
+   "why": "extended-shutter help text lists the frame sizes that do not offer it; keeps the list truthful after the 3:2 conversion (length preserving)"
+  },
+  {
+   "eg_offset": "0x282298A",
+   "old": "32002c00330032003200",
+   "new": "32002c00370035003200",
+   "va": "0x4298298A",
+   "name": "label id 2682 lang 10: '2,752'",
+   "why": "extended-shutter help text lists the frame sizes that do not offer it; keeps the list truthful after the 3:2 conversion (length preserving)"
+  },
+  {
+   "eg_offset": "0x285D3C0",
+   "old": "3200330032003200",
+   "new": "3200370035003200",
+   "va": "0x429BD3C0",
+   "name": "label id 2682 lang 11: '2752'",
+   "why": "extended-shutter help text lists the frame sizes that do not offer it; keeps the list truthful after the 3:2 conversion (length preserving)"
+  },
+  {
+   "eg_offset": "0x2893CB6",
+   "old": "3200330032003200",
+   "new": "3200370035003200",
+   "va": "0x429F3CB6",
+   "name": "label id 2682 lang 12: '2752'",
+   "why": "extended-shutter help text lists the frame sizes that do not offer it; keeps the list truthful after the 3:2 conversion (length preserving)"
+  },
+  {
+   "eg_offset": "0x28CFE04",
+   "old": "3200330032003200",
+   "new": "3200370035003200",
+   "va": "0x42A2FE04",
+   "name": "label id 2682 lang 13: '2752'",
+   "why": "extended-shutter help text lists the frame sizes that do not offer it; keeps the list truthful after the 3:2 conversion (length preserving)"
+  },
+  {
+   "eg_offset": "0x2912AA8",
+   "old": "3200330032003200",
+   "new": "3200370035003200",
+   "va": "0x42A72AA8",
+   "name": "label id 2682 lang 14: '2752'",
+   "why": "extended-shutter help text lists the frame sizes that do not offer it; keeps the list truthful after the 3:2 conversion (length preserving)"
+  },
+  {
+   "eg_offset": "0x2954C50",
+   "old": "3200330032003200",
+   "new": "3200370035003200",
+   "va": "0x42AB4C50",
+   "name": "label id 2682 lang 15: '2752'",
+   "why": "extended-shutter help text lists the frame sizes that do not offer it; keeps the list truthful after the 3:2 conversion (length preserving)"
+  },
+  {
+   "eg_offset": "0x2992564",
+   "old": "32002000330032003200",
+   "new": "32002000370035003200",
+   "va": "0x42AF2564",
+   "name": "label id 2682 lang 16: '2 752'",
+   "why": "extended-shutter help text lists the frame sizes that do not offer it; keeps the list truthful after the 3:2 conversion (length preserving)"
+  },
+  {
+   "eg_offset": "0x29D0254",
+   "old": "3200330032003200",
+   "new": "3200370035003200",
+   "va": "0x42B30254",
+   "name": "label id 2682 lang 17: '2752'",
+   "why": "extended-shutter help text lists the frame sizes that do not offer it; keeps the list truthful after the 3:2 conversion (length preserving)"
+  },
+  {
+   "eg_offset": "0x2A0BB1A",
+   "old": "3200330032003200",
+   "new": "3200370035003200",
+   "va": "0x42B6BB1A",
+   "name": "label id 2682 lang 18: '2752'",
+   "why": "extended-shutter help text lists the frame sizes that do not offer it; keeps the list truthful after the 3:2 conversion (length preserving)"
+  },
+  {
+   "eg_offset": "0x2A4C13A",
+   "old": "3200330032003200",
+   "new": "3200370035003200",
+   "va": "0x42BAC13A",
+   "name": "label id 2682 lang 19: '2752'",
+   "why": "extended-shutter help text lists the frame sizes that do not offer it; keeps the list truthful after the 3:2 conversion (length preserving)"
+  },
+  {
+   "eg_offset": "0x2A89442",
+   "old": "3200330032003200",
+   "new": "3200370035003200",
+   "va": "0x42BE9442",
+   "name": "label id 2682 lang 20: '2752'",
+   "why": "extended-shutter help text lists the frame sizes that do not offer it; keeps the list truthful after the 3:2 conversion (length preserving)"
+  },
+  {
+   "eg_offset": "0x2AC9C1C",
+   "old": "3200330032003200",
+   "new": "3200370035003200",
+   "va": "0x42C29C1C",
+   "name": "label id 2682 lang 21: '2752'",
+   "why": "extended-shutter help text lists the frame sizes that do not offer it; keeps the list truthful after the 3:2 conversion (length preserving)"
+  },
+  {
+   "eg_offset": "0x2B0F316",
+   "old": "3200330032003200",
+   "new": "3200370035003200",
+   "va": "0x42C6F316",
+   "name": "label id 2682 lang 22: '2752'",
+   "why": "extended-shutter help text lists the frame sizes that do not offer it; keeps the list truthful after the 3:2 conversion (length preserving)"
+  },
+  {
+   "eg_offset": "0x2B536F0",
+   "old": "3200330032003200",
+   "new": "3200370035003200",
+   "va": "0x42CB36F0",
+   "name": "label id 2682 lang 23: '2752'",
+   "why": "extended-shutter help text lists the frame sizes that do not offer it; keeps the list truthful after the 3:2 conversion (length preserving)"
+  },
+  {
+   "eg_offset": "0x2B949CE",
+   "old": "3200330032003200",
+   "new": "3200370035003200",
+   "va": "0x42CF49CE",
+   "name": "label id 2682 lang 24: '2752'",
+   "why": "extended-shutter help text lists the frame sizes that do not offer it; keeps the list truthful after the 3:2 conversion (length preserving)"
+  },
+  {
+   "eg_offset": "0x2BCFA50",
+   "old": "3200330032003200",
+   "new": "3200370035003200",
+   "va": "0x42D2FA50",
+   "name": "label id 2682 lang 25: '2752'",
+   "why": "extended-shutter help text lists the frame sizes that do not offer it; keeps the list truthful after the 3:2 conversion (length preserving)"
+  },
+  {
+   "eg_offset": "0x2C12516",
+   "old": "3200330032003200",
+   "new": "3200370035003200",
+   "va": "0x42D72516",
+   "name": "label id 2682 lang 26: '2752'",
+   "why": "extended-shutter help text lists the frame sizes that do not offer it; keeps the list truthful after the 3:2 conversion (length preserving)"
+  },
+  {
+   "eg_offset": "0x2C532D8",
+   "old": "3200330032003200",
+   "new": "3200370035003200",
+   "va": "0x42DB32D8",
+   "name": "label id 2682 lang 27: '2752'",
+   "why": "extended-shutter help text lists the frame sizes that do not offer it; keeps the list truthful after the 3:2 conversion (length preserving)"
+  },
+  {
+   "eg_offset": "0x2C8BE56",
+   "old": "3200330032003200",
+   "new": "3200370035003200",
+   "va": "0x42DEBE56",
+   "name": "label id 2682 lang 28: '2752'",
+   "why": "extended-shutter help text lists the frame sizes that do not offer it; keeps the list truthful after the 3:2 conversion (length preserving)"
+  }
+ ]
+}

@@ -1,0 +1,103 @@
+{
+ "note": "addresses are module-relative offsets; abs = 0x40000000+off. DCF_PUT/UNLOCK sit in runtime-populated zero regions, identical in both images -> identity.",
+ "entries": [
+  {
+   "name": "OPEN",
+   "z8": "0x2daa4c",
+   "z9": "0x2d5c20",
+   "delta": -20012,
+   "sim": 0.875
+  },
+  {
+   "name": "CREATE",
+   "z8": "0x2dad04",
+   "z9": "0x2d5ed8",
+   "delta": -20012,
+   "sim": 0.875
+  },
+  {
+   "name": "READ",
+   "z8": "0x2dab4c",
+   "z9": "0x2d5d20",
+   "delta": -20012,
+   "sim": 0.909
+  },
+  {
+   "name": "WRITE",
+   "z8": "0x2dabb8",
+   "z9": "0x2d5d8c",
+   "delta": -20012,
+   "sim": 0.886
+  },
+  {
+   "name": "RENAME",
+   "z8": "0x2dad58",
+   "z9": "0x2d5f2c",
+   "delta": -20012,
+   "sim": 0.875
+  },
+  {
+   "name": "ALLOC",
+   "z8": "0xd2c408",
+   "z9": "0xd30504",
+   "delta": 16636,
+   "sim": 0.9
+  },
+  {
+   "name": "CH_UNLOCK",
+   "z8": "0xeb88a4",
+   "z9": "0xebcef0",
+   "delta": 17996,
+   "sim": 0.96
+  },
+  {
+   "name": "IS_JPEG_FORMAT",
+   "z8": "0x105903c",
+   "z9": "0x105dfb8",
+   "delta": 20348,
+   "sim": 0.979
+  },
+  {
+   "name": "PROP_GET",
+   "z8": "0x6a6e24",
+   "z9": "0x6aafe0",
+   "delta": 16828,
+   "sim": 1.0
+  },
+  {
+   "name": "SUBMIT",
+   "z8": "0xf93098",
+   "z9": "0xf98ba0",
+   "delta": 23304,
+   "sim": 0.843
+  },
+  {
+   "name": "FREE",
+   "z8": "0xd2c448",
+   "z9": "0xd30544",
+   "delta": 16636,
+   "sim": 0.846
+  },
+  {
+   "name": "CLEAN",
+   "z8": "0xd2b8b8",
+   "z9": "0xd2f9b4",
+   "delta": 16636,
+   "sim": 0.841
+  },
+  {
+   "name": "DCF_PUT",
+   "z8": "0x85aa7c",
+   "z9": "0x85aa7c",
+   "delta": 0,
+   "sim": null
+  },
+  {
+   "name": "UNLOCK",
+   "z8": "0x8758b4",
+   "z9": "0x8758b4",
+   "delta": 0,
+   "sim": null
+  }
+ ]
+}

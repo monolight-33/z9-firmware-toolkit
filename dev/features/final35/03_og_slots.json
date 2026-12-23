@@ -1,0 +1,175 @@
+{
+ "name": "og_slots",
+ "uses_ids": [],
+ "patch": [
+  {
+   "name": "cave_rows_48",
+   "eg_offset": "0x990000",
+   "va": "0x40af0000",
+   "old": "",
+   "new": "4c202c1260ea0000e903000001000000004bda5b010000004c202c1250c30000e80300000100000080440922010000004c202c1230750000e903000001000000803e7fd0000000004c202c12a8610000e8030000010000008025edad000000004c202c12c05d0000e90300000100000000ae5ea7000000002c10c80ac0d40100e90300000100000040bc36fe000000002c10c80aa0860100e80300000100000080f243d5000000002c10c80a60ea0000e90300000100000000b4d67e000000002c10c80a50c30000e80300000100000000ae556a000000002c10c80a30750000e903000001000000005a6b3f000000002c10c80aa8610000e80300000100000080648635000000002c10c80ac05d0000e903000001000000c0557033000000001c15e00b60ea0000e9030000010000000082c4b3000000001c15e00b50c30000e80300000100000080b38f96000000001c15e00b30750000e9030000010000000041e259000000001c15e00ba8610000e8030000010000000025944b000000001c15e00bc05d0000e90300000100000080349948000000000c0f7808c0d40100e903000001000000009928bb000000000c0f7808a0860100e803000001000000809dc29c000000000c0f780860ea0000e90300000100000000000000000000000c0f780850c30000e80300000100000000000000000000004c20881530750000e90300000100000040ae0ff7000000004c208815a8610000e80300000100000080e41cce000000004c208815c05d0000e90300000100000000405dc6000000004c202c1260ea0000e903000001000000807d2ad2000000004c202c1250c30000e803000001000000806498af000000004c202c1230750000e903000001000000008a6169000000004c202c12a8610000e803000001000000807d1858000000004c202c12c05d0000e90300000100000080f68454000000002c10c80ac0d40100e903000001000000007a1584000000002c10c80aa0860100e8030000010000000074946f000000002c10c80a60ea0000e90300000100000040ff1942000000002c10c80a50c30000e80300000100000000318d37000000002c10c80a30750000e903000001000000c0a01421000000002c10c80aa8610000e8030000010000000026221c000000002c10c80ac05d0000e90300000100000000f0b31a000000001c15e00b60ea0000e9030000010000008016265c000000001c15e00b50c30000e80300000100000000643f4d000000001c15e00b30750000e90300000100000080565f2e000000001c15e00ba8610000e80300000100000000b29f26000000001c15e00bc05d0000e90300000100000000856e25000000000c0f7808c0d40100e90300000100000080d32761000000000c0f7808a0860100e80300000100000000214152000000000c0f780860ea0000e90300000100000000000000000000000c0f780850c30000e80300000100000000000000000000004c20881530750000e903000001000000c029df7c000000004c208815a8610000e80300000100000000666d68000000004c208815c05d0000e9030000010000004006326400000000",
+   "why": "Fine r00..r23 then Basic r00..r23 (24 rows each, 0x18 B/row); 8.3K 16:9 rows untouched, r21..r23 / r45..r47 = 3:2 30/25/24 h=5512"
+  },
+  {
+   "name": "cave_jt_fine",
+   "eg_offset": "0x990500",
+   "va": "0x40af0500",
+   "old": "",
+   "new": "dc08d240000000002409d240000000002c09d240000000003809d240000000008005af4000000000",
+   "why": "area0 (Fine) class jump table: 0..3 stock arms, 4 -> cave arm"
+  },
+  {
+   "name": "cave_jt_basic",
+   "eg_offset": "0x990540",
+   "va": "0x40af0540",
+   "old": "",
+   "new": "1009d240000000004009d240000000004c09d240000000006009d24000000000a005af4000000000",
+   "why": "area1 (Basic) class jump table: 0..3 stock arms, 4 -> cave arm"
+  },
+  {
+   "name": "cave_arm_fine",
+   "eg_offset": "0x990580",
+   "va": "0x40af0580",
+   "old": "",
+   "new": "091100513f0d00712855001108319f1af7c00814",
+   "why": "class 4 (8.3K 3:2): row = 21 + (fps-4) for fps idx 4/5/6 (30/25/24p), 0 otherwise; tail = stock str w8,[x1];ret"
+  },
+  {
+   "name": "cave_arm_basic",
+   "eg_offset": "0x9905a0",
+   "va": "0x40af05a0",
+   "old": "",
+   "new": "091100513f0d007128b5001108319f1aefc00814",
+   "why": "class 4 (8.3K 3:2): row = 45 + (fps-4) for fps idx 4/5/6 (30/25/24p), 0 otherwise; tail = stock str w8,[x1];ret"
+  },
+  {
+   "name": "cave_h_class4_406cc1a4",
+   "eg_offset": "0x990600",
+   "va": "0x40af0600",
+   "old": "",
+   "new": "894e41790bb182523f010b6ba00000543f4524714d000054e56eef17fa6eef1789008052156fef17",
+   "why": "record height in {5512} -> size class 4 (8.3K 3:2); every other height replays the stock instruction and branch at 0x406CC1A4"
+  },
+  {
+   "name": "hook_h_class_406cc1a4",
+   "eg_offset": "0x56c1a4",
+   "va": "0x406cc1a4",
+   "old": "3f452471",
+   "new": "17911014",
+   "why": "-> cave height test (b range > b.eq range, so the site becomes a b)"
+  },
+  {
+   "name": "cave_h_class4_406cc1e4",
+   "eg_offset": "0x990700",
+   "va": "0x40af0700",
+   "old": "",
+   "new": "8a4e41790bb182525f010b6ba00000545fbd21714c000054b56eef17c66eef1789008052d56eef17",
+   "why": "record height in {5512} -> size class 4 (8.3K 3:2); every other height replays the stock instruction and branch at 0x406CC1E4"
+  },
+  {
+   "name": "hook_h_class_406cc1e4",
+   "eg_offset": "0x56c1e4",
+   "va": "0x406cc1e4",
+   "old": "5fbd2171",
+   "new": "47911014",
+   "why": "-> cave height test (b range > b.eq range, so the site becomes a b)"
+  },
+  {
+   "name": "guard_fine_5class",
+   "eg_offset": "0xbc08b8",
+   "va": "0x40d208b8",
+   "old": "3f0d0071",
+   "new": "3f110071",
+   "why": "accept size class 4 on the Fine path (was cmp #3)"
+  },
+  {
+   "name": "guard_basic_5class",
+   "eg_offset": "0xbc08ec",
+   "va": "0x40d208ec",
+   "old": "3f0d0071",
+   "new": "3f110071",
+   "why": "accept size class 4 on the Basic path (was cmp #3)"
+  },
+  {
+   "name": "jt_base_fine",
+   "eg_offset": "0xbc08c0",
+   "va": "0x40d208c0",
+   "old": "0aec9fd20a3fa8f2",
+   "new": "0aa080d2ea15a8f2",
+   "why": "jump table 0x41F8FF60 -> cave 0x40AF0500"
+  },
+  {
+   "name": "jt_base_basic",
+   "eg_offset": "0xbc08f4",
+   "va": "0x40d208f4",
+   "old": "0ae89fd20a3fa8f2",
+   "new": "0aa880d2ea15a8f2",
+   "why": "jump table 0x41F8FF40 -> cave 0x40AF0540"
+  },
+  {
+   "name": "reader_base_40d20798",
+   "eg_offset": "0xbc0798",
+   "va": "0x40d20798",
+   "old": "0a3880d2",
+   "new": "0a0080d2",
+   "why": "type2 record table base -> cave 0x40AF0000"
+  },
+  {
+   "name": "reader_base_40d207a0",
+   "eg_offset": "0xbc07a0",
+   "va": "0x40d207a0",
+   "old": "2a3fa8f2",
+   "new": "ea15a8f2",
+   "why": "type2 record table base -> cave 0x40AF0000"
+  },
+  {
+   "name": "sibling_base_40d209c4",
+   "eg_offset": "0xbc09c4",
+   "va": "0x40d209c4",
+   "old": "0a3880d2",
+   "new": "0a0080d2",
+   "why": "sibling type2 table base -> cave 0x40AF0000"
+  },
+  {
+   "name": "sibling_base_40d209cc",
+   "eg_offset": "0xbc09cc",
+   "va": "0x40d209cc",
+   "old": "2a3fa8f2",
+   "new": "ea15a8f2",
+   "why": "sibling type2 table base -> cave 0x40AF0000"
+  },
+  {
+   "name": "basic_shift_40d20914",
+   "eg_offset": "0xbc0914",
+   "va": "0x40d20914",
+   "old": "084d0011",
+   "new": "08590011",
+   "why": "Basic rows move 21..41 -> 24..44 (+3)"
+  },
+  {
+   "name": "basic_shift_40d20940",
+   "eg_offset": "0xbc0940",
+   "va": "0x40d20940",
+   "old": "09690011",
+   "new": "09750011",
+   "why": "Basic rows move 21..41 -> 24..44 (+3)"
+  },
+  {
+   "name": "basic_shift_40d20950",
+   "eg_offset": "0xbc0950",
+   "va": "0x40d20950",
+   "old": "087d0011",
+   "new": "08890011",
+   "why": "Basic rows move 21..41 -> 24..44 (+3)"
+  },
+  {
+   "name": "basic_shift_40d20960",
+   "eg_offset": "0xbc0960",
+   "va": "0x40d20960",
+   "old": "09990011",
+   "new": "09a50011",
+   "why": "Basic rows move 21..41 -> 24..44 (+3)"
+  }
+ ],
+ "note": "Open Gate parallel slots: N-RAW Fine/Basic record tables relocated to cave 0x40AF0000 with 24 rows each (r00..r20 stock 16:9 8.3K..3.8K, r21..r23 / r45..r47 = 8.3K 3:2 30/25/24p h=5512 bps 4145/3458/3328 and 2095/1752/1681 Mbps). Indexer 0x40D208A4 accepts size class 4; record height 5512/5504 -> class 4 via cave hook at 0x406CC19C. Stock 16:9 rows are byte-identical, so 8.3K 16:9 stays selectable."
+}

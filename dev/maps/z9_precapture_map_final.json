@@ -1,0 +1,304 @@
+{
+ "entries": [
+  {
+   "z8_site": 2411752,
+   "purpose": "pre-capture hook/data 0x24cce8",
+   "prev": 2413088,
+   "z9_site": 2413088,
+   "delta": 1336,
+   "sim": 0.969,
+   "votes": 24,
+   "confidence": "high"
+  },
+  {
+   "z8_site": 7358776,
+   "purpose": "pre-capture hook/data 0x704938",
+   "prev": 7370576,
+   "z9_site": 7370576,
+   "delta": 11800,
+   "sim": 1.0,
+   "votes": 24,
+   "confidence": "high"
+  },
+  {
+   "z8_site": 7399688,
+   "purpose": "pre-capture hook/data 0x70e908",
+   "prev": 7411440,
+   "z9_site": 7411440,
+   "delta": 11752,
+   "sim": 0.815,
+   "votes": 13,
+   "confidence": "medium"
+  },
+  {
+   "z8_site": 7399704,
+   "purpose": "pre-capture hook/data 0x70e918",
+   "prev": 7411456,
+   "z9_site": 7411456,
+   "delta": 11752,
+   "sim": 0.88,
+   "votes": 13,
+   "confidence": "medium"
+  },
+  {
+   "z8_site": 7399756,
+   "purpose": "pre-capture hook/data 0x70e94c",
+   "prev": 7411508,
+   "z9_site": 7411508,
+   "delta": 11752,
+   "sim": 0.881,
+   "votes": 20,
+   "confidence": "medium"
+  },
+  {
+   "z8_site": 7406564,
+   "purpose": "pre-capture hook/data 0x7103e4",
+   "prev": 7418316,
+   "z9_site": 7418316,
+   "delta": 11752,
+   "sim": 0.95,
+   "votes": 26,
+   "confidence": "high"
+  },
+  {
+   "z8_site": 12461296,
+   "purpose": "pre-capture hook/data 0xbe24f0",
+   "prev": 2061184,
+   "z9_site": 12478872,
+   "delta": 17576,
+   "sim": 0.882,
+   "votes": 1,
+   "confidence": "medium"
+  },
+  {
+   "z8_site": 12488772,
+   "purpose": "pre-capture hook/data 0xbe9044",
+   "prev": 12506900,
+   "z9_site": 12506900,
+   "delta": 18128,
+   "sim": 0.922,
+   "votes": 6,
+   "confidence": "high"
+  },
+  {
+   "z8_site": 13866904,
+   "purpose": "pre-capture hook/data 0xd39798",
+   "prev": 13883540,
+   "z9_site": 13883540,
+   "delta": 16636,
+   "sim": 0.891,
+   "votes": 27,
+   "confidence": "medium"
+  },
+  {
+   "z8_site": 13866952,
+   "purpose": "pre-capture hook/data 0xd397c8",
+   "prev": 13883588,
+   "z9_site": 13883588,
+   "delta": 16636,
+   "sim": 0.842,
+   "votes": 24,
+   "confidence": "medium"
+  },
+  {
+   "z8_site": 13907512,
+   "purpose": "pre-capture hook/data 0xd43638",
+   "prev": 13924120,
+   "z9_site": 13924120,
+   "delta": 16608,
+   "sim": 0.95,
+   "votes": 23,
+   "confidence": "high"
+  },
+  {
+   "z8_site": 13930568,
+   "purpose": "pre-capture hook/data 0xd49048",
+   "prev": 13947184,
+   "z9_site": 13947184,
+   "delta": 16616,
+   "sim": 1.0,
+   "votes": 31,
+   "confidence": "high"
+  },
+  {
+   "z8_site": 13934508,
+   "purpose": "pre-capture hook/data 0xd49fac",
+   "prev": 13951124,
+   "z9_site": 13951124,
+   "delta": 16616,
+   "sim": 1.0,
+   "votes": 26,
+   "confidence": "high"
+  },
+  {
+   "z8_site": 13953888,
+   "purpose": "pre-capture hook/data 0xd4eb60",
+   "prev": 13970504,
+   "z9_site": 13970504,
+   "delta": 16616,
+   "sim": 1.0,
+   "votes": 39,
+   "confidence": "high"
+  },
+  {
+   "z8_site": 13954796,
+   "purpose": "pre-capture hook/data 0xd4eeec",
+   "prev": 13971412,
+   "z9_site": 13971412,
+   "delta": 16616,
+   "sim": 1.0,
+   "votes": 35,
+   "confidence": "high"
+  },
+  {
+   "z8_site": 13954832,
+   "purpose": "pre-capture hook/data 0xd4ef10",
+   "prev": 13971448,
+   "z9_site": 13971448,
+   "delta": 16616,
+   "sim": 1.0,
+   "votes": 36,
+   "confidence": "high"
+  },
+  {
+   "z8_site": 14042688,
+   "purpose": "pre-capture hook/data 0xd64640",
+   "prev": 14056956,
+   "z9_site": 14056956,
+   "delta": 14268,
+   "sim": 0.934,
+   "votes": 15,
+   "confidence": "high"
+  },
+  {
+   "z8_site": 14051980,
+   "purpose": "pre-capture hook/data 0xd66a8c",
+   "prev": 14066248,
+   "z9_site": 14066248,
+   "delta": 14268,
+   "sim": 0.842,
+   "votes": 15,
+   "confidence": "medium"
+  },
+  {
+   "z8_site": 14437896,
+   "purpose": "pre-capture hook/data 0xdc4e08",
+   "prev": 14457472,
+   "z9_site": 14457472,
+   "delta": 19576,
+   "sim": 0.906,
+   "votes": 3,
+   "confidence": "medium"
+  },
+  {
+   "z8_site": 14745232,
+   "purpose": "pre-capture hook/data 0xe0fe90",
+   "prev": 14761464,
+   "z9_site": 14761468,
+   "delta": 16236,
+   "sim": 0.7,
+   "votes": 2,
+   "confidence": "low"
+  },
+  {
+   "z8_site": 14745400,
+   "purpose": "pre-capture hook/data 0xe0ff38",
+   "prev": 14761632,
+   "z9_site": 14761632,
+   "delta": 16232,
+   "sim": 0.906,
+   "votes": 4,
+   "confidence": "medium"
+  },
+  {
+   "z8_site": 14904464,
+   "purpose": "pre-capture hook/data 0xe36c90",
+   "prev": 14918228,
+   "z9_site": 14918228,
+   "delta": 13764,
+   "sim": 0.864,
+   "votes": 13,
+   "confidence": "medium"
+  },
+  {
+   "z8_site": 14912588,
+   "purpose": "pre-capture hook/data 0xe38c4c",
+   "prev": 14925092,
+   "z9_site": 14925908,
+   "delta": 13320,
+   "sim": 0.85,
+   "votes": 2,
+   "confidence": "medium"
+  },
+  {
+   "z8_site": 14917812,
+   "purpose": "pre-capture hook/data 0xe3a0b4",
+   "prev": 14930504,
+   "z9_site": 14930504,
+   "delta": 12692,
+   "sim": 0.875,
+   "votes": 14,
+   "confidence": "medium"
+  },
+  {
+   "z8_site": 15420188,
+   "purpose": "pre-capture hook/data 0xeb4b1c",
+   "prev": 15435800,
+   "z9_site": 15435800,
+   "delta": 15612,
+   "sim": 0.917,
+   "votes": 37,
+   "confidence": "high"
+  },
+  {
+   "z8_site": 15633948,
+   "purpose": "pre-capture hook/data 0xee8e1c",
+   "prev": 15656724,
+   "z9_site": 15656724,
+   "delta": 22776,
+   "sim": 1.0,
+   "votes": 40,
+   "confidence": "high"
+  },
+  {
+   "z8_site": 15654676,
+   "purpose": "pre-capture hook/data 0xeedf14",
+   "prev": 15677492,
+   "z9_site": 15677492,
+   "delta": 22816,
+   "sim": 1.0,
+   "votes": 20,
+   "confidence": "high"
+  },
+  {
+   "z8_site": 16282104,
+   "purpose": "pre-capture hook/data 0xf871f8",
+   "prev": 16305540,
+   "z9_site": 16305540,
+   "delta": 23436,
+   "sim": 0.921,
+   "votes": 9,
+   "confidence": "high"
+  },
+  {
+   "z8_site": 80936896,
+   "purpose": "pre-capture hook/data 0x4d2ffc0",
+   "prev": 80951296,
+   "z9_site": 80951296,
+   "delta": 14400,
+   "sim": 0.891,
+   "votes": 6,
+   "confidence": "medium"
+  },
+  {
+   "z8_site": 80936908,
+   "purpose": "pre-capture hook/data 0x4d2ffcc",
+   "prev": 80951308,
+   "z9_site": 80951308,
+   "delta": 14400,
+   "sim": 0.859,
+   "votes": 7,
+   "confidence": "medium"
+  }
+ ]
+}

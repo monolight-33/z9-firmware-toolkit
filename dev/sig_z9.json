@@ -1,0 +1,16 @@
+{
+  "K8": "aebe03fc95065d70",
+  "a": 149,
+  "b": 221,
+  "multiplier": 608,
+  "seed": "138c3f279ade6b59",
+  "seed_offset": 64099236,
+  "model": "Z 9",
+  "scheme": "legacy-sha1-suffix",
+  "signature": "header[0:20] == SHA1(decrypt(image)[0x20:] || K8)",
+  "sources": [
+    "Z_9_0531.bin",
+    "Z_9_0533.bin"
+  ],
+  "self_check": "2bfe7b7bf7be427e0b03b3ece1f6154f01df28607b422597f7cc1d3770b8fb7e"
+}

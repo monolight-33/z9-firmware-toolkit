@@ -1,5 +1,8 @@
 out/
 _test_out/
+out_gate/
 __pycache__/
 *.pyc
 *.tmp
+dev/out/
+.pytest_cache/

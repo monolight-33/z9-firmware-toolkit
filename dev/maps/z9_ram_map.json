@@ -1,0 +1,256 @@
+[
+ {
+  "name": "G_PREVIEW_Q",
+  "z8": 42993622992,
+  "z9": 42993727744,
+  "votes": 17,
+  "confidence": "high"
+ },
+ {
+  "name": "G_MODE",
+  "z8": 43012352968,
+  "z9": 43014279704,
+  "votes": 3,
+  "confidence": "high"
+ },
+ {
+  "name": "G_LIMIT",
+  "z8": 43012352940,
+  "z9": 43014279684,
+  "votes": 1,
+  "confidence": "single-corroborated"
+ },
+ {
+  "name": "G_DRAINED",
+  "z8": 43012347448,
+  "z9": 43014274192,
+  "votes": 1,
+  "confidence": "single-corroborated"
+ },
+ {
+  "name": "G_WRITER_JOB",
+  "z8": 43012100536,
+  "z9": 43014044504,
+  "votes": 2,
+  "confidence": "single"
+ },
+ {
+  "name": "G_CREATE_LOCK",
+  "z8": 43025312240,
+  "z9": 43028127536,
+  "votes": 44,
+  "confidence": "high"
+ },
+ {
+  "name": "G_DB",
+  "z8": 43025312504,
+  "z9": 43028127800,
+  "votes": 62,
+  "confidence": "high"
+ },
+ {
+  "name": "G_ROLE",
+  "z8": 43025439684,
+  "z9": 43028254980,
+  "votes": 8,
+  "confidence": "high"
+ },
+ {
+  "name": "G_PRIMARY",
+  "z8": 43025439688,
+  "z9": 43028254984,
+  "votes": 7,
+  "confidence": "high"
+ },
+ {
+  "name": "G_QTYPE",
+  "z8": 43013931720,
+  "z9": 43027796552,
+  "votes": 0,
+  "confidence": "derived"
+ },
+ {
+  "name": "G_QGRADE",
+  "z8": 43013931724,
+  "z9": 43027796556,
+  "votes": 0,
+  "confidence": "derived"
+ },
+ {
+  "name": "G_QSTAR",
+  "z8": 43013931728,
+  "z9": 43027796560,
+  "votes": 0,
+  "confidence": "derived"
+ },
+ {
+  "name": "G_RAWREC",
+  "z8": 43013931736,
+  "z9": 43027796568,
+  "votes": 0,
+  "confidence": "derived",
+  "note": "base+field offset from mapped base"
+ },
+ {
+  "name": "G_RELMODE",
+  "z8": 43014145956,
+  "z9": 43016070260,
+  "votes": 0,
+  "confidence": "community-build",
+  "usage": "struct BASE: payload reads [base+0x1a8]=G_218C  [Z9 \u5730\u5740\u6765\u81ea\u793e\u533a 5.32 \u6210\u54c1 payload \u7684\u540c\u6784\u4ee3\u7801]"
+ },
+ {
+  "name": "G_REQ",
+  "z8": 43011998648,
+  "z9": 43013942616,
+  "votes": 3,
+  "confidence": "high"
+ },
+ {
+  "name": "G_PHOTO",
+  "z8": 43014111828,
+  "z9": 43016038456,
+  "votes": 0,
+  "confidence": "community-build",
+  "usage": "read as dword at base, compared with #1 (mode flag). Z8 0xa03d74254  [Z9 \u5730\u5740\u6765\u81ea\u793e\u533a 5.32 \u6210\u54c1 payload \u7684\u540c\u6784\u4ee3\u7801]"
+ },
+ {
+  "name": "G_218C",
+  "z8": 43014146380,
+  "z9": 43016070684,
+  "votes": 0,
+  "confidence": "derived",
+  "note": "base+field offset from mapped base"
+ },
+ {
+  "name": "G_JPEG_STATS",
+  "z8": 43012099096,
+  "z9": 43014043064,
+  "votes": 4,
+  "confidence": "high"
+ },
+ {
+  "name": "G_JPEG_FLAGS",
+  "z8": 43012086048,
+  "z9": 43014030016,
+  "votes": 5,
+  "confidence": "high"
+ },
+ {
+  "name": "REC_TABLE",
+  "z8": 42993042776,
+  "z9": 42993075872,
+  "votes": 2,
+  "confidence": "single"
+ },
+ {
+  "name": "G_QCOUNT",
+  "z8": 43014704080,
+  "z9": 43016744920,
+  "votes": 11,
+  "confidence": "high"
+ },
+ {
+  "name": "G_QLIST",
+  "z8": 43014704084,
+  "z9": 43016744924,
+  "votes": 6,
+  "confidence": "high"
+ },
+ {
+  "name": "G_QFULL",
+  "z8": 43014704076,
+  "z9": 43016744916,
+  "votes": 11,
+  "confidence": "high"
+ },
+ {
+  "name": "G_SVC_EVENT",
+  "z8": 43014702608,
+  "z9": 43016743472,
+  "votes": 17,
+  "confidence": "high"
+ },
+ {
+  "name": "G_PLAN",
+  "z8": 43025439216,
+  "z9": 43028250624,
+  "votes": 1,
+  "confidence": "single"
+ },
+ {
+  "name": "G_RKIND",
+  "z8": 43012352844,
+  "z9": null,
+  "votes": 0,
+  "confidence": "none"
+ },
+ {
+  "name": "G_RAREA",
+  "z8": 43012352696,
+  "z9": null,
+  "votes": 0,
+  "confidence": "none",
+  "usage": "struct BASE: payload reads [base+0x94]=RKIND, [base+0x24]=RGRADE, [base+0x34]=RSTAR"
+ },
+ {
+  "name": "G_RTHUMB",
+  "z8": 43012352728,
+  "z9": null,
+  "votes": 0,
+  "confidence": "none"
+ },
+ {
+  "name": "G_RGRADE",
+  "z8": 43012352732,
+  "z9": null,
+  "votes": 0,
+  "confidence": "none"
+ },
+ {
+  "name": "G_RSIZE",
+  "z8": 43012352740,
+  "z9": null,
+  "votes": 0,
+  "confidence": "none"
+ },
+ {
+  "name": "G_RSTAR",
+  "z8": 43012352748,
+  "z9": null,
+  "votes": 0,
+  "confidence": "none"
+ },
+ {
+  "name": "G_REQ+0xb8",
+  "z8": 43011998832,
+  "z9": 43013942800,
+  "votes": 0,
+  "confidence": "derived",
+  "note": "Tenc budget selector (2=HE, 4=HE*) (base+offset, cross-checked against source build)"
+ },
+ {
+  "name": "REC_TABLE+0x2df8",
+  "z8": 42993054544,
+  "z9": 42993087640,
+  "votes": 0,
+  "confidence": "derived",
+  "note": "record table derived address (base+offset, cross-checked against source build)"
+ },
+ {
+  "name": "REC_TABLE+0x2f30",
+  "z8": 42993054856,
+  "z9": 42993087952,
+  "votes": 0,
+  "confidence": "derived",
+  "note": "record table derived address (base+offset, cross-checked against source build)"
+ },
+ {
+  "name": "G_JPEG_STATS+0x20",
+  "z8": 43012099128,
+  "z9": 43014043096,
+  "votes": 0,
+  "confidence": "derived",
+  "note": "jpeg stats derived address (base+offset, cross-checked against source build)"
+ }
+]

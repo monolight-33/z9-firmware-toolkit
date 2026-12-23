@@ -4,12 +4,12 @@
 $script:Z9OfficialSize = 101846611
 $script:Z9OfficialSha  = '2f13e75d38cd5b65da5b1f21a7828bc8a65ab17dc4c1b435b040ee62d2ed1d81'
 $script:Z9Modes = @{
-    final39 = @{
-        Label = '稳定版 FINAL39_CLEAN（真机验证）'
-        Patch = 'final39.patch.gz'
+    final35 = @{
+        Label = '稳定版 FINAL35（真机测试）'
+        Patch = 'final35.patch.gz'
         OutputSize = 101846611
-        OutputSha = 'cd3ee94acfddc7d3dea53fef797c5e2ea7f3480d07305288c13bc79f01c5a99f'
-        Description = '稳定版：ProRes 422 HQ、H.265 五档、Log 三档、五类 AF 模型、C15/C30 预拍、Open Gate N-RAW 3:2 菜单行'
+        OutputSha = 'd4db760c7bb625fadbe06952b614380f720d4049b3b57b96ce0309d9f1a275d3'
+        Description = '稳定版：H.265 五档、Log 三档、五类 AF 模型、C15/C30 预拍、ProRes LT/Proxy 菜单行（封装标签，码率仍 HQ）、Open Gate 菜单行（真机未生效）'
     }
 }
 

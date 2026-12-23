@@ -52,7 +52,7 @@ function New-Label {
 
 $lblTitle = New-Label -Text 'Z9 Firmware Toolkit' -X 30 -Y 18 -W 600 -H 42 -Font $fontTitle -Color $cText
 $form.Controls.Add($lblTitle)
-$lblSub1 = New-Label -Text 'Nikon Z9 C5.32 功能打包工具 · 应用差异补丁（完整便携包内含官方固件）' -X 32 -Y 64 -W 830 -H 24 -Font $fontSub -Color $cMuted
+$lblSub1 = New-Label -Text 'Nikon Z9 C5.32 功能打包工具 · 应用差异补丁（需自备官方固件）' -X 32 -Y 64 -W 830 -H 24 -Font $fontSub -Color $cMuted
 $form.Controls.Add($lblSub1)
 $lblSub2 = New-Label -Text '官方固件版权归尼康所有；纯补丁包/源码不含固件，请自备 Z_9_0532.bin（5.32）。' -X 32 -Y 88 -W 830 -H 22 -Font $fontSub -Color $cMuted
 $form.Controls.Add($lblSub2)
@@ -87,13 +87,13 @@ $panel2.Location = New-Object System.Drawing.Point(30, 296)
 $panel2.Size = New-Object System.Drawing.Size(840, 250)
 $panel2.BackColor = [System.Drawing.Color]::White
 $form.Controls.Add($panel2)
-$panel2.Controls.Add((New-Label -Text '2   唯一版本：稳定版 FINAL39_CLEAN（真机验证）' -X 18 -Y 10 -W 700 -H 28 -Font $fontStep -Color $cText))
-$panel2.Controls.Add((New-Label -Text '视频：原厂 ProRes 422 HQ · H.265 五档（100/60/45/30/20%）· Open Gate N-RAW 3:2 菜单行' -X 20 -Y 48 -W 800 -H 22 -Font $fontSmall -Color $cMuted))
+$panel2.Controls.Add((New-Label -Text '2   唯一版本：稳定版 FINAL35（真机测试）' -X 18 -Y 10 -W 700 -H 28 -Font $fontStep -Color $cText))
+$panel2.Controls.Add((New-Label -Text '视频：H.265 五档 · ProRes LT/Proxy 菜单行（封装标签，码率仍 HQ）· Open Gate N-RAW 3:2 菜单行（未生效）' -X 20 -Y 48 -W 800 -H 22 -Font $fontSmall -Color $cMuted))
 $panel2.Controls.Add((New-Label -Text 'Log：N-Log / S-Log3 / Log3G10（仅当次开机有效；元数据仍 bt709，重启需重选）' -X 20 -Y 74 -W 800 -H 22 -Font $fontSmall -Color $cMuted))
 $panel2.Controls.Add((New-Label -Text '对焦：五类 AF 优化模型（人 / 动物 / 鸟 / 车 / 飞机）' -X 20 -Y 100 -W 800 -H 22 -Font $fontSmall -Color $cMuted))
 $panel2.Controls.Add((New-Label -Text '预拍：C15 / C30 RAW 预拍（HE / HE★）' -X 20 -Y 126 -W 800 -H 22 -Font $fontSmall -Color $cMuted))
-$panel2.Controls.Add((New-Label -Text '不包含：ProRes LT/Proxy、HN35 缓冲续拍、HN48 60/s、Log 持久化等实验功能' -X 20 -Y 152 -W 800 -H 22 -Font $fontSmall -Color $cMuted))
-$panel2.Controls.Add((New-Label -Text '真机验证：H.265 10-bit + Log 三档成像、60%/20% 码率缩放；VFT 页不再冻结。' -X 20 -Y 188 -W 800 -H 22 -Font $fontSmall -Color $cGreen))
+$panel2.Controls.Add((New-Label -Text '不含：HN35 缓冲续拍、HN48 60/s、Log 持久化；ProRes LT/Proxy 不是真正低码率' -X 20 -Y 152 -W 800 -H 22 -Font $fontSmall -Color $cMuted))
+$panel2.Controls.Add((New-Label -Text '真机测试：VFT 页不卡；H.265 10-bit + Log 三档；60%/20% 码率；ProRes LT/Proxy 可选/高亮。' -X 20 -Y 188 -W 800 -H 22 -Font $fontSmall -Color $cGreen))
 
 # Bottom area
 $lblStatus = New-Label -Text '请先选择官方固件。' -X 34 -Y 558 -W 660 -H 24 -Font $fontSub -Color $cMuted
@@ -215,7 +215,7 @@ $btnBuild.Add_Click({
     $form.Refresh()
     $out = Join-Path $root 'out\Z_9_0532.bin'
     try {
-        $res = Invoke-Z9Build -OfficialPath $script:basePath -Mode 'final39' -OutPath $out -PatchDir (Join-Path $root 'patches')
+        $res = Invoke-Z9Build -OfficialPath $script:basePath -Mode 'final35' -OutPath $out -PatchDir (Join-Path $root 'patches')
     } catch {
         $progress.Style = [System.Windows.Forms.ProgressBarStyle]::Blocks
         $progress.Value = 0

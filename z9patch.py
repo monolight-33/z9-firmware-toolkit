@@ -6,8 +6,8 @@ firmware (no original firmware bytes).  The builder checks the SHA-256 of the
 user-supplied official firmware before applying the patch and verifies the
 output SHA-256 afterwards.
 
-This toolkit ships a single firmware build: FINAL39_CLEAN (the stable,
-real-machine-tested build).
+This toolkit ships a single firmware build: FINAL35 (the real-machine-tested
+build).
 """
 from __future__ import annotations
 
@@ -23,17 +23,18 @@ OFFICIAL_SHA256 = "2f13e75d38cd5b65da5b1f21a7828bc8a65ab17dc4c1b435b040ee62d2ed1
 PATCH_DIR = Path(__file__).resolve().parent / "patches"
 
 # The only supported build.
-MODE = "final39"
+MODE = "final35"
 MODES = {
-    "final39": {
-        "label": "稳定版 FINAL39_CLEAN（真机验证）",
-        "patch": "final39.patch.gz",
+    "final35": {
+        "label": "稳定版 FINAL35（真机测试）",
+        "patch": "final35.patch.gz",
         "output_size": 101_846_611,
-        "output_sha256": "cd3ee94acfddc7d3dea53fef797c5e2ea7f3480d07305288c13bc79f01c5a99f",
-        "output_eg_sha256": "2ac38b8d0848aab2bc830217438df6e5a18bca7c0328f9d47bd4e97d2de22d5c",
+        "output_sha256": "d4db760c7bb625fadbe06952b614380f720d4049b3b57b96ce0309d9f1a275d3",
+        "output_eg_sha256": "9cfbd759cccdb1fa5a0505790c04bf89e3afaca8c17f48032e96645700c3eeb4",
         "description": (
-            "稳定版：原厂 ProRes 422 HQ、H.265 五档、Log 三档（N-Log / S-Log3 / Log3G10，非持久化）、"
-            "五类 AF 优化模型、C15/C30 RAW 预拍、Open Gate N-RAW 3:2 菜单行"
+            "稳定版：H.265 五档、Log 三档（N-Log / S-Log3 / Log3G10，非持久化）、"
+            "五类 AF 优化模型、C15/C30 RAW 预拍、ProRes 422 LT/Proxy 菜单行（封装标签，码率仍 HQ）、"
+            "原厂 ProRes 422 HQ、Open Gate N-RAW 3:2 菜单行（真机未生效）"
         ),
     },
 }

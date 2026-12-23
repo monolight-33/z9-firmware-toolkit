@@ -52,12 +52,12 @@ class App(tk.Tk):
         ttk.Label(self, text="Z9 Firmware Toolkit", style="Title.TLabel").place(x=34, y=22)
         ttk.Label(
             self,
-            text="Nikon Z9 C5.32 功能打包工具 · 应用差异补丁（完整便携包内含官方固件）",
+            text="Nikon Z9 C5.32 功能打包工具 · 应用差异补丁（需自备官方固件）",
             style="Sub.TLabel",
         ).place(x=36, y=68)
         ttk.Label(
             self,
-            text="官方固件版权归尼康所有；纯补丁包/源码不含固件，请自备 Z_9_0532.bin（5.32）。",
+            text="官方固件版权归尼康所有；本工具/发布包不含固件，请自备 Z_9_0532.bin（5.32）。",
             style="Sub.TLabel",
         ).place(x=36, y=92)
 

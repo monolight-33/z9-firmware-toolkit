@@ -2,7 +2,7 @@
 
 本目录放可复现的逆向产物与构建工具，面向想继续研究/修改 Nikon Z9 C5.32 社区固件的开发者。**不包含尼康官方固件**；需自备官方 `Z_9_0532.bin`（101,846,611 B，SHA-256 `2f13e75d38cd5b65da5b1f21a7828bc8a65ab17dc4c1b435b040ee62d2ed1d81`）。所有地址、字节与补丁均基于该官方 C5.32 镜像。
 
-当前唯一稳定版为 **FINAL39_CLEAN**，本目录只复现这一版。
+当前唯一稳定版为 **FINAL35**，本目录只复现这一版。
 
 ## 快速开始
 
@@ -13,36 +13,31 @@
 python3 dev/tools/apply_patch.py /path/Z_9_0532.bin dev/patches/base_v3.patch.gz /tmp/base_v3.bin \
   --expect-sha256 34ada2fefc7d0e3f311d08ab4695168b24457eaddd1a7b211d0954056246edc2
 
-# 一键重建 FINAL39_CLEAN
-python3 dev/tools/build_dev.py /path/Z_9_0532.bin --out /tmp/final39.bin
+# base v3 + final35 的 14 个 feature -> FINAL35
+python3 dev/tools/build_dev.py /path/Z_9_0532.bin --variant final35 --out /tmp/Z_9_0532.bin
+# 期望输出 SHA-256: d4db760c7bb625fadbe06952b614380f720d4049b3b57b96ce0309d9f1a275d3
 ```
 
-`build_dev.py` 会自动应用 `base_v3` 补丁，然后调用 `gate.py` 合并 `features/final39/`，再校验官方/底座/输出 SHA-256。
+## 目录
 
-## 可复现哈希（2026-12-23 实测）
+- `features/final35/`：FINAL35 的 14 个等长替换/补丁特征 JSON（01–14）
+- `patches/base_v3.patch.gz`：官方 C5.32 → v3 底座（C15/C30 预拍）差异补丁
+- `tools/gate.py`：统一构建入口（安全检查 + 字符串池 + copy bound + 写回）
+- `tools/build_dev.py`：从官方固件一键复现 FINAL35
+- `maps/`、`docs/`：开发地址映射/报告/历史交接（`HANDOFF_2026-12-22.md` 为历史快照）
 
-| variant | 输出 SHA-256 | 说明 |
-|---|---|---|
-| `final39` | `cd3ee94acfddc7d3dea53fef797c5e2ea7f3480d07305288c13bc79f01c5a99f` | 唯一稳定版：H.265 五档 + Log 三档（非持久化）+ 五类 AF + C15/C30 RAW 预拍 + Open Gate N-RAW 3:2 菜单行；保留原厂 ProRes 422 HQ |
+## 关键地址/机制摘要
 
-以官方 5.32 为输入实测通过：`apply_patch.py` 产出 base v3 `34ada2fe...`；`build_dev.py` 输出匹配上表。
+- 容器格式：`plain[i] = cipher[i] ^ T1[i&0xFF] ^ T2[(i>>8)&0xFF] ^ T3[(i>>16)&0xFF]`；CRC16 poly 0x1021；header[0:20] = SHA1(body || K8)；Z9 K8 `aebe03fc95065d70`。
+- 模块：主应用 eg1990（约 81.8MB）；所有编辑都在 eg 内；eg_offset = 模块起点相对偏移，VA = 0x40160000 + eg_offset。
+- 字符串池：语言表 0x42752600（步长 0x3214），blob 指针 0x42DF4AC0；追加文本须放在各语言 blob 之上（0x434320B8+）。
+- H.265 五档：VFT 17 行，item 0x30C4..0x30C8 → tier 1..5；S_SUB 写设置 0x06000F0E；S_RATE 读 tier 选 5 张码率表。
+- ProRes LT/Proxy：VFT 行 item 0x30CA/0x30CB；S_SUB 写设置 0x06000F0D=grade（3/4）；prores_ui_row 修复当前行高亮；编码核心未改，实测码率仍 HQ。
+- Log 三档：设置 0x06000F32 + RAM 状态字节 0xA0FFFD300（1=N-Log，2=S-Log3，3=Log3G10）；5 个成像钩子；不持久化。
+- 失败教训：不要 writable 改运行时行表（S_ROWLBL 挂死）；Log 持久化曾因 text_w 占位地址未替换导致空指针；S_LABEL 会破坏调用者 x0，必须保存/恢复。
 
-## 目录说明
+## 校验
 
-- `patches/base_v3.patch.gz`：官方 C5.32 → base v3 的差异补丁（38 runs、53,484 字节新数据；格式 `Z9PATCH1` + gzip）。
-- `features/final39/`：FINAL39 的 12 个 feature JSON（含 AF/QDATA 模型，约 18.7 MB）：og_slots_labels、og_dyn_hdr、og_slots、og_slots_hdr7、og_slots_menu、h265_fix_stocktier、log_tone、flash_fix_b3、nraw41k32_safe、k41_32_delta、af_models、qdata_models。
-- `tools/`：`build_dev.py`（一键构建 FINAL39）、`apply_patch.py`（补丁格式）、`gate.py`（合并+校验闸门）、`build_all.py`（合并器）、`decrypt_firmware.py`/`repack_firmware.py`（容器解析/重封）、`asm64.py`（汇编辅助）、`z9pages.py`/`z9strings.py`（菜单页/字符串池）、`extract_key.py`/`solve_signature_e7.py`/`scan_stubs.py`（密钥/签名/桩扫描）。`tools/reference/` 仅保留 `mk_logtone.py` 参考生成器（含原作者机器路径，仅作参考，不参与 `build_dev.py`）。
-- `maps/`：Z9 指针/预拍/全局/符号映射 JSON（`z9_pointer_map*.json`、`z9_precapture_map_final.json`、`z9_ram_map.json`、`z8_to_z9_symbols.json`）。
-- `docs/`：历史交接与索引（见 [docs/INDEX.md](docs/INDEX.md)）。
-- `nikon_key.json`、`sig_z9.json`：`gate.py` 使用的键/签名数据（不含官方固件）。
-
-## 风险与边界
-
-- 仅研究/自用；刷机有变砖风险，请先备份官方 C5.32 与可用回退版本。
-- 只包含差异补丁与脚本，不含尼康原厂固件；请支持正版并遵守尼康软件许可与当地法律。
-- 真机状态以根仓库 [docs/STATUS.md](../docs/STATUS.md) 和 [docs/PROGRESS_2026-12-22.md](../docs/PROGRESS_2026-12-22.md) 为准：FINAL39_CLEAN 已真机验证 H.265 10-bit、Log 三档与 60%/20% 码率；FINAL35/36/37/38 已移除，仅保留历史文档。
-- 已知失败/放弃项：Log 持久化（VFT 冻结）、ProRes 自建子页/ProRes LT/Proxy（回放/编码风险）、S_ROWLBL 运行期改行表（挂死）、HN35/HN48（未上机，已移除）。
-
-## 社区来源与致谢
-
-部分思路、符号与上游资料来自公开社区项目：XinmiaoZhao / Born2Ski 的 NikonFirmwarePatch（Z8 C3.11 功能与 HN35/HN48）、WonderLantern z9-qemu / Fenestra、novaglow577-arch/nikon-z9-0532、s3lemming/z9-firmware-patch、expeed7 AF 模型、South-Bridge / PIPA12344 等。本目录只重新整理并公开我们自己的 Z9 5.32 移植实现、补丁与报告；原厂固件与第三方权利归各自权利人。
+- `gate.py` 输出 PASS（fail 0, warn 1：字符串 id 3263–3265 为预留区）。
+- `verify_image.py` 结构校验（容器/签名/版本串）。
+- 工具生成的三条路径（Python/PowerShell/GUI）均输出 SHA-256 `d4db760c…a275d3`。

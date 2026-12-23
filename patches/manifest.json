@@ -1,6 +1,6 @@
 {
   "toolkit": "Z9 Firmware Toolkit",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "generated": "2026-12-23",
   "stable_only": true,
   "base": {
@@ -11,25 +11,36 @@
     "sha256": "2f13e75d38cd5b65da5b1f21a7828bc8a65ab17dc4c1b435b040ee62d2ed1d81"
   },
   "modes": {
-    "final39": {
-      "label": "稳定版 FINAL39_CLEAN（真机验证）",
-      "patch": "final39.patch.gz",
-      "patch_size": 8961259,
-      "patch_sha256": "202a9e7c9fc498c68b37a5c05ece53ed163629ea832027e13ae0f2caecf19ced",
+    "final35": {
+      "label": "稳定版 FINAL35（真机测试）",
+      "patch": "final35.patch.gz",
+      "patch_size": 8963165,
+      "patch_sha256": "7c7804e57bfb16bec99b47b8abfd55ebe33728abf27b6a5999b729a60fc2df72",
       "output_size": 101846611,
-      "output_sha256": "cd3ee94acfddc7d3dea53fef797c5e2ea7f3480d07305288c13bc79f01c5a99f",
-      "output_eg_sha256": "2ac38b8d0848aab2bc830217438df6e5a18bca7c0328f9d47bd4e97d2de22d5c",
-      "header_sha1": "017b895c7207426a73b5d9c7bb44723bfb7281fa",
-      "description": "稳定版：原厂 ProRes 422 HQ、H.265 五档、Log 三档（非持久化）、五类 AF 优化模型、C15/C30 RAW 预拍、Open Gate N-RAW 3:2 菜单行",
+      "output_sha256": "d4db760c7bb625fadbe06952b614380f720d4049b3b57b96ce0309d9f1a275d3",
+      "output_eg_sha256": "9cfbd759cccdb1fa5a0505790c04bf89e3afaca8c17f48032e96645700c3eeb4",
+      "header_sha1": "413aea37da117c8eb8c62e99374e75832229a722",
+      "description": "稳定版：H.265 五档、Log 三档（非持久化）、五类 AF 优化模型、C15/C30 RAW 预拍、ProRes 422 LT/Proxy 菜单行（封装标签，码率仍 HQ）、原厂 ProRes 422 HQ、Open Gate N-RAW 3:2 菜单行（真机未生效）",
       "verified_on_camera": [
-        "H.265 10-bit 录制、N-Log / S-Log3 / Log3G10 三档 Log 画面",
-        "H.265 60% 与 20% 码率档位（8K30 10-bit 实测 225.4 / 77.7 Mbps）",
-        "VIDEO RECORDING MENU / Video file type 页面不冻结（沿用 FINAL34 真机确认）"
+        "VIDEO RECORDING MENU → Video file type 页面不卡（FINAL34 真机确认，FINAL35 结构相同）",
+        "H.265 10-bit 录制正常；H.265 五档 60% / 20% 码率生效（8K30 10-bit 实测 225.41 / 77.70 Mbps，约 2.90×）",
+        "Log 三档画面：N-Log / S-Log3 / Log3G10，7 段 H.265 10-bit 4K120 样本验证曲线与色域矩阵",
+        "五类 AF 优化模型真机识别出框 5/5（FINAL27_AF 时期验证，模型未变）",
+        "C15/C30 RAW 预拍沿用 v3 底座真机验证",
+        "ProRes 422 LT/Proxy 菜单行可选、退出后高亮保持；录出的 MOV fourcc 为 apcs / apco（DSC_2062 / 2063）",
+        "ProRes LT/Proxy 实测码率≈910 Mbps，与 HQ（DSC_2064）相同：编码核心仍为原厂 HQ，只是封装层标签"
+      ],
+      "known_limitations": [
+        "ProRes LT/Proxy 不是真正的低码率编码：评测/后期请按 HQ 码流对待，回放兼容性未完全验证",
+        "Open Gate N-RAW 3:2（8.3K / 4.1K 3:2）菜单行可见，但本次真机 N-RAW 文件仍为 16:9 8268×4652，未生效",
+        "H.265 五档重开 Video file type 光标仍回原厂 H.265 10-bit 行；H.265 8-bit + Log 可能被原厂拒绝",
+        "Log 仅改变画面曲线/矩阵：容器元数据仍 bt709，无 View Assist/回放标签，不持久化（重启需重选）",
+        "不含 HN35 缓冲满续拍、HN48 Detection 60/s、Log 持久化、Log 元数据/View Assist"
       ],
       "not_included": [
-        "ProRes LT / Proxy 菜单行与 ProRes 四字节/解析钩子",
         "HN35 缓冲满续拍、HN48 Detection 60/s",
-        "Log 持久化（会导致冻结，已移除）"
+        "Log 持久化（会导致冻结，已移除）",
+        "Open Gate 实际 3:2 录制能力（仅菜单行）"
       ]
     }
   }

@@ -15,16 +15,16 @@ PATCH = os.path.join(DEV, 'patches', 'base_v3.patch.gz')
 FEATURES = os.path.join(DEV, 'features')
 
 VARIANTS = {
-    'final39': ['final39/*.json'],
+    'final35': ['final35/*.json'],
 }
 EXPECT = {
-    'final39': 'cd3ee94acfddc7d3dea53fef797c5e2ea7f3480d07305288c13bc79f01c5a99f',
+    'final35': 'd4db760c7bb625fadbe06952b614380f720d4049b3b57b96ce0309d9f1a275d3',
 }
 
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('official')
-    ap.add_argument('--variant', choices=sorted(VARIANTS), default='final39')
+    ap.add_argument('--variant', choices=sorted(VARIANTS), default='final35')
     ap.add_argument('--out', required=True)
     ap.add_argument('--no-verify', action='store_true')
     a = ap.parse_args()

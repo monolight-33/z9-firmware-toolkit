@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Command-line builder for Z9 firmware patches.
+"""Command-line builder for Z9 firmware (stable FINAL39_CLEAN).
 
 Usage:
-    python build.py Z_9_0532.bin --mode final34 --out out/Z_9_0532.bin
+    python build.py Z_9_0532.bin [--out out/Z_9_0532.bin]
 """
 from __future__ import annotations
 
@@ -10,13 +10,13 @@ import argparse
 import sys
 from pathlib import Path
 
-from z9patch import MODES, OFFICIAL_SHA256, PatchError, build
+from z9patch import MODE, MODES, OFFICIAL_SHA256, PatchError, build
 
 
 def main() -> int:
-    ap = argparse.ArgumentParser(description="Z9 Firmware Toolkit (CLI)")
+    ap = argparse.ArgumentParser(description="Z9 Firmware Toolkit (CLI) - FINAL39_CLEAN stable")
     ap.add_argument("official", nargs="?", help="官方 Z9 C5.32 固件 Z_9_0532.bin；省略时自动使用 official/Z_9_0532.bin")
-    ap.add_argument("--mode", choices=sorted(MODES), default="final34", help="要生成的版本")
+    ap.add_argument("--mode", choices=sorted(MODES), default=MODE, help="版本（本工具只提供 final39）")
     ap.add_argument("--out", default=str(Path("out") / "Z_9_0532.bin"), help="输出文件")
     ap.add_argument("--list", action="store_true", help="列出可用版本")
     args = ap.parse_args()
@@ -30,7 +30,7 @@ def main() -> int:
         bundled = Path(__file__).resolve().parent / "official" / "Z_9_0532.bin"
         if bundled.is_file():
             args.official = str(bundled)
-            print(f" - 使用内置官方固件: {bundled}")
+            print(f" - 自动使用 official/Z_9_0532.bin: {bundled}")
         else:
             ap.error("需要提供官方 Z_9_0532.bin 路径（或把官方固件放到 official/Z_9_0532.bin）")
 

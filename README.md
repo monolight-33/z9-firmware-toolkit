@@ -1,169 +1,194 @@
 # Z9 Firmware Toolkit
 
-面向 Nikon Z9（C5.32）的社区功能打包工具：用户自备官方 `Z_9_0532.bin`，工具只应用「差异补丁」生成修改版固件，**不包含、不分发尼康原厂固件**。
+**Nikon Z9 C5.32 民间固件打包工具 · 唯一稳定版 FINAL39_CLEAN（真机验证）**
 
-> 非尼康官方项目，与 Nikon 无关联。刷机有变砖风险；请仅在理解风险、并准备好官方固件回退的前提下自用。
+![stable](https://img.shields.io/badge/stable-FINAL39__CLEAN-brightgreen) ![base](https://img.shields.io/badge/base-Z9%20C5.32-blue) ![license](https://img.shields.io/badge/license-MIT-green)
 
-当前工具版本：**v1.2.0（2026-12-22）**。本版把真正上过机的 **FINAL34**、**FINAL27_AF** 加入补丁模式，并在 Release 提供包含官方 C5.32 固件的完整便携包（`official/Z_9_0532.bin`）；仓库源码和补丁包本身仍不含固件。
+> 本仓库**只保留一个版本：FINAL39_CLEAN**。
+> 工具只分发差异补丁（patch）与脚本，**不包含、不分发任何尼康固件代码**；需要你自备官方 Z9 5.32 固件（见 [使用说明.md](使用说明.md)）。
+> 官方固件版权归尼康所有；刷机有风险，请保留官方固件用于回退。
+
+仓库地址（不变）：<https://github.com/monolight-33/z9-firmware-toolkit>
 
 ---
 
-## 支持的原厂固件（必须完全匹配）
+## 1. FINAL39_CLEAN 是什么
 
-| 项目 | 值 |
-|---|---|
-| 文件名 | `Z_9_0532.bin`（Nikon Z9 官方 C5.32） |
-| 大小 | 101,846,611 字节 |
-| SHA-256 | `2f13e75d38cd5b65da5b1f21a7828bc8a65ab17dc4c1b435b040ee62d2ed1d81` |
+以官方 **Nikon Z9 C5.32** 为底座，在真机已验证的 v3 底座（C15/C30 RAW 预拍）和 FINAL27_AF（五类 AF 模型 + Log 三档）基础上，加入 H.265 五档码率、Open Gate N-RAW 3:2 / 4.1K 3:2 帧尺寸行，并做了两轮真机卡死问题修复后得到的**稳定版**。
 
-从 v1.2.0 起，Release 的 `z9-toolkit-v1.2.0-with-official.zip` 完整便携包已内含官方 `Z_9_0532.bin`（位于 `official\Z_9_0532.bin`），GUI/CLI 会自动识别并校验；仓库本身、`z9-toolkit-v1.2.0.zip` 补丁包和旧版 v1.1.0 不含固件。工具会先校验大小与 SHA-256；不匹配会直接拒绝，不写入任何文件。
+它不是“功能最多”的实验版：凡是会导致真机卡死、或尚未通过真机验证的实验性功能（ProRes LT/Proxy、HN35 缓冲满续拍、HN48 Detection 60/s、Log 持久化）都**不包含**。
 
-## 可生成的版本
+### 已真机确认
 
-| 模式 | 名称 | 输出 SHA-256 | 真机状态 / 说明 |
-|---|---|---|---|
-| `final34` | **真机验证版 FINAL34（最后上机的版本）** | `59463712dcce5193681f4a6867113cb34b3c7597a170455bc682bc58bb320e38` | 最后上机：Video file type 页确认不卡；选 ProRes LT/Proxy 后当前行高亮仍会回 HQ；ProRes 录制修复未真机反馈 |
-| `final27_af` | **真机验证版 FINAL27_AF（AF/Log/预拍）** | `03477ccb88578b73d84e57a7cf1658db3f22ae885578c2e4795786aaa532a1e1` | 真机验证最充分：五类 AF 5/5、Log 三档曲线/色域、C15/C30 RAW 预拍；含早期视频格式菜单，但新格式选中会回滚 |
-| `stable` | **离线候选 FINAL35（未真机反馈）** | `d4db760c7bb625fadbe06952b614380f720d4049b3b57b96ce0309d9f1a275d3` | FINAL34 + ProRes LT/Proxy 当前行高亮修复 + H.265 五档；仅 qemu/静态验证通过 |
-| `experimental` | **实验版 FINAL38（未真机验证）** | `0b90858664207ca70aa23c05fccf75d30dbc7855bf2018044cac7c6d760d753c` | FINAL35 + HN35 缓冲满续拍 + HN48 Detection 60/s（门控）；实验性，有崩溃/异常风险 |
+| 项目 | 状态 | 说明 |
+|---|---|---|
+| 进入 VIDEO RECORDING MENU → Video file type | ✅ 不卡 | FINAL34 真机确认；FINAL39 沿用同一结构 |
+| H.265 10-bit 录制 | ✅ 正常 | 原厂行 + 五档行均可录 |
+| Log 三档画面 | ✅ 正常 | N-Log / S-Log3 / Log3G10；H.265 10-bit 4K/8K 样本验证曲线与色域 |
+| H.265 五档码率 | ✅ 部分实测 | 8K30 10-bit：60% = 225.4 Mbps、20% = 77.7 Mbps，比例约 2.90×（标称 3×） |
+| 五类 AF 优化模型 | ✅ 出框 5/5 | 人 / 动物 / 鸟 / 车 / 飞机均能识别；未做原厂 vs 优化 A/B 量化 |
+| C15 / C30 RAW 预拍 | ✅ 底座验证 | v3 底座真机确认可用 |
+| 原厂 ProRes 422 HQ | ✅ 保留原厂行/流程 | 未修改 ProRes 编解码器；本次未单独录制复测 |
 
-四种输出大小均为 101,846,611 字节，版本号显示 `Ver.05.32.00`。命令行与图形界面默认选中 `final34`（最后上机的版本）。
+### 未验证 / 已知限制
 
-> **开发进度与真机验证状态（2026-12-22）**：[docs/PROGRESS_2026-12-22.md](docs/PROGRESS_2026-12-22.md) 逐项标注「真机已验证 / 仅 qemu / 仅静态 / 未做」。摘要：FINAL35、FINAL36、FINAL37、FINAL38 均未收到真机反馈；最后真机反馈在 FINAL34；真机验证最充分的是 FINAL27_AF。
+- **Open Gate N-RAW 3:2（8.3K / 4.1K 3:2）**：真机菜单行可见，但实际录制文件与回放**尚未验证**；另外 4.1K 120p/100p 的 3:2 标签与几何共享串，可能也变成 3:2，属已知风险。
+- **H.265 五档重开光标**：选完 60% 等档位后重开 Video file type 页，高亮仍落在原厂 H.265 10-bit 行（设置里 tier 仍保留，重新选五档行即可）；本次未加当前行高亮钩子。
+- **Log 元数据**：成像曲线与色域矩阵已生效，但文件容器元数据仍是 **bt709 / 无 NCDT**；View Assist、回放 Log 标签、档位持久化都没做（重启后需要重新选 Log）。
+- **H.265 8-bit + Log**：Log 需要 10-bit；H.265 8-bit 下选 N-Log/S-Log3 可能被相机拒绝，属原厂约束，请切到 H.265 10-bit 再选 Log。
+- 摘要/页面标题：视频菜单 Video file type 摘要只显示格式级 “ProRes / H.265 10-bit” 等，不显示具体档位。
+- 刷机有变砖风险，作者不承担任何责任；刷前请确认你有官方 5.32 恢复路径。
 
-### 真机验证版 FINAL34 / FINAL27_AF
+---
 
-- **FINAL34**（最后上机）：在 FINAL27_AF 基础上加入 Video file type 17 行（ProRes 422 LT / Proxy、H.265 五档）、非持久化 Log 三档等；移除 Log 持久化后，真机确认进入 Video file type 页不卡。已知问题：选 ProRes LT/Proxy 后重开页面高亮仍回到 ProRes 422 HQ（FINAL35 在 qemu 中修复，但 FINAL35 本身未真机反馈）。
-- **FINAL27_AF**（真机验证最充分）：五类 AF 优化模型真机识别 5/5；N-Log / S-Log3 / Log3G10 三档成像曲线与色域矩阵有 7 段真机样本支持；底座 C15/C30 RAW 预拍真机验证过。已知问题：早期视频格式菜单中选 ProRes LT/Proxy、H.265 新档位会回到原格式。
-- 两者都不包含 Log 持久化（重启后需重新选择 Log 档位）；Log 元数据仍为 bt709，没有 View Assist / 回放标签。
+## 2. 功能清单（全）
 
-### 离线候选 FINAL35 包含什么
+### 2.1 视频录制
 
-- **ProRes 422 LT / Proxy**：Video file type 页新增两行；选中后写入格式与档位侧信道，重开页面高亮正确。
-- **H.265 五档**：100% / 60% / 45% / 30% / 20%（含各自码率表）；重开页面高亮对应档位。
-- **Log 三档**：N-Log、S-Log3 / S-Gamut3.Cine、Log3G10 / REDWideGamutRGB（**仅当次开机有效，不持久化**；成像曲线/色域矩阵有真机样本支持，文件元数据仍为 bt709）。
-- **AF 优化模型**：五类主体检测 PCNNP 优化模型 + QDATA 自动飞机/车辆模型（等长模型数据替换，不改 AF 流程）。
-- **Open Gate N-RAW**：3:2 8.3K、4.1K 3:2 及 N-RAW 档位相关支持。
-- 其他：闪灯修正等既有补丁。
+- **原厂 ProRes 422 HQ**：保留原厂菜单位置、行与流程，未加入 LT/Proxy。
+- **H.265 五档码率**：Video file type 页追加 5 行：
+  - H.265 100%
+  - H.265 60%
+  - H.265 45%
+  - H.265 30%
+  - H.265 20%
+  - 每一档有独立码率表（按原厂 45 行表缩放：100/60/45/30/20%），H.265 10-bit 下生效。
+- **H.265 档位选择**：选中档位时通过设置 0x06000F0E 侧信道写入 tier；原厂 H.265 10-bit 行映射回 100% 档；重启后档位可能回到原厂 10-bit 行，属预期。
+- **Open Gate N-RAW 3:2**：Frame size/frame rate 页追加 8.3K（8256×5504）30p/25p/24p 与 4.1K 3:2 行（菜单行可见；录制/回放未验证）。
+- **4.1K 3:2 几何/码率表**：N-RAW 与 ProRes RAW HQ 相关的 4140×2330 → 4140×2760 行几何及码率表修正（Open Gate 4.1K 3:2 路线；实际录制未验证）。
+- **N-RAW 动态 HDR / 行标签 / 槽位菜单**：配套 Open Gate N-RAW 行使用的标签、动态 HDR、帧尺寸页菜单扩展。
 
-### 实验版 FINAL38 额外包含什么
+### 2.2 Log
 
-- **HN35 缓冲满续拍**：C15/C30、RAW 或 RAW+JPEG 下，缓存满后继续以卡速拍摄直到松开快门（只保存被选中的帧）。
-- **HN48 Detection 60/s**：主体检测状态选择器加半按门控（2 秒无调用/计数器回退自动回原厂）。
-- 以上来自 Z8 上游逆向移植，**Z9 真机未验证**；qemu 只能验证启动与菜单回归，无法验证连拍/检测帧率。
+- 视频菜单末尾新增 **Log settings** 子页，三档可选：
+  - **N-Log**
+  - **S-Log3 / S-Gamut3.Cine**
+  - **Log3G10 / REDWideGamutRGB**
+- 选中后底层写 Tone mode（0x06000F32 = 1）并设置状态字节 0xA0FFFD300；5 个成像钩子（tone_force、rgb、nlg、m2、m1）接管画面。
+- 真机 7 段 H.265 10-bit 样本验证：
+  - S-Log3 10-bit 黑位约 95、18% 灰约 420、顶部约 993；
+  - Log3G10 顶部平台约 771（对应 24693/32）；
+  - N-Log 黑位约 128、顶约 1022；
+  - 同场景反推：S-Log3 走 S-Gamut3.Cine 方向，Log3G10 走 REDWideGamutRGB 方向，多数误差 ≤10%。
+- **限制**：仅当次开机有效（重启需重选）；容器元数据仍 bt709；无 View Assist/回放标签；Log 持久化因真机冻结已移除。
 
-## 使用方法（Windows，无需 Python）
+### 2.3 对焦（AF 优化模型）
 
-1. 解压完整便携包（内含 `official\Z_9_0532.bin`）或补丁包/克隆本仓库。
-2. 双击 `run_gui.bat`（调用系统自带 Windows PowerShell + WinForms，界面与常见打包工具类似）。
-3. 完整便携包会自动填入并校验内置官方固件；若使用补丁包，点击「选择原厂固件…」选择官方 `Z_9_0532.bin`，界面自动校验 SHA-256。
-4. 选择版本（默认「真机验证版 FINAL34（最后上机的版本）」；另有 FINAL27_AF、离线候选 FINAL35、实验版 FINAL38）。
-5. 点击「生成并校验」；输出在 `out\Z_9_0532.bin`，界面显示输出 SHA-256。
+等长替换 7 组模型数据（不修改推理代码/菜单/AF 流程）：
 
-也可以直接运行 `Z9_Toolkit_GUI.ps1`（`powershell -ExecutionPolicy Bypass -File Z9_Toolkit_GUI.ps1`）。需要 Windows PowerShell 5.1 或更高（Windows 10/11 自带）。
+| 模型 | 替换区域 | 大小 |
+|---|---|---:|
+| PCNNP700（人物） | 0x41100F0 | 1,300,972 B |
+| PCNNP740（动物） | 0x42D00B0 | 1,165,636 B |
+| PCNNP744（鸟类，V4） | 0x43F00B0 | 1,543,726 B |
+| PCNNP750（车辆，CAL） | 0x45700B0 | 1,130,110 B |
+| PCNNP754（飞机） | 0x46900B0 | 1,540,550 B |
+| QDATA Animal V2 | 0x1C6D8F0 | 1,083,248 B |
+| QDATA Vehicle V2 | 0x1B6EF40 | 1,042,864 B |
 
-### 命令行 / 其他平台
+- 真机确认五类主体都能出框（5/5）。
+- 不包含 HN48 Detection 60/s、不包含 744 V3_CAL/V3 变体、不包含 Z8 的 BIRDNP/FACENP 新模型。
 
-需要 Python 3.10+（仅用标准库）：
+### 2.4 预拍摄（C15 / C30 RAW）
 
-```bash
-# 真机验证版 FINAL34（最后上机的版本，默认）
-python build.py Z_9_0532.bin --mode final34 --out out/Z_9_0532.bin
+- **C15 / C30 RAW 预拍（HE / HE★）**：v3 底座自带（移植自 Z8 v0.5.0 源码的 Z9 版），C15/C30 在真机确认可用。
+- 支持 RAW / RAW+JPEG / JPEG；C15/C30 预拍照片正常落卡（以 v3 底座真机验证为准）。
+- **flash_fix_b3（预拍闪屏修复 B3）**：抑制预拍/提交过程中的 604/605/606/6F10 通知、commit#1 前后夹门控；它必须与整套预拍/视频特征同包，不能单独使用。
+- 预拍 payload 位于 eg 0x408C2570–0x408CF7BC，自带上界 0x408CF900；本工具的特征把它扩展到 0x40C00000 并加上其他 cave。
+- **不包含**：HN35 缓冲满续拍、C60/C120 RAW 预拍、C20/CH20 预拍、Turbo RAW 等实验功能。
 
-# 真机验证版 FINAL27_AF（AF/Log/预拍）
-python build.py Z_9_0532.bin --mode final27_af --out out/Z_9_0532.bin
+### 2.5 其他
 
-# 离线候选 FINAL35（未真机反馈）
-python build.py Z_9_0532.bin --mode stable --out out/Z_9_0532.bin
+- 版本标签：产物显示 **Ver.05.32.00**，模块名 eg1990/li1990 为 053200，文件名 **Z_9_0532.bin**（刷机文件名必须是它）。
+- 结构：容器 SHA-1 签名/CRC/模块长度保持完整；与 FINAL27_AF 相比只多出视频/帧尺寸/log 相关补丁，不修改 ex 启动模块。
 
-# 实验版 FINAL38（未真机验证）
-python build.py Z_9_0532.bin --mode experimental --out out/Z_9_0532.bin
+---
 
-# 列出全部模式
-python build.py --list
+## 3. 使用方法
+
+### 3.1 推荐：Windows 图形界面（无需 Python）
+
+1. 解压发布包，准备好自己的官方 `Z_9_0532.bin`（101,846,611 字节，SHA-256 `2f13e75d…1d81`）。
+2. 双击 `run_gui.bat`。
+3. 点“选择原厂固件…”选中官方 `Z_9_0532.bin`（若把官方固件放在 `official\Z_9_0532.bin`，工具启动时会自动识别并校验）。
+4. 点击 **生成并校验**，成功后在 `out\Z_9_0532.bin` 得到成品（SHA-256 `cd3ee94a…a99f`）。
+5. 把 `out\Z_9_0532.bin` 复制到存储卡根目录，按尼康正常固件升级流程刷机。
+
+### 3.2 命令行（Python 3.10+）
+
+```bat
+:: 自备官方固件
+python build.py Z_9_0532.bin --out out\Z_9_0532.bin
+
+:: 官方固件放在 official\Z_9_0532.bin 时可省略路径
+python build.py --out out\Z_9_0532.bin
+
+:: 或使用 Tkinter GUI
+python gui.py
 ```
 
-Python 图形界面（需要 tkinter）：`python gui.py`。若当前目录存在 `official/Z_9_0532.bin`，CLI 和两种 GUI 都会自动填入并校验，无需再手选。
+旧版 `--mode` 参数仍可传 `--mode final39`，但本工具只提供这一个版本。
 
-## 开发资料（dev/，2026-12-23 起）
+更完整的图文步骤、刷机与回退说明见 **[使用说明.md](使用说明.md)**。
 
-仓库新增 [`dev/`](dev/README.md) 目录，开放复现所需的公开研究资料与工具（**不含官方固件**）：
+### 3.3 校验值
 
-- `dev/patches/base_v3.patch.gz`：官方 C5.32 → base v3 底座（真机验证过 C15/C30 RAW 预拍）的补丁；
-- `dev/features/`：FINAL35 的 14 个 feature JSON 与 HN35/HN48 实验 feature；
-- `dev/tools/`：`build_dev.py` 一键从官方固件复现 FINAL35/36/37/38；另有 `gate.py`、`apply_patch.py`、`build_all.py` 及页面/字符串/密钥/反汇编工具；
-- `dev/maps/` 与 `dev/docs/`：地址映射、菜单/字符串机制、ProRes/Log/H.265/AF/预拍/HN35/HN48 报告与失败记录。
+| 文件 | 大小 | SHA-256 |
+|---|---:|---|
+| 官方 Z9 C5.32（输入） | 101,846,611 B | `2f13e75d38cd5b65da5b1f21a7828bc8a65ab17dc4c1b435b040ee62d2ed1d81` |
+| FINAL39_CLEAN（输出） | 101,846,611 B | `cd3ee94acfddc7d3dea53fef797c5e2ea7f3480d07305288c13bc79f01c5a99f` |
+| FINAL39 eg payload | 81,823,629 B | `2ac38b8d0848aab2bc830217438df6e5a18bca7c0328f9d47bd4e97d2de22d5c` |
+| `final39.patch.gz` | 8,961,259 B | `202a9e7c9fc498c68b37a5c05ece53ed163629ea832027e13ae0f2caecf19ced` |
+| 容器头 SHA-1 | — | `017b895c7207426a73b5d9c7bb44723bfb7281fa` |
 
-复现入口：`python3 dev/tools/build_dev.py /path/Z_9_0532.bin --variant final35 --out out.bin`（Python 3.10+ 标准库）。详见 [dev/README.md](dev/README.md) 与 [dev/docs/INDEX.md](dev/docs/INDEX.md)。
+工具内已内置校验：输入不是官方 C5.32 会拒绝生成；输出 SHA-256 不匹配会自动删除并报错。
 
+---
 
-## 刷机提示
-
-1. 把生成的 `Z_9_0532.bin` 复制到存储卡根目录（卡根只保留这一个 `.bin`，避免相机识别混乱）。
-2. 相机菜单进入固件更新，按提示刷入并等待完成，**不要中途断电**。
-3. **保留官方 Z_9_0532.bin**（以及可用的旧版稳定固件）用于回退。
-4. 刷机文件名必须是 `Z_9_0532.bin`。
-
-## Release 资产（v1.2.0）
-
-- `z9-toolkit-v1.2.0.zip`：工具 + 补丁，**不含官方固件**。
-- `z9-toolkit-v1.2.0-with-official.zip`：工具 + 补丁 + `official/Z_9_0532.bin`（官方 Nikon Z9 C5.32），开箱即用。
-- `Z_9_0532.bin`：单独提供的官方 Nikon Z9 C5.32 固件（SHA-256 见上），仅供刷机配套/回退使用；版权归尼康，请遵守尼康软件许可。
-
-## 校验与测试记录（2026-12-22，工具 v1.2.0）
-
-- 官方 5.32 基线 SHA-256 校验：通过。
-- 补丁由官方镜像与目标镜像逐字节 diff 生成，只保存变化字节（不保存原厂旧字节）：
-  - `final34`：750 个差异区间，8,963,253 字节新数据，补丁 8,962,965 B，sha256 `5cce21d542b674f4896d72830a3d7df1cebc12451047cab9a7ba66d5f97e3664`。
-  - `final27_af`：758 个差异区间，8,965,249 字节新数据，补丁 8,965,268 B，sha256 `ca6bb71c4327c91bcaa7e131b1d991e83d0b7c4757525e3ef9cb257167a2c19a`。
-  - `stable`：752 个差异区间，8,963,428 字节新数据，补丁 8,963,165 B，sha256 `7c7804e57bfb16bec99b47b8abfd55ebe33728abf27b6a5999b729a60fc2df72`。
-  - `experimental`：758 个差异区间，8,964,180 字节新数据，补丁 8,963,927 B，sha256 `616806b01e8ee79374745ffdaf27e5b6ba25b4a2ebeec28ed7601345573faa28`。
-- 输出校验：Python CLI 与 Windows PowerShell 核心函数（`tools/z9patch.ps1`）对四种模式均生成字节完全一致的输出，SHA-256 与上表一致；输出大小均为 101,846,611 B。
-- 内置固件自动识别：完整便携包目录内含 `official/Z_9_0532.bin` 时，`build.py` 省略官方路径参数会自动使用它；两种 GUI 启动时自动填入并通过 SHA-256 校验。
-- 结构/签名：`verify_image` 对 FINAL34 / FINAL35 / FINAL38 均 PASS（41 处校验、25 分支落点、3 处 `Ver.05.32.00`、header SHA-1 正确）；FINAL27_AF 为此前真机验证镜像。
-- 真机状态：
-  - FINAL27_AF：真机确认五类 AF 5/5、Log 三档曲线/色域有样本、C15/C30 RAW 预拍可用；新增视频格式选中会回滚。
-  - FINAL34：真机确认进入 Video file type 页不再卡死；选 ProRes LT 后重开页面高亮仍回 HQ。
-  - FINAL35：未收到真机测试反馈；ProRes LT/Proxy 是否真正录出对应码流、H.265 档位实际码率、Log 三档成像仍需真机验证。
-  - FINAL38：HN35/HN48 完全未经真机验证。
-
-## 已知限制与风险
-
-- **变砖风险**：非官方固件可能导致无法开机、菜单卡死、看门狗重启等；务必先准备官方固件与可回退版本。
-- **FINAL34 的 LT/Proxy 高亮**：能选中并写入 format=4 + grade 侧信道，但重开页面当前行仍按 format 映射到 ProRes HQ 行；FINAL35 修了高亮但未真机验证。
-- **FINAL27_AF 的视频格式**：早期实现只写档位、不写 format，选新格式会回到原格式；需要视频格式修复请用 FINAL34/FINAL35，但注意它们各自的未验证项。
-- **ProRes 编码器**：Z9 原厂没有 Z8 式的 ProRes 档位入口；本补丁做了封装 fourcc/名字/码率/解析器和设置侧信道，真实硬件码流是否为 LT/Proxy 尚未真机确认。
-- **Log 持久化**：已搁置（此前的持久化实现会让文件类型页冻结/重启，根因已定位为占位地址未替换）。Log 三档仅当次开机内有效，重启回默认。
-- **Log 元数据**：MOV/HEVC 容器色彩标记仍为 bt709；FCP/Resolve 等需手动指定输入色彩空间/Log 曲线；View Assist/回放标注未移植。
-- **实验版**：HN35/HN48 属于 Z8 上游功能的 Z9 静态移植，可能影响连拍/AF/发热/稳定性；不建议日常使用。
-- 纯补丁包与源码仓库不包含尼康官方固件（完整便携包在 Release 单独提供）；`dev/` 中的键/签名数据仅用于容器校验与重封装。补丁为面向互操作性的用户自备固件修改数据。请遵守当地法律与尼康软件许可；因使用本工具产生的任何后果由使用者承担。
-
-## 目录结构
+## 4. 目录结构
 
 ```text
-Z9_Toolkit_GUI.ps1       Windows 图形界面（WinForms，无 Python 依赖）
-run_gui.bat              双击启动器
-tools/z9patch.ps1        PowerShell 补丁核心
-z9patch.py               Python 补丁核心
-build.py                 Python 命令行
-gui.py                   Python tkinter 图形界面
-patches/final34.patch.gz
-patches/final27_af.patch.gz
-patches/final35_stable.patch.gz
-patches/final38_experimental.patch.gz
-patches/manifest.json    版本、补丁、输出哈希清单
-official/Z_9_0532.bin   官方 C5.32 固件（仅完整便携包内含，仓库不存放）
-docs/                    交付说明与状态文档
-dev/                     开发资料包（补丁/feature/工具/映射/报告，不含官方固件）
+build.py                 命令行构建（唯一稳定版 FINAL39）
+gui.py                   Tkinter GUI（跨平台，Python 3.10+）
+z9patch.py               补丁格式、官方校验、输出校验
+Z9_Toolkit_GUI.ps1       Windows Forms GUI（PowerShell 5.1+，无需 Python）
+run_gui.bat              双击启动 Windows GUI
+tools/z9patch.ps1        PowerShell 补丁核心（纯 .NET）
+patches/final39.patch.gz 官方 5.32 → FINAL39 差异补丁（只含新字节）
+patches/manifest.json    版本/哈希/功能/验证清单
+docs/STATUS.md           当前状态与回退
+docs/DELIVERY_FINAL39.md 详细交付说明与验证记录
+docs/PROGRESS_2026-12-22.md  公开进度表（逐项标注真机/离线）
+dev/                     开发资料包：base_v3 补丁、FINAL39 features、工具、地址映射、历史报告
+（可选）official/Z_9_0532.bin  你自己放置的官方 Z9 C5.32 固件，用于自动识别，不随仓库分发
 ```
 
-## 致谢
+---
 
-社区研究（仅列出公开项目）：
-- XinmiaoZhao / NikonFirmwarePatch 与 Born2Ski / NikonFirmwarePatch（Z8 4.x 功能、HN35/HN48 思路）
-- WonderLantern / z9-qemu、Fenestra（Z9 模拟器与运行环境研究）
-- novaglow577-arch / nikon-z9-0532、s3lemming / z9-firmware-patch 等 Z9 社区工作
-- expeed7 AF 优化模型与 South-Bridge / PIPA12344 等社区模型/工具
+## 5. 回退
 
-本项目只分发打包脚本与差异补丁；原厂固件请支持正版。
+1. 刷回官方 **Z9 C5.32**（`Z_9_0532.bin`，SHA-256 `2f13e75d…1d81`）。
+2. 或刷回旧版已验证基线 **FINAL27_AF**（镜像在本地归档；不在本仓库分发）。
+3. 刷机中途不要断电；保留官方固件与读卡器。
 
+---
+
+## 6. 历史与失败记录（为什么只有 FINAL39）
+
+- FINAL29：动态标签 S_LABEL 破坏调用者 x0 → VFT / Frame size 真机冻结。
+- FINAL30：去掉 S_LABEL + H.265 当前行钩子后，Video file type 页恢复不卡。
+- FINAL32/33：ProRes 自建子页 / 关闭序列导致“录制规格”冻结，已移除。
+- FINAL34：移除 Log 持久化后，真机确认 Video file type 页不卡；但 ProRes LT/Proxy 只写 grade 未写 format 且高亮回 HQ，并带来回放异常风险。
+- FINAL35：新增 ProRes LT/Proxy 行 + 当前行高亮，仅 qemu 验证，未真机。
+- FINAL36–38：叠加 HN35 缓冲满续拍、HN48 Detection 60/s（门控）等实验功能，仅离线/Unicorn 验证，未真机。
+- FINAL39：移除整个 ProRes LT/Proxy 组和 ProRes 四字节/解析钩子，保留 H.265 五档、Log 三档、AF 模型、预拍、Open Gate 菜单行；真机确认 H.265 10-bit + Log 三档 + 60%/20% 码率正常，成为本仓库唯一稳定版。
+
+完整细节见 `docs/PROGRESS_2026-12-22.md` 与 `docs/DELIVERY_FINAL39.md`。
+
+---
+
+## 7. 许可与声明
+
+- 代码/补丁/脚本：MIT License（见 `LICENSE`）。
+- 本仓库不包含任何尼康固件；`official/Z_9_0532.bin` 仅可能由用户自行放置用于校验，官方固件版权归尼康所有。
+- 本项目与尼康无关联；刷机风险自担。

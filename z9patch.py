@@ -5,6 +5,9 @@ A patch stores ONLY the bytes that differ from the official Nikon Z9 C5.32
 firmware (no original firmware bytes).  The builder checks the SHA-256 of the
 user-supplied official firmware before applying the patch and verifies the
 output SHA-256 afterwards.
+
+This toolkit ships a single firmware build: FINAL39_CLEAN (the stable,
+real-machine-tested build).
 """
 from __future__ import annotations
 
@@ -19,36 +22,19 @@ OFFICIAL_SIZE = 101_846_611
 OFFICIAL_SHA256 = "2f13e75d38cd5b65da5b1f21a7828bc8a65ab17dc4c1b435b040ee62d2ed1d81"
 PATCH_DIR = Path(__file__).resolve().parent / "patches"
 
+# The only supported build.
+MODE = "final39"
 MODES = {
-    "final34": {
-        "label": "真机验证版 FINAL34（VFT 不卡）",
-        "patch": "final34.patch.gz",
+    "final39": {
+        "label": "稳定版 FINAL39_CLEAN（真机验证）",
+        "patch": "final39.patch.gz",
         "output_size": 101_846_611,
-        "output_sha256": "59463712dcce5193681f4a6867113cb34b3c7597a170455bc682bc58bb320e38",
-        "description": "最后真机上机版本：进入 Video file type 页不卡；LT/Proxy 高亮仍回 HQ，ProRes 录制未修",
-    },
-    "final27_af": {
-        "label": "真机验证版 FINAL27_AF（AF/Log/预拍）",
-        "patch": "final27_af.patch.gz",
-        "output_size": 101_846_611,
-        "output_sha256": "03477ccb88578b73d84e57a7cf1658db3f22ae885578c2e4795786aaa532a1e1",
-        "description": "真机验证最充分：五类 AF 5/5、Log 三档、C15/C30 RAW 预拍；新视频格式会回滚",
-    },
-    "stable": {
-        "label": "离线候选 FINAL35（未真机反馈）",
-        "patch": "final35_stable.patch.gz",
-        "output_size": 101_846_611,
-        "output_sha256": "d4db760c7bb625fadbe06952b614380f720d4049b3b57b96ce0309d9f1a275d3",
-        "output_eg_sha256": "9cfbd759cccdb1fa5a0505790c04bf89e3afaca8c17f48032e96645700c3eeb4",
-        "description": "FINAL34 + LT/Proxy 当前行高亮修复 + H.265 五档；仅 qemu 回归，未真机",
-    },
-    "experimental": {
-        "label": "实验版 FINAL38（未真机验证）",
-        "patch": "final38_experimental.patch.gz",
-        "output_size": 101_846_611,
-        "output_sha256": "0b90858664207ca70aa23c05fccf75d30dbc7855bf2018044cac7c6d760d753c",
-        "output_eg_sha256": "aa6a8afb02e258486d5ea550c9f75478a15f030a3344a223280d5b3f1decfe80",
-        "description": "FINAL35 + HN35 缓冲满续拍 + HN48 Detection 60/s（门控）；实验性，有风险",
+        "output_sha256": "cd3ee94acfddc7d3dea53fef797c5e2ea7f3480d07305288c13bc79f01c5a99f",
+        "output_eg_sha256": "2ac38b8d0848aab2bc830217438df6e5a18bca7c0328f9d47bd4e97d2de22d5c",
+        "description": (
+            "稳定版：原厂 ProRes 422 HQ、H.265 五档、Log 三档（N-Log / S-Log3 / Log3G10，非持久化）、"
+            "五类 AF 优化模型、C15/C30 RAW 预拍、Open Gate N-RAW 3:2 菜单行"
+        ),
     },
 }
 
@@ -124,12 +110,12 @@ def validate_official(path: os.PathLike | str) -> tuple[int, str]:
 
 def build(
     official_path: os.PathLike | str,
-    mode: str,
-    out_path: os.PathLike | str,
+    mode: str = MODE,
+    out_path: os.PathLike | str = "out/Z_9_0532.bin",
     progress=None,
 ) -> dict:
     if mode not in MODES:
-        raise PatchError(f"未知版本：{mode}")
+        raise PatchError(f"未知版本：{mode}；本工具只提供稳定版 {MODE}")
     info = MODES[mode]
     patch_path = PATCH_DIR / info["patch"]
     if not patch_path.is_file():

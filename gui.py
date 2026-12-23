@@ -15,7 +15,7 @@ except Exception as exc:  # pragma: no cover
     print("无法加载 tkinter:", exc, file=sys.stderr)
     raise SystemExit(1)
 
-from z9patch import MODES, OFFICIAL_SIZE, PatchError, build, validate_official
+from z9patch import MODE, MODES, OFFICIAL_SIZE, PatchError, build, validate_official
 
 ROOT = Path(__file__).resolve().parent
 
@@ -24,8 +24,8 @@ class App(tk.Tk):
     def __init__(self):
         super().__init__()
         self.title("Z9 Firmware Toolkit")
-        self.geometry("860x740")
-        self.minsize(860, 740)
+        self.geometry("860x660")
+        self.minsize(860, 660)
         self.configure(bg="#f4f6f8")
         self.base_path: str | None = None
         self.base_ok = False
@@ -77,9 +77,9 @@ class App(tk.Tk):
 
         # Card 2
         card2 = ttk.Frame(self, style="Card.TFrame")
-        card2.place(x=32, y=308, width=796, height=244)
-        ttk.Label(card2, text="2   选择要生成的版本", style="Step.TLabel").place(x=20, y=14)
-        self.mode_var = tk.StringVar(value="final34")
+        card2.place(x=32, y=308, width=796, height=170)
+        ttk.Label(card2, text="2   要生成的版本（唯一稳定版）", style="Step.TLabel").place(x=20, y=14)
+        self.mode_var = tk.StringVar(value=MODE)
         self.desc_labels = {}
         for i, (key, info) in enumerate(MODES.items()):
             y = 44 + i * 48
@@ -95,15 +95,15 @@ class App(tk.Tk):
 
         # Action area
         self.status = ttk.Label(self, text="请先选择官方固件。", style="Sub.TLabel")
-        self.status.place(x=36, y=566)
+        self.status.place(x=36, y=492)
         self.progress = ttk.Progressbar(self, mode="indeterminate")
-        self.progress.place(x=36, y=594, width=620, height=14)
+        self.progress.place(x=36, y=520, width=620, height=14)
         self.btn_build = ttk.Button(self, text="生成并校验", style="Go.TButton", command=self.start_build, state="disabled")
-        self.btn_build.place(x=676, y=560, width=150, height=44)
+        self.btn_build.place(x=676, y=486, width=150, height=44)
         self.result = ttk.Label(self, text="", style="Sub.TLabel", wraplength=780, justify="left")
-        self.result.place(x=36, y=618)
+        self.result.place(x=36, y=544)
         self.btn_open = ttk.Button(self, text="打开输出文件夹", style="Pick.TButton", command=self.open_folder, state="disabled")
-        self.btn_open.place(x=36, y=670, width=150, height=32)
+        self.btn_open.place(x=36, y=600, width=150, height=32)
 
         # Drag and drop (TkDND is optional; plain Tk does not support it natively)
         self.bind("<Configure>", self._noop)

@@ -1,0 +1,140 @@
+{
+ "base": "_eg531.bin",
+ "out_eg": "framesize_og_labels/_fs_og_pool.eg.bin",
+ "out_json": "framesize_og_labels/strings_fs_og.json",
+ "tables_va": "0x40900000",
+ "text_va": "0x434320b8",
+ "features": [
+  {
+   "name": "pixelshift_merge",
+   "fallback_lang": 1,
+   "texts": {
+    "1": [
+     "Pixel shift merge"
+    ]
+   }
+  },
+  {
+   "name": "prores_labels",
+   "fallback_lang": 1,
+   "texts": {
+    "1": [
+     "ProRes 422 LT",
+     "ProRes 422 Proxy"
+    ]
+   }
+  },
+  {
+   "name": "h265_labels",
+   "fallback_lang": 1,
+   "texts": {
+    "1": [
+     "H.265 100%",
+     "H.265 60%",
+     "H.265 45%",
+     "H.265 30%",
+     "H.265 20%",
+     "H.265"
+    ]
+   }
+  },
+  {
+   "name": "anamorphic_labels",
+   "fallback_lang": 1,
+   "texts": {
+    "1": [
+     "Anamorphic desqueeze",
+     "1.25x",
+     "1.30x",
+     "1.33x",
+     "1.50x",
+     "1.60x",
+     "1.80x",
+     "2.00x"
+    ]
+   }
+  },
+  {
+   "name": "opengate_labels",
+   "fallback_lang": 1,
+   "texts": {
+    "1": [
+     "[FX] 8256×5504;   30p",
+     "[FX] 8256×5504;   25p",
+     "[FX] 8256×5504;   24p"
+    ]
+   }
+  },
+  {
+   "name": "pixelshift_counts",
+   "fallback_lang": 1,
+   "texts": {
+    "1": [
+     "4 shots",
+     "8 shots",
+     "16 shots",
+     "32 shots"
+    ]
+   }
+  },
+  {
+   "name": "log_labels",
+   "fallback_lang": 1,
+   "texts": {
+    "1": [
+     "S-Log3 / S-Gamut3.Cine",
+     "Log3G10 / REDWideGamutRGB",
+     "Log settings"
+    ]
+   }
+  },
+  {
+   "name": "card_wav_labels",
+   "fallback_lang": 1,
+   "texts": {
+    "1": [
+     "Load WAV from card"
+    ]
+   }
+  },
+  {
+   "name": "log_help",
+   "fallback_lang": 1,
+   "texts": {
+    "1": [
+     "Select the log recording format"
+    ]
+   }
+  },
+  {
+   "name": "heif_labels",
+   "fallback_lang": 1,
+   "texts": {
+    "1": [
+     "HEIF",
+     "HEIF (SDR)"
+    ]
+   }
+  },
+  {
+   "name": "card_wav_row6",
+   "fallback_lang": 1,
+   "texts": {
+    "1": [
+     "Load WAV from card"
+    ]
+   }
+  },
+  {
+   "name": "fs_og_labels",
+   "fallback_lang": 1,
+   "texts": {
+    "1": [
+     "[FX] 8256×5504;   30p",
+     "[FX] 8256×5504;   25p",
+     "[FX] 8256×5504;   24p"
+    ]
+   }
+  }
+ ]
+}

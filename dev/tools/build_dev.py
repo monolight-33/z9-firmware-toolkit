@@ -16,9 +16,19 @@ FEATURES = os.path.join(DEV, 'features')
 
 VARIANTS = {
     'final35': ['final35/*.json'],
+    # FINAL40_OGTEST = FINAL35 features with the Open Gate menu fix (05 override
+    # + 15_og_scan). Experimental; not part of the stable release.
+    'final40_ogtest': [
+        'final35/0[1-4]_*.json',
+        'final40_ogtest/05_*.json',
+        'final35/0[6-9]_*.json',
+        'final35/1[0-4]_*.json',
+        'final40_ogtest/15_*.json',
+    ],
 }
 EXPECT = {
     'final35': 'd4db760c7bb625fadbe06952b614380f720d4049b3b57b96ce0309d9f1a275d3',
+    'final40_ogtest': '9598a1830ff14d1bc65b02946e9fb0f7203c98ef3ce7fe68f0b7ca91bf5b27f6',
 }
 
 def main():

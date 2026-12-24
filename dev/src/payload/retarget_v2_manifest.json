@@ -1,0 +1,604 @@
+{
+ "generated_from": [
+  "nikon-fw/nfp/NikonFirmwarePatch-main/z8precapture/firmware.c",
+  "nikon-fw/port/z9_ptr_map_rebase.json",
+  "nikon-fw/port/z9_ram_map.json"
+ ],
+ "base_va": "0x40160000",
+ "output": "nikon-fw/port/agents/firmware_z9_v2.c",
+ "code": [
+  {
+   "name": "SUBMIT",
+   "line": 19,
+   "z8": "0x40f93098",
+   "z9": "0x40f96a20",
+   "sim": 0.89,
+   "votes": 22
+  },
+  {
+   "name": "FREE_E",
+   "line": 20,
+   "z8": "0x4104df5c",
+   "z9": "0x4105387c",
+   "sim": 0.964,
+   "votes": 27
+  },
+  {
+   "name": "XLATE",
+   "line": 21,
+   "z8": "0x41186718",
+   "z9": "0x4118b664",
+   "sim": 0.963,
+   "votes": 48
+  },
+  {
+   "name": "CLOSE",
+   "line": 24,
+   "z8": "0x402daaac",
+   "z9": "0x402d9f14",
+   "sim": 1,
+   "votes": 51
+  },
+  {
+   "name": "EXISTS",
+   "line": 27,
+   "z8": "0x402db1ac",
+   "z9": "0x402da614",
+   "sim": 0.971,
+   "votes": 32
+  },
+  {
+   "name": "FREE",
+   "line": 30,
+   "z8": "0x40d2c448",
+   "z9": "0x40d30498",
+   "sim": 0.969,
+   "votes": 29
+  },
+  {
+   "name": "CLEAN",
+   "line": 31,
+   "z8": "0x40d2b8b8",
+   "z9": "0x40d2f908",
+   "sim": 1,
+   "votes": 18
+  },
+  {
+   "name": "CLOCK",
+   "line": 32,
+   "z8": "0x40c7c778",
+   "z9": "0x40c7d438",
+   "sim": 0.94,
+   "votes": 35
+  },
+  {
+   "name": "DCF_GET",
+   "line": 33,
+   "z8": "0x4085a8e0",
+   "z9": "0x4085d7a0",
+   "sim": 0.989,
+   "votes": 48
+  },
+  {
+   "name": "DCF_NAME",
+   "line": 34,
+   "z8": "0x4085bfe0",
+   "z9": "0x4085eea0",
+   "sim": 1,
+   "votes": 33
+  },
+  {
+   "name": "ORIG_WRITE",
+   "line": 37,
+   "z8": "0x406cc134",
+   "z9": "0x406c8d9c",
+   "sim": 1,
+   "votes": 12
+  },
+  {
+   "name": "LOCK",
+   "line": 38,
+   "z8": "0x40875834",
+   "z9": "0x408786c4",
+   "sim": 0.988,
+   "votes": 19
+  },
+  {
+   "name": "DB_ADD",
+   "line": 40,
+   "z8": "0x408602cc",
+   "z9": "0x4086318c",
+   "sim": 0.989,
+   "votes": 26
+  },
+  {
+   "name": "DB_REMAIN",
+   "line": 41,
+   "z8": "0x408648a8",
+   "z9": "0x40867768",
+   "sim": 0.92,
+   "votes": 26
+  },
+  {
+   "name": "DB_CANCEL",
+   "line": 42,
+   "z8": "0x4085ac54",
+   "z9": "0x4085db14",
+   "sim": 0.975,
+   "votes": 49
+  },
+  {
+   "name": "RC_PARAMS",
+   "line": 44,
+   "z8": "0x40eaecb4",
+   "z9": "0x40eb2d9c",
+   "sim": 0.97,
+   "votes": 53
+  },
+  {
+   "name": "Y_ALLOC",
+   "line": 47,
+   "z8": "0x41048d78",
+   "z9": "0x4104e670",
+   "sim": 0.989,
+   "votes": 44
+  },
+  {
+   "name": "Y_SIZE",
+   "line": 48,
+   "z8": "0x4104886c",
+   "z9": "0x4104e164",
+   "sim": 1,
+   "votes": 67
+  },
+  {
+   "name": "CAPACITY",
+   "line": 49,
+   "z8": "0x410457cc",
+   "z9": "0x4104b0c4",
+   "sim": 0.911,
+   "votes": 20
+  },
+  {
+   "name": "DESC_INIT",
+   "line": 50,
+   "z8": "0x41060780",
+   "z9": "0x41066084",
+   "sim": 0.958,
+   "votes": 21
+  },
+  {
+   "name": "MAIN_ENCODE",
+   "line": 51,
+   "z8": "0x40eaea0c",
+   "z9": "0x40eb2af4",
+   "sim": 0.989,
+   "votes": 45
+  },
+  {
+   "name": "JOB_WORD",
+   "line": 52,
+   "z8": "0x40eaec6c",
+   "z9": "0x40eb2d54",
+   "sim": 1,
+   "votes": 55
+  },
+  {
+   "name": "CH_LOCK",
+   "line": 53,
+   "z8": "0x40eb8854",
+   "z9": "0x402701e4",
+   "sim": 0.885,
+   "votes": 7
+  },
+  {
+   "name": "ENGINE",
+   "line": 55,
+   "z8": "0x40e82090",
+   "z9": "0x40e8617c",
+   "sim": 0.962,
+   "votes": 36
+  },
+  {
+   "name": "TENC_CONFIG",
+   "line": 404,
+   "z8": "0x40e8db3c",
+   "z9": "0x40e91c38",
+   "sim": 0.92,
+   "votes": 25
+  },
+  {
+   "name": "POOL_ALLOC",
+   "line": 405,
+   "z8": "0x41047478",
+   "z9": "0x4104cd70",
+   "sim": 0.935,
+   "votes": 19
+  },
+  {
+   "name": "E_SIZE",
+   "line": 406,
+   "z8": "0x4104df60",
+   "z9": "0x41053880",
+   "sim": 0.943,
+   "votes": 27
+  },
+  {
+   "name": "READY_MARGIN",
+   "line": 469,
+   "z8": "0x40ea21fc",
+   "z9": "0x40ea62dc",
+   "sim": 1,
+   "votes": 31
+  },
+  {
+   "name": "DOP_GET",
+   "line": 479,
+   "z8": "0x40d52784",
+   "z9": "0x40d57398",
+   "sim": 0.714,
+   "votes": 19
+  },
+  {
+   "name": "GUI_GET",
+   "line": 490,
+   "z8": "0x403ec398",
+   "z9": "0x403e74a8",
+   "sim": 0.911,
+   "votes": 3
+  },
+  {
+   "name": "CAP_UPDATE",
+   "line": 502,
+   "z8": "0x41014b2c",
+   "z9": "0x41018828",
+   "sim": 0.875,
+   "votes": 48
+  },
+  {
+   "name": "CB_QCODE",
+   "line": 538,
+   "z8": "0x406a890c",
+   "z9": "0x406a5afc",
+   "sim": 0.864,
+   "votes": 23
+  },
+  {
+   "name": "CB_OCODE",
+   "line": 539,
+   "z8": "0x406a89e8",
+   "z9": "0x406a5bd8",
+   "sim": 0.955,
+   "votes": 39
+  },
+  {
+   "name": "CB_STAR",
+   "line": 540,
+   "z8": "0x406a8ac4",
+   "z9": "0x406a5cb4",
+   "sim": 1,
+   "votes": 42
+  },
+  {
+   "name": "CB_MODE",
+   "line": 541,
+   "z8": "0x406a90bc",
+   "z9": "0x406a62c8",
+   "sim": 0.935,
+   "votes": 11
+  },
+  {
+   "name": "EVENT_SET",
+   "line": 543,
+   "z8": "0x406a6d94",
+   "z9": "0x406a3ec4",
+   "sim": 0.875,
+   "votes": 31
+  },
+  {
+   "name": "EXPAND",
+   "line": 614,
+   "z8": "0x4086f8fc",
+   "z9": "0x4087278c",
+   "sim": 0.889,
+   "votes": 61
+  },
+  {
+   "name": "DCF_ITEM",
+   "line": 615,
+   "z8": "0x408700d0",
+   "z9": "0x40872f60",
+   "sim": 0.857,
+   "votes": 40
+  },
+  {
+   "name": "JPEG_EST",
+   "line": 616,
+   "z8": "0x40ea5b8c",
+   "z9": "0x40ea9c6c",
+   "sim": 1,
+   "votes": 34
+  }
+ ],
+ "ram": [
+  {
+   "name": "G_PREVIEW_Q",
+   "line": 45,
+   "z8": "0xa029e9fd0",
+   "z9": "0xa02a03900",
+   "confidence": "high"
+  },
+  {
+   "name": "G_MODE",
+   "line": 58,
+   "z8": "0xa03bc6bc8",
+   "z9": "0xa03d9d218",
+   "confidence": "high"
+  },
+  {
+   "name": "G_LIMIT",
+   "line": 59,
+   "z8": "0xa03bc6bac",
+   "z9": "0xa03d9d204",
+   "confidence": "single-corroborated"
+  },
+  {
+   "name": "G_DRAINED",
+   "line": 60,
+   "z8": "0xa03bc5638",
+   "z9": "0xa03d9bc90",
+   "confidence": "single-corroborated"
+  },
+  {
+   "name": "G_WRITER_JOB",
+   "line": 61,
+   "z8": "0xa03b891b8",
+   "z9": "0xa03d63b58",
+   "confidence": "single"
+  },
+  {
+   "name": "G_CREATE_LOCK",
+   "line": 62,
+   "z8": "0xa048229f0",
+   "z9": "0xa04ad1f30",
+   "confidence": "high"
+  },
+  {
+   "name": "G_DB",
+   "line": 63,
+   "z8": "0xa04822af8",
+   "z9": "0xa04ad2038",
+   "confidence": "high"
+  },
+  {
+   "name": "G_ROLE",
+   "line": 64,
+   "z8": "0xa04841bc4",
+   "z9": "0xa04af1104",
+   "confidence": "high"
+  },
+  {
+   "name": "G_PRIMARY",
+   "line": 65,
+   "z8": "0xa04841bc8",
+   "z9": "0xa04af1108",
+   "confidence": "high"
+  },
+  {
+   "name": "G_QTYPE",
+   "line": 66,
+   "z8": "0xa03d482c8",
+   "z9": "0xa04a81248",
+   "confidence": "derived"
+  },
+  {
+   "name": "G_QGRADE",
+   "line": 67,
+   "z8": "0xa03d482cc",
+   "z9": "0xa04a8124c",
+   "confidence": "derived"
+  },
+  {
+   "name": "G_QSTAR",
+   "line": 68,
+   "z8": "0xa03d482d0",
+   "z9": "0xa04a81250",
+   "confidence": "derived"
+  },
+  {
+   "name": "G_RELMODE",
+   "line": 70,
+   "z8": "0xa03d7c7a4",
+   "z9": "0xa03f52474",
+   "confidence": "community-build"
+  },
+  {
+   "name": "G_REQ",
+   "line": 71,
+   "z8": "0xa03b703b8",
+   "z9": "0xa03d4ad58",
+   "confidence": "high"
+  },
+  {
+   "name": "G_PHOTO",
+   "line": 72,
+   "z8": "0xa03d74254",
+   "z9": "0xa03f4a838",
+   "confidence": "community-build"
+  },
+  {
+   "name": "G_JPEG_STATS",
+   "line": 74,
+   "z8": "0xa03b88c18",
+   "z9": "0xa03d635b8",
+   "confidence": "high"
+  },
+  {
+   "name": "G_JPEG_FLAGS",
+   "line": 75,
+   "z8": "0xa03b85920",
+   "z9": "0xa03d602c0",
+   "confidence": "high"
+  },
+  {
+   "name": "REC_TABLE",
+   "line": 527,
+   "z8": "0xa0295c558",
+   "z9": "0xa029646a0",
+   "confidence": "single"
+  },
+  {
+   "name": "G_QCOUNT",
+   "line": 544,
+   "z8": "0xa03e04bd0",
+   "z9": "0xa03ff6fd8",
+   "confidence": "high"
+  },
+  {
+   "name": "G_QLIST",
+   "line": 545,
+   "z8": "0xa03e04bd4",
+   "z9": "0xa03ff6fdc",
+   "confidence": "high"
+  },
+  {
+   "name": "G_QFULL",
+   "line": 546,
+   "z8": "0xa03e04bcc",
+   "z9": "0xa03ff6fd4",
+   "confidence": "high"
+  },
+  {
+   "name": "G_SVC_EVENT",
+   "line": 547,
+   "z8": "0xa03e04610",
+   "z9": "0xa03ff6a30",
+   "confidence": "high"
+  },
+  {
+   "name": "G_PLAN",
+   "line": 617,
+   "z8": "0xa048419f0",
+   "z9": "0xa04af0000",
+   "confidence": "single"
+  }
+ ],
+ "unresolved_code": [
+  {
+   "name": "OPEN",
+   "line": 22,
+   "z8": "0x402daa4c",
+   "z9": null
+  },
+  {
+   "name": "CREATE",
+   "line": 23,
+   "z8": "0x402dad04",
+   "z9": null
+  },
+  {
+   "name": "READ",
+   "line": 25,
+   "z8": "0x402dab4c",
+   "z9": null
+  },
+  {
+   "name": "WRITE",
+   "line": 26,
+   "z8": "0x402dabb8",
+   "z9": null
+  },
+  {
+   "name": "RENAME",
+   "line": 28,
+   "z8": "0x402dad58",
+   "z9": null
+  },
+  {
+   "name": "ALLOC",
+   "line": 29,
+   "z8": "0x40d2c408",
+   "z9": null
+  },
+  {
+   "name": "DCF_PUT",
+   "line": 35,
+   "z8": "0x4085aa7c",
+   "z9": null
+  },
+  {
+   "name": "UNLOCK",
+   "line": 39,
+   "z8": "0x408758b4",
+   "z9": null
+  },
+  {
+   "name": "CH_UNLOCK",
+   "line": 54,
+   "z8": "0x40eb88a4",
+   "z9": null
+  },
+  {
+   "name": "IS_JPEG_FORMAT",
+   "line": 56,
+   "z8": "0x4105903c",
+   "z9": null
+  },
+  {
+   "name": "PROP_GET",
+   "line": 542,
+   "z8": "0x406a6e24",
+   "z9": null
+  }
+ ],
+ "unresolved_ram": [
+  {
+   "name": "G_RAWREC",
+   "line": 69,
+   "z8": "0xa03d482d8",
+   "z9": null
+  },
+  {
+   "name": "G_218C",
+   "line": 73,
+   "z8": "0xa03d7c94c",
+   "z9": null
+  },
+  {
+   "name": "G_RKIND",
+   "line": 629,
+   "z8": "0xa03bc6b4c",
+   "z9": null
+  },
+  {
+   "name": "G_RAREA",
+   "line": 630,
+   "z8": "0xa03bc6ab8",
+   "z9": null
+  },
+  {
+   "name": "G_RTHUMB",
+   "line": 631,
+   "z8": "0xa03bc6ad8",
+   "z9": null
+  },
+  {
+   "name": "G_RGRADE",
+   "line": 632,
+   "z8": "0xa03bc6adc",
+   "z9": null
+  },
+  {
+   "name": "G_RSIZE",
+   "line": 633,
+   "z8": "0xa03bc6ae4",
+   "z9": null
+  },
+  {
+   "name": "G_RSTAR",
+   "line": 634,
+   "z8": "0xa03bc6aec",
+   "z9": null
+  }
+ ]
+}

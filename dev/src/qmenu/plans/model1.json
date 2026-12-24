@@ -1,0 +1,46 @@
+{
+ "steps": [
+  {
+   "key": "menu",
+   "retry": 2,
+   "gap_s": 4,
+   "label": "01-menu"
+  },
+  {
+   "key": "down",
+   "retry": 2,
+   "gap_s": 4,
+   "label": "02-down"
+  },
+  {
+   "key": "right",
+   "retry": 2,
+   "gap_s": 4,
+   "label": "03-right"
+  },
+  {
+   "key": "down",
+   "retry": 2,
+   "gap_s": 4,
+   "label": "04-down"
+  },
+  {
+   "key": "down",
+   "retry": 2,
+   "gap_s": 4,
+   "label": "05-down"
+  },
+  {
+   "key": "down",
+   "retry": 2,
+   "gap_s": 4,
+   "label": "06-down"
+  },
+  {
+   "key": "down",
+   "retry": 2,
+   "gap_s": 4,
+   "label": "07-down"
+  }
+ ]
+}

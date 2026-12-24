@@ -1,0 +1,154 @@
+{
+ "precapture": {
+  "cmd": "C:\\Users\\csp_9\\Documents\\deepseek-harness\\default-workspace\\tools-zig\\zig-wheel\\ziglang\\zig.exe cc -target aarch64-freestanding -Wno-invalid-command-line-argument -O2 -ffreestanding -fno-builtin -fno-stack-protector -fno-unwind-tables -fno-asynchronous-unwind-tables -mstrict-align -Wall -Wextra -Werror -Xclang -target-feature -Xclang -fp-armv8 -Xclang -target-feature -Xclang -neon -I C:\\Users\\csp_9\\Documents\\deepseek-harness\\default-workspace\\nikon-fw\\nfp\\NikonFirmwarePatch-main\\z8precapture -c C:\\Users\\csp_9\\Documents\\deepseek-harness\\default-workspace\\nikon-fw\\nfp\\NikonFirmwarePatch-main\\z8precapture\\firmware.c -o C:\\Users\\csp_9\\Documents\\deepseek-harness\\default-workspace\\nikon-fw\\port\\agents\\build\\precapture.o",
+  "flags": [
+   "-O2",
+   "-ffreestanding",
+   "-fno-builtin",
+   "-fno-stack-protector",
+   "-fno-unwind-tables",
+   "-fno-asynchronous-unwind-tables",
+   "-mstrict-align",
+   "-Wall",
+   "-Wextra",
+   "-Werror",
+   "-Xclang",
+   "-target-feature",
+   "-Xclang",
+   "-fp-armv8",
+   "-Xclang",
+   "-target-feature",
+   "-Xclang",
+   "-neon"
+  ],
+  "bytes": 33709,
+  "sha256": "dc1a879b6ef07ccc5adc061632c56c4ffcf63589d385aaf7ad852bffc47513ea",
+  "relocations": 46,
+  "symbols": 81,
+  "entry_va": "0x409f0000",
+  "end_va": "0x409f83ad",
+  "sections": [
+   {
+    "index": 7,
+    "name": ".text.entry",
+    "va": "0x409f0000",
+    "bytes": 52,
+    "executable": true
+   },
+   {
+    "index": 1,
+    "name": ".text",
+    "va": "0x409f0040",
+    "bytes": 32304,
+    "executable": true
+   },
+   {
+    "index": 3,
+    "name": ".text.hn5stub",
+    "va": "0x409f7e70",
+    "bytes": 32,
+    "executable": true
+   },
+   {
+    "index": 5,
+    "name": ".text.hn4stub",
+    "va": "0x409f7e90",
+    "bytes": 16,
+    "executable": true
+   },
+   {
+    "index": 9,
+    "name": ".rodata",
+    "va": "0x409f7ea0",
+    "bytes": 1251,
+    "executable": false
+   },
+   {
+    "index": 10,
+    "name": ".rodata.str1.1",
+    "va": "0x409f8390",
+    "bytes": 29,
+    "executable": false
+   }
+  ]
+ },
+ "precapture_literal": {
+  "cmd": "C:\\Users\\csp_9\\Documents\\deepseek-harness\\default-workspace\\tools-zig\\zig-wheel\\ziglang\\zig.exe cc -target aarch64-freestanding -Wno-invalid-command-line-argument -O2 -ffreestanding -fno-builtin -fno-stack-protector -fno-unwind-tables -fno-asynchronous-unwind-tables -mstrict-align -Wall -Wextra -Werror -mgeneral-regs-only -I C:\\Users\\csp_9\\Documents\\deepseek-harness\\default-workspace\\nikon-fw\\nfp\\NikonFirmwarePatch-main\\z8precapture -c C:\\Users\\csp_9\\Documents\\deepseek-harness\\default-workspace\\nikon-fw\\nfp\\NikonFirmwarePatch-main\\z8precapture\\firmware.c -o C:\\Users\\csp_9\\Documents\\deepseek-harness\\default-workspace\\nikon-fw\\port\\agents\\build\\precapture_literal.o",
+  "flags": [
+   "-O2",
+   "-ffreestanding",
+   "-fno-builtin",
+   "-fno-stack-protector",
+   "-fno-unwind-tables",
+   "-fno-asynchronous-unwind-tables",
+   "-mstrict-align",
+   "-Wall",
+   "-Wextra",
+   "-Werror",
+   "-mgeneral-regs-only"
+  ],
+  "bytes": 53683,
+  "sha256": "4b4caaa50db71521ff7c42c961d07a091200df07c9459b1be95c9a4f0d784f26",
+  "relocations": 92,
+  "symbols": 81,
+  "entry_va": "0x409f0000",
+  "end_va": "0x409fd1b3",
+  "sections": [
+   {
+    "index": 7,
+    "name": ".text.entry",
+    "va": "0x409f0000",
+    "bytes": 52,
+    "executable": true
+   },
+   {
+    "index": 1,
+    "name": ".text",
+    "va": "0x409f0040",
+    "bytes": 52076,
+    "executable": true
+   },
+   {
+    "index": 3,
+    "name": ".text.hn5stub",
+    "va": "0x409fcbb0",
+    "bytes": 32,
+    "executable": true
+   },
+   {
+    "index": 5,
+    "name": ".text.hn4stub",
+    "va": "0x409fcbd0",
+    "bytes": 16,
+    "executable": true
+   },
+   {
+    "index": 9,
+    "name": ".rodata.cst16",
+    "va": "0x409fcbe0",
+    "bytes": 96,
+    "executable": false
+   },
+   {
+    "index": 10,
+    "name": ".rodata.cst8",
+    "va": "0x409fcc40",
+    "bytes": 144,
+    "executable": false
+   },
+   {
+    "index": 11,
+    "name": ".rodata",
+    "va": "0x409fccd0",
+    "bytes": 1251,
+    "executable": false
+   }
+  ]
+ },
+ "reference": {
+  "precapture_json_bytes": 33117,
+  "precapture_json_sha256": "d71bffd5f64105eeda35d627c5f628dd4c9da6a976c3ba2de09667ea5e49e224",
+  "compiled_json_bytes": 33661,
+  "compiled_json_compiler": "Apple clang version 21.0.0 (clang-2100.1.1.101)"
+ }
+}

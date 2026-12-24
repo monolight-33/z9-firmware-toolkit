@@ -1,0 +1,40 @@
+{
+  "_comment": "Measured navigation recipes. 'evidence' names the run that proved the recipe on the emulator; 'unverified' means the action string is a hypothesis, never a result.",
+  "recipes": {
+    "photo/menu": {
+      "actions": "menu,menu,down*8,ok",
+      "note": "PHOTO shooting-menu prefix (capture-profile recipe)",
+      "evidence": "validated on every Z9 5.31/5.32 payload since 2026-11-11"
+    },
+    "photo/image_quality": {
+      "actions": "menu,menu,down*8,ok,up,ok",
+      "note": "Image quality item inside the PHOTO menu",
+      "evidence": "MVP plan, menu_dump value sequence recorded"
+    },
+    "photo/pixel_shift_subpage": {
+      "actions": "menu,menu,ok,down*4,ok",
+      "note": "Pixel shift merge sub-page (only on images that carry the injected row)",
+      "evidence": "stage2_b1 run 2026-11-16 13:32, frame md5 e54ee30fd7d05a35f97ed6eb799cdb1d"
+    },
+    "photo/pixel_shift_row0": {
+      "actions": "menu,menu,ok",
+      "note": "No-image row opened by the injected row (diagnostic only)",
+      "evidence": "v1-psctl agent, 2026-11-16"
+    },
+    "setup/camera_sounds": {
+      "actions": "menu*6,down*5,right,down*24,right",
+      "note": "Camera sounds page (card-WAV line placement)",
+      "evidence": "cardwav run 2026-11-16, screen 338ccea9 on return"
+    },
+    "video/menu": {
+      "actions": "menu,menu,menu,left,left,down,right",
+      "note": "VIDEO RECORDING MENU (needs the movie tab focus)",
+      "evidence": "integration v4 VFT walk 2026-11-15"
+    },
+    "video/file_type_rows": {
+      "actions": "menu,menu,menu,left,left,down,right,down*5,ok",
+      "note": "Video file type submenu opened (13e images: 17 rows incl. H.265 30%/20%); stock v3: 6 rows seen, no H.265 100%/60%/45%",
+      "evidence": "measured 2026-11-22: full1 payload 1fa1a746 and stock v3 payload d6920dff, runs logft-b / logft-c-stock, 15 distinct frame md5 each; down*4 lands on Destination, not this row (was down*2). See port/LOG_FILETYPE_SOAK.md"
+    }
+  }
+}

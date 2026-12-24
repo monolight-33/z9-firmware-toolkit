@@ -144,7 +144,9 @@ patches/manifest.json    版本/哈希/功能/验证/限制清单
 docs/STATUS.md           当前状态与回退
 docs/DELIVERY_FINAL35.md 详细交付说明与真机验证记录
 docs/PROGRESS_2026-12-22.md 公开进度表（逐项标注真机/离线/未生效）
-dev/                     开发资料包：base_v3 补丁、FINAL35 features、工具、地址映射、历史报告
+DEVELOPMENT.md           开发流程、功能源码索引、验证方法、失败教训
+dev/                     开发资料包：base_v3 补丁、FINAL35/FINAL40 实验 features、工具、地址映射、历史报告
+dev/src/                 功能源码与生成器（C/汇编/Python/qmenu/报告）
 ```
 
 ---
@@ -165,7 +167,19 @@ dev/                     开发资料包：base_v3 补丁、FINAL35 features、�
 - FINAL35：加入 ProRes LT/Proxy 行与当前行高亮；真机确认可选/高亮，H.265 10-bit、Log 三档、60%/20% 码率正常；Open Gate 未生效；ProRes LT/Proxy 只是封装标签。
 - FINAL36–38：HN35 缓冲满续拍、HN48 Detection 60/s、744 变体等仅静态/离线验证，未收入本工具。
 
-## 7. 许可与声明
+## 7. 开发资料与源码
+
+想自己复现、修改或继续移植，请看 **[DEVELOPMENT.md](DEVELOPMENT.md)**（完整开发流程）和 **[dev/README.md](dev/README.md)**（快速开始）。
+
+- 功能源码与生成器在 `dev/src/`：预拍摄 payload C 源码、Open Gate/H.265/ProRes/Log/AF 的生成脚本与报告、qmenu 自动化测试；目录说明见 [dev/src/README.md](dev/src/README.md)。
+- 实际应用的字节补丁在 `dev/features/final35/`；构建工具在 `dev/tools/`；地址/指针映射在 `dev/maps/`。
+- **Open Gate 实验修复**：`dev/features/final40_ogtest/`（qemu 已验证，真机待测；不随稳定工具分发），说明见 [dev/docs/OPEN_GATE_OGFIX_2026-12-23.md](dev/docs/OPEN_GATE_OGFIX_2026-12-23.md)。
+- 历史开发交接（地址/结构/失败记录最全）见 [dev/docs/HANDOFF_2026-12-22.md](dev/docs/HANDOFF_2026-12-22.md)。
+- 稳定版仍然只有一个：**FINAL35**；实验版只存在于 `dev/`，不会进入工具的发布产物。
+
+---
+
+## 8. 许可与声明
 
 - 代码/脚本/补丁：MIT（见 `LICENSE`）。
 - 本仓库不包含尼康固件；官方固件版权归尼康所有，请通过官方渠道获取。

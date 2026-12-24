@@ -1,0 +1,30 @@
+{
+  "name": "smoke",
+  "checks": [
+    {
+      "name": "engine-ran",
+      "expect": {
+        "result": "ok",
+        "frames_min": 2
+      }
+    },
+    {
+      "name": "panel-painted",
+      "expect": {
+        "painted_min": 20000
+      }
+    },
+    {
+      "name": "screens-differ",
+      "expect": {
+        "distinct_frames_min": 2
+      }
+    },
+    {
+      "name": "no-unmodeled-mmio",
+      "expect": {
+        "unmodeled_max": 0
+      }
+    }
+  ]
+}

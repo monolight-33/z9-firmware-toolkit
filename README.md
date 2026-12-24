@@ -145,6 +145,7 @@ docs/STATUS.md           当前状态与回退
 docs/DELIVERY_FINAL35.md 详细交付说明与真机验证记录
 docs/PROGRESS_2026-12-22.md 公开进度表（逐项标注真机/离线/未生效）
 DEVELOPMENT.md           开发流程、功能源码索引、验证方法、失败教训
+TOOLCHAIN.md             工具链/工作流一页纸（环境、工具、命令、实证）
 dev/                     开发资料包：base_v3 补丁、FINAL35/FINAL40 实验 features、工具、地址映射、历史报告
 dev/src/                 功能源码与生成器（C/汇编/Python/qmenu/报告）
 ```

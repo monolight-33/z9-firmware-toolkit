@@ -8,3 +8,4 @@
 - [../../docs/DELIVERY_FINAL35.md](../../docs/DELIVERY_FINAL35.md)：真机验证记录与限制
 - [../../docs/PROGRESS_2026-12-22.md](../../docs/PROGRESS_2026-12-22.md)：公开进度表（逐项标注真机/离线/未生效）
 - [../../DEVELOPMENT.md](../../DEVELOPMENT.md)：完整开发流程、源码索引、失败教训
+- [../../TOOLCHAIN.md](../../TOOLCHAIN.md)：工具链与工作流一页纸

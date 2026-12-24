@@ -37,7 +37,7 @@
 | `asm64.py` / `asmcave.py` / `audit_asm.py` | `dev/tools/`、`dev/src/features/og_slots/` | AArch64 机器码生成、cave 汇编与逐条审计 |
 | `z9pages.py` / `z9strings.py` | `dev/tools/` | 页面/状态表/菜单项分析；字符串池追加与语言表重定向 |
 | `qmenu.py` + `engine/z9menu.py` | `dev/src/qmenu/` | 驱动 z9-qemu：按键、截图、OCR、RAM 探针、输出 `menu_dump.json` |
-| `gh_decomp.py` | 本地 `D:\z9proj\nikon-fw\port\ghidra\`（尚未入库） | pyghidra 按 VA 反编译 eg payload |
+| `gh_decomp.py` | `dev/tools/` | pyghidra 按 VA 反编译 eg payload（raw AArch64，基址 `0x40160000`） |
 | `make_z9_source.py` / `retarget_build.py` / `toolchain_build.py` | `dev/src/payload/` | 把 Z8 预拍摄 C 源码地址重定位到 Z9，zig 编译/重定位生成 `precapture_z9.bin` |
 | 各功能生成器 | `dev/src/features/*/` | 见下表 |
 
@@ -112,6 +112,6 @@ python3 dev/src/qmenu/qmenu.py run --image out/Z_9_0532.bin --out /tmp/run1 \
 ## 7. 不在仓库里的东西
 
 - 官方/改版固件二进制（版权/体积原因）：官方 5.32、base v3、FINAL35、FINAL40_OGTEST、真机 MOV/NEF 样本均私下保存。
-- Ghidra 工程数据库与 `gh_decomp.py` 尚未入库（脚本可补传）；没有完整反编译源代码工程，仓库主要是补丁 + 地址/符号映射 + 生成器源码。
+- Ghidra 工程数据库（`.gpr`）不在仓库；`gh_decomp.py` 已收录在 `dev/tools/`。没有完整反编译源代码工程，仓库主要是补丁 + 地址/符号映射 + 生成器源码。
 - `dev/features/final35/13_af_models.json`、`14_qdata_models.json` 是等长替换的数据块（非源码）；生成脚本在 `dev/src/features/af_models/`。
 - 原作者机器绝对路径（`D:\z9proj\...`、`/root/...`）出现在部分脚本/报告中，复用前按本机路径调整。

@@ -144,6 +144,7 @@ patches/manifest.json    版本/哈希/功能/验证/限制清单
 docs/STATUS.md           当前状态与回退
 docs/DELIVERY_FINAL35.md 详细交付说明与真机验证记录
 docs/PROGRESS_2026-12-22.md 公开进度表（逐项标注真机/离线/未生效）
+docs/REAL_DEVICE_FREEZES.md 真机死机/冻结记录（操作步骤、现象、根因、来源）
 DEVELOPMENT.md           开发流程、功能源码索引、验证方法、失败教训
 TOOLCHAIN.md             工具链/工作流一页纸（环境、工具、命令、实证）
 dev/                     开发资料包：base_v3 补丁、FINAL35/FINAL40 实验 features、工具、地址映射、历史报告
@@ -167,6 +168,7 @@ dev/src/                 功能源码与生成器（C/汇编/Python/qmenu/报告
 - FINAL34：VFT 页不卡；选 ProRes LT 后高亮仍回 HQ。
 - FINAL35：加入 ProRes LT/Proxy 行与当前行高亮；真机确认可选/高亮，H.265 10-bit、Log 三档、60%/20% 码率正常；Open Gate 未生效；ProRes LT/Proxy 只是封装标签。
 - FINAL36–38：HN35 缓冲满续拍、HN48 Detection 60/s、744 变体等仅静态/离线验证，未收入本工具。
+- 完整真机死机/冻结记录（含操作步骤、现象、恢复方式、根因与来源）见 [docs/REAL_DEVICE_FREEZES.md](docs/REAL_DEVICE_FREEZES.md)。
 
 ## 7. 开发资料与源码
 

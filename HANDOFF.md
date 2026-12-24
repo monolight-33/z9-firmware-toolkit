@@ -56,7 +56,7 @@ python3 dev/tools/build_dev.py /path/Z_9_0532.bin --variant final40_ogtest --out
 
 - 官方固件 `Z_9_0532.bin` 及任何改版固件成品（base v3 / FINAL27_AF / FINAL35 / FINAL40_OGTEST 等）。
 - 真机拍摄的 MOV/NEF 样本。
-- Ghidra 工程数据库（`.gpr`）；`gh_decomp.py` 与关键函数地址列表见 TOOLCHAIN.md，可按需补传。
+- Ghidra 工程数据库（`.gpr`）不在包内；`gh_decomp.py` 已收录在 `dev/tools/`，关键函数地址列表见 TOOLCHAIN.md；真机死机记录见 `docs/REAL_DEVICE_FREEZES.md`。
 - GitHub token、本地绝对路径、临时构建产物。
 
 ## 当前验证状态（截至 2026-12-24）

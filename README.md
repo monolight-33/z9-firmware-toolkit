@@ -9,6 +9,15 @@
 
 仓库地址（不变）：<https://github.com/monolight-33/z9-firmware-toolkit>
 
+## 0. 新工具：Z9 功能自选打包工具 5.32（补丁版）
+
+- 源码/数据/文档：`custom-builder/`（不含官方固件）；公开补丁版下载：[Release custom-builder-5.32](https://github.com/monolight-33/z9-firmware-toolkit/releases/tag/custom-builder-5.32)
+- 可勾选 7 组功能：Open Gate 3:2、H.265 五档 + ProRes LT/Proxy 菜单、Log 三档、五类 AF、C15/C30 预拍、HN35 缓冲满续拍（实验）、HN48 Detection 60/s（实验）；默认勾选前五项，等价于 FINAL40_OGTEST。
+- 使用：自备官方 Z9 C5.32（`Z_9_0532.bin`，SHA-256 `2f13e75d38cd5b65da5b1f21a7828bc8a65ab17dc4c1b435b040ee62d2ed1d81`），双击 `run_gui.bat` 勾选后生成；输出的文件名仍为 `Z_9_0532.bin`，版本仍为 5.32。
+- 重要说明：**Log 写回（持久化）会导致无法回放视频**，本工具不提供该功能；H.265 新压缩比 100% / 60% / 45% / 30% / 20%（真机 8K30 10-bit 实测 60%≈225.41 Mbps、20%≈77.70 Mbps）；ProRes LT/Proxy 仅封装标签，真机码率仍约 910 Mbps；Open Gate 3:2 的 qemu 修复（FINAL40）真机尚未验证；FINAL41/42 也均未真机验证，请保留官方 C5.32 与 FINAL35 回退。
+- 公开补丁版不含官方固件；完整便携包（内置官方固件）仅本地使用，不上传 GitHub。
+- 已验证组合与限制见 `custom-builder/qmenu验证结果.md`；默认/FINAL41/FINAL42/ogonly/videoonly 等组合均已跑 qmenu，菜单/选择/重开高亮与对应构建一致。
+
 ---
 
 ## 1. FINAL35 是什么

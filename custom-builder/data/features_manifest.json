@@ -1,0 +1,104 @@
+[
+  {
+    "name": "01_og_slots_labels",
+    "entries": 5,
+    "bytes": 380486,
+    "source": "features\\final35\\01_og_slots_labels.json"
+  },
+  {
+    "name": "02_og_dyn_hdr",
+    "entries": 2,
+    "bytes": 92,
+    "source": "features\\final35\\02_og_dyn_hdr.json"
+  },
+  {
+    "name": "03_og_slots",
+    "entries": 21,
+    "bytes": 1592,
+    "source": "features\\final35\\03_og_slots.json"
+  },
+  {
+    "name": "04_og_slots_hdr7",
+    "entries": 2,
+    "bytes": 36,
+    "source": "features\\final35\\04_og_slots_hdr7.json"
+  },
+  {
+    "name": "05_og_slots_menu_fix",
+    "entries": 7,
+    "bytes": 6472,
+    "source": "features\\final40_ogtest\\05_og_slots_menu.json"
+  },
+  {
+    "name": "06_h265_prores_vft34",
+    "entries": 17,
+    "bytes": 15508,
+    "source": "features\\final35\\06_h265_prores_vft34.json"
+  },
+  {
+    "name": "07_log_tone",
+    "entries": 28,
+    "bytes": 11216,
+    "source": "features\\final35\\07_log_tone.json"
+  },
+  {
+    "name": "08_prores_core",
+    "entries": 10,
+    "bytes": 576,
+    "source": "features\\final35\\08_prores_core.json"
+  },
+  {
+    "name": "09_prores_ui_row",
+    "entries": 3,
+    "bytes": 208,
+    "source": "features\\final35\\09_prores_ui_row.json"
+  },
+  {
+    "name": "10_flash_fix_b3",
+    "entries": 2,
+    "bytes": 484,
+    "source": "features\\final35\\10_flash_fix_b3.json"
+  },
+  {
+    "name": "11_nraw41k32_safe",
+    "entries": 165,
+    "bytes": 2298,
+    "source": "features\\final35\\11_nraw41k32_safe.json"
+  },
+  {
+    "name": "12_k41_32_delta",
+    "entries": 38,
+    "bytes": 594,
+    "source": "features\\final35\\12_k41_32_delta.json"
+  },
+  {
+    "name": "13_af_models",
+    "entries": 5,
+    "bytes": 6681042,
+    "source": "features\\final35\\13_af_models.json"
+  },
+  {
+    "name": "14_qdata_models",
+    "entries": 2,
+    "bytes": 2126136,
+    "source": "features\\final35\\14_qdata_models.json"
+  },
+  {
+    "name": "15_og_scan",
+    "entries": 6,
+    "bytes": 80,
+    "source": "features\\final40_ogtest\\15_og_scan.json"
+  },
+  {
+    "name": "hn35_buffer_full",
+    "entries": 5,
+    "bytes": 448,
+    "source": "features\\final41\\hn35_buffer_full.json"
+  },
+  {
+    "name": "hn48_det60_gated",
+    "entries": 2,
+    "bytes": 364,
+    "source": "features\\final41\\hn48_det60_gated.json"
+  }
+]

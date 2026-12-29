@@ -4,7 +4,8 @@
 
 ![stable](https://img.shields.io/badge/stable-FINAL35-brightgreen) ![base](https://img.shields.io/badge/base-Z9%20C5.32-blue) ![license](https://img.shields.io/badge/license-MIT-green)
 
-> 本仓库只保留一个版本：**FINAL35**。工具只分发差异补丁（patch）与脚本，**不包含、不分发任何尼康固件代码**；需要你自备官方 Z9 5.32 固件（见 [使用说明.md](使用说明.md)）。
+> 本仓库只保留**打包工具**与发布补丁：FINAL35 稳定版工具 + 功能自选打包工具 `custom-builder/`。工具只分发差异补丁（patch）与脚本，**不包含、不分发任何尼康固件代码**；需要你自备官方 Z9 5.32 固件（见 [使用说明.md](使用说明.md)）。
+> 开发过程、源码、阶段成果与验证记录已移至开发版仓库：[monolight-33/z9-firmware-dev](https://github.com/monolight-33/z9-firmware-dev)。
 > 官方固件版权归尼康所有；刷机有风险，请保留官方固件用于回退。
 
 仓库地址（不变）：<https://github.com/monolight-33/z9-firmware-toolkit>
@@ -16,7 +17,7 @@
 - 使用：自备官方 Z9 C5.32（`Z_9_0532.bin`，SHA-256 `2f13e75d38cd5b65da5b1f21a7828bc8a65ab17dc4c1b435b040ee62d2ed1d81`），双击 `run_gui.bat` 勾选后生成；输出的文件名仍为 `Z_9_0532.bin`，版本仍为 5.32。
 - 重要说明：**Log 写回（持久化）会导致无法回放视频**，本工具不提供该功能；H.265 新压缩比 100% / 60% / 45% / 30% / 20%（真机 8K30 10-bit 实测 60%≈225.41 Mbps、20%≈77.70 Mbps）；ProRes LT/Proxy 仅封装标签，真机码率仍约 910 Mbps；Open Gate 3:2 的 qemu 修复（FINAL40）真机尚未验证；FINAL41/42 也均未真机验证，请保留官方 C5.32 与 FINAL35 回退。
 - 公开补丁版不含官方固件；完整便携包（内置官方固件）仅本地使用，不上传 GitHub。
-- 已验证组合与限制见 `custom-builder/qmenu验证结果.md`；默认/FINAL41/FINAL42/ogonly/videoonly 等组合均已跑 qmenu，菜单/选择/重开高亮与对应构建一致。
+- 已验证组合与限制见开发版仓库 [`custom-builder/qmenu验证结果.md`](https://github.com/monolight-33/z9-firmware-dev/blob/main/custom-builder/qmenu验证结果.md)；默认/FINAL41/FINAL42/ogonly/videoonly 等组合均已跑 qmenu，菜单/选择/重开高亮与对应构建一致。
 
 ---
 
@@ -150,14 +151,8 @@ run_gui.bat              双击启动 Windows GUI
 tools/z9patch.ps1        PowerShell 补丁核心（纯 .NET）
 patches/final35.patch.gz 官方 5.32 → FINAL35 差异补丁（只含新字节）
 patches/manifest.json    版本/哈希/功能/验证/限制清单
-docs/STATUS.md           当前状态与回退
-docs/DELIVERY_FINAL35.md 详细交付说明与真机验证记录
-docs/PROGRESS_2026-12-22.md 公开进度表（逐项标注真机/离线/未生效）
-docs/REAL_DEVICE_FREEZES.md 真机死机/冻结记录（操作步骤、现象、根因、来源）
-DEVELOPMENT.md           开发流程、功能源码索引、验证方法、失败教训
-TOOLCHAIN.md             工具链/工作流一页纸（环境、工具、命令、实证）
-dev/                     开发资料包：base_v3 补丁、FINAL35/FINAL40 实验 features、工具、地址映射、历史报告
-dev/src/                 功能源码与生成器（C/汇编/Python/qmenu/报告）
+custom-builder/          功能自选打包工具（GUI/引擎/数据/使用说明）
+（开发资料 docs/、dev/、DEVELOPMENT.md、TOOLCHAIN.md、HANDOFF.md 已移至开发版仓库）
 ```
 
 ---
@@ -168,30 +163,17 @@ dev/src/                 功能源码与生成器（C/汇编/Python/qmenu/报告
 2. 或刷回旧版已验证基线 **FINAL27_AF**（镜像在本地归档；不在本仓库分发）。
 3. 刷机中途不要断电；保留官方固件与读卡器。
 
-## 6. 历史与失败记录
+## 6. 开发版仓库（开发过程与阶段成果）
 
-- FINAL29：动态标签 S_LABEL 破坏调用者 x0 → VFT / Frame size 真机冻结。
-- FINAL30：去掉 S_LABEL + H.265 当前行钩子后，Video file type 页恢复不卡。
-- FINAL32/33：ProRes 自建子页 + 关闭刷新序列 → 录制规格冻结；FINAL32 移除 ProRes 子页，FINAL33 曾把 ProRes 行放回 VFT 但仍冻结。
-- FINAL29–33：Log 持久化 text_w 占位地址未替换 → 空指针读，VFT 冻结；FINAL34 移除持久化后 VFT 页真机确认不卡。
-- FINAL34：VFT 页不卡；选 ProRes LT 后高亮仍回 HQ。
-- FINAL35：加入 ProRes LT/Proxy 行与当前行高亮；真机确认可选/高亮，H.265 10-bit、Log 三档、60%/20% 码率正常；Open Gate 未生效；ProRes LT/Proxy 只是封装标签。
-- FINAL36–38：HN35 缓冲满续拍、HN48 Detection 60/s、744 变体等仅静态/离线验证，未收入本工具。
-- 完整真机死机/冻结记录（含操作步骤、现象、恢复方式、根因与来源）见 [docs/REAL_DEVICE_FREEZES.md](docs/REAL_DEVICE_FREEZES.md)。
+开发过程、源码/生成器、地址映射、全部历史报告、真机冻结记录、qmenu 验证截图以及阶段版本（FINAL40_OGTEST / FINAL41 / FINAL42）都在另一个仓库：
 
-## 7. 开发资料与源码
+**https://github.com/monolight-33/z9-firmware-dev**
 
-想自己复现、修改或继续移植，请看 **[DEVELOPMENT.md](DEVELOPMENT.md)**（完整开发流程）和 **[dev/README.md](dev/README.md)**（快速开始）。
-
-- 功能源码与生成器在 `dev/src/`：预拍摄 payload C 源码、Open Gate/H.265/ProRes/Log/AF 的生成脚本与报告、qmenu 自动化测试；目录说明见 [dev/src/README.md](dev/src/README.md)。
-- 实际应用的字节补丁在 `dev/features/final35/`；构建工具在 `dev/tools/`；地址/指针映射在 `dev/maps/`。
-- **Open Gate 实验修复**：`dev/features/final40_ogtest/`（qemu 已验证，真机待测；不随稳定工具分发），说明见 [dev/docs/OPEN_GATE_OGFIX_2026-12-23.md](dev/docs/OPEN_GATE_OGFIX_2026-12-23.md)。
-- 历史开发交接（地址/结构/失败记录最全）见 [dev/docs/HANDOFF_2026-12-22.md](dev/docs/HANDOFF_2026-12-22.md)。
-- 稳定版仍然只有一个：**FINAL35**；实验版只存在于 `dev/`，不会进入工具的发布产物。
+本仓库只保留打包工具（FINAL35 稳定版工具、功能自选打包工具 `custom-builder/`）及其补丁数据。
 
 ---
 
-## 8. 许可与声明
+## 7. 许可与声明
 
 - 代码/脚本/补丁：MIT（见 `LICENSE`）。
 - 本仓库不包含尼康固件；官方固件版权归尼康所有，请通过官方渠道获取。

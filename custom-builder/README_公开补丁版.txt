@@ -6,7 +6,7 @@
 1. 解压本包；
 2. 将官方 Z_9_0532.bin 放到 Z9_Custom_Builder_5.32\official\ 目录（或启动界面后点“选择原厂固件...”选择）；
 3. 双击 run_gui.bat，勾选功能，点“生成并校验”；
-4. 输出 out\Z_9_0532.bin（版本保持 5.32），详见 使用说明.txt 与 qmenu验证结果.md。
+4. 输出 out\Z_9_0532.bin（版本保持 5.32），详见 使用说明.txt；验证记录见开发版仓库 https://github.com/monolight-33/z9-firmware-dev 。
 
 官方 Z9 C5.32 校验值：
   大小 101,846,611 字节

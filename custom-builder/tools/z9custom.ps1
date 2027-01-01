@@ -55,6 +55,11 @@ public static class Z9CustomEngine {
         for (int i = 0; i < b.Length; i++) sb.Append(b[i].ToString("x2"));
         return sb.ToString();
     }
+    static bool BytesEqual(byte[] a, byte[] b) {
+        if (a.Length != b.Length) return false;
+        for (int i = 0; i < a.Length; i++) if (a[i] != b[i]) return false;
+        return true;
+    }
 
     static uint ReadBE32(byte[] b, int o) {
         return ((uint)b[o] << 24) | ((uint)b[o + 1] << 16) | ((uint)b[o + 2] << 8) | (uint)b[o + 3];
@@ -89,6 +94,110 @@ public static class Z9CustomEngine {
         public string Name;
         public int Start;
         public int Length;
+    }
+
+    class PatchEntry {
+        public int Off;
+        public int FeatureIndex;
+        public string FeatureName;
+        public byte[] Data;
+    }
+
+    const long EgVaBase = 0x40160000;
+    const int ForbiddenEgStart = 0xAA0000;    // VA 0x40C00000
+    const int ForbiddenEgEnd = 0x114817C;    // VA 0x412A817C, inclusive
+    // base_v3 container SHA-256 (official C5.32 + base_v3.patch.gz); pins the
+    // base patch content without shipping a hash list for the patch itself.
+    const string BaseV3Sha256 = "34ada2fefc7d0e3f311d08ab4695168b24457eaddd1a7b211d0954056246edc2";
+    // Cold-start copy-bound sites (eg offsets). CA8/CAC are live code, never written.
+    // Asset convergence note (W3-Q6): assets 01_og_slots_labels[0..1] and
+    // 07_log_tone[26..27] BOTH write the lifted pair at CA0/CA4. The duplication
+    // is declared intentional (same-value redundancy); the engine below is the
+    // single authority -- every write at these sites is validated and the final
+    // lifted state is asserted before Reseal, so neither asset is load-bearing.
+    static readonly long[] CbOff = new long[] { 0x1029CA0, 0x1029CA4 };
+    static readonly uint[] CbLift = new uint[] { 0xD2800008, 0xF2A81808 };        // -> 0x40C00000
+    static readonly uint[] CbOldOfficial = new uint[] { 0xD284AE08, 0xF2A81188 };
+    static readonly uint[] CbOldBaseV3 = new uint[] { 0xD29F2008, 0xF2A81188 };
+    // Allow-list for writes into the forbidden VA window 0x40C00000..0x412A817C,
+    // excluding the copy-bound sites. Format per entry: eg_off_hex:len:old_hex:new_hex
+    // Generated from dev/tools/forbidden_whitelist.json (gen_forbidden_whitelist.py);
+    // W9 tests/check_whitelist_sync.py asserts this blob matches the JSON table.
+    const string ForbiddenWlBlob = "bc08b8:4:3f0d0071:3f110071|bc08ec:4:3f0d0071:3f110071|bc08c0:8:0aec9fd20a3fa8f2:0aa080d2ea15a8f2|bc08f4:8:0ae89fd20a3fa8f2:0aa880d2ea15a8f2|bc0798:4:0a3880d2:0a0080d2|bc07a0:4:2a3fa8f2:ea15a8f2|bc09c4:4:0a3880d2:0a0080d2|bc09cc:4:2a3fa8f2:ea15a8f2|bc0914:4:084d0011:08590011|bc0940:4:09690011:09750011|bc0950:4:087d0011:08890011|bc0960:4:09990011:09a50011|fbc454:4:10c50039:8728df17|fc3148:4:14c92391:560ddf17|fc3314:4:0001098b:fb0cdf17|fbf8ec:4:0b250b9b:9d1bdf17|fbec4c:4:a0390c9b:dd1edf17|b8b6d8:4:1f00086b:aa32f997|b8b6dc:4:21070054:20070034|b900c8:4:c6d6ff97:de1ff997|bc07e4:4:680a00f9:475ef897|e24218:4:275b0094:0ad1e997|e2437c:4:e0110094:c1d0e997|e24278:4:00013fd6:25d1e997|e2428c:4:00013fd6:20d1e997|f9fd98:4:42ffff97:9ae2e397";
+    // The 17 pinned asset names (must match data/features_manifest.json exactly).
+    static readonly string[] ExpectedAssets = new string[] {
+        "01_og_slots_labels","02_og_dyn_hdr","03_og_slots","04_og_slots_hdr7","05_og_slots_menu_fix",
+        "06_h265_prores_vft34","07_log_tone","08_prores_core","09_prores_ui_row","10_flash_fix_b3",
+        "11_nraw41k32_safe","12_k41_32_delta","13_af_models","14_qdata_models","15_og_scan",
+        "hn35_buffer_full","hn48_det60_gated"
+    };
+
+    class WlEntry {
+        public int Off;
+        public byte[] Old;
+        public byte[] New;
+    }
+
+    static Dictionary<long, WlEntry> ParseWhitelist() {
+        Dictionary<long, WlEntry> d = new Dictionary<long, WlEntry>();
+        foreach (string rec in ForbiddenWlBlob.Split('|')) {
+            string[] p = rec.Split(':');
+            WlEntry e = new WlEntry();
+            e.Off = Convert.ToInt32(p[0], 16);
+            int ln = Convert.ToInt32(p[1], 16);
+            e.Old = HexToBytes(p[2]);
+            e.New = HexToBytes(p[3]);
+            if (e.Old.Length != ln || e.New.Length != ln) throw new Exception("白名单表内部错误: " + rec);
+            d[(long)e.Off] = e;
+        }
+        return d;
+    }
+
+    // Engine-level manifest validation: the manifest must exist, list exactly the
+    // 17 known assets (no missing/dup/unknown), carry a 64-hex sha256 per entry
+    // (plus optional byte size), and every listed asset file must match its
+    // recorded size/hash. Runs inside Build() so direct engine callers are
+    // validated too (W3-Q5).
+    static Dictionary<string, string> ValidateAssetManifest(string dataDir) {
+        string mp = Path.Combine(dataDir, "features_manifest.json");
+        if (!File.Exists(mp)) throw new Exception("缺少资产清单: " + mp);
+        object parsed;
+        try {
+            System.Web.Script.Serialization.JavaScriptSerializer js =
+                new System.Web.Script.Serialization.JavaScriptSerializer();
+            js.MaxJsonLength = 16 * 1024 * 1024;
+            parsed = js.DeserializeObject(File.ReadAllText(mp, Encoding.UTF8));
+        } catch (Exception ex) { throw new Exception("资产清单无法解析: " + ex.Message); }
+        object[] items = parsed as object[];
+        if (items == null) throw new Exception("资产清单格式无效(应为数组)");
+        if (items.Length != ExpectedAssets.Length)
+            throw new Exception(String.Format("资产清单条目数不符: {0} != {1}", items.Length, ExpectedAssets.Length));
+        Dictionary<string, string> shaByName = new Dictionary<string, string>();
+        foreach (object o in items) {
+            Dictionary<string, object> it = o as Dictionary<string, object>;
+            if (it == null) throw new Exception("资产清单条目格式无效");
+            string name = it.ContainsKey("name") ? Convert.ToString(it["name"]) : "";
+            if (String.IsNullOrWhiteSpace(name)) throw new Exception("资产清单存在空名称");
+            if (shaByName.ContainsKey(name)) throw new Exception("资产清单名称重复: " + name);
+            if (Array.IndexOf(ExpectedAssets, name) < 0) throw new Exception("资产清单包含未知资产: " + name);
+            string sha = it.ContainsKey("sha256") ? Convert.ToString(it["sha256"]).ToLowerInvariant() : "";
+            if (!System.Text.RegularExpressions.Regex.IsMatch(sha, "^[0-9a-f]{64}$"))
+                throw new Exception("资产清单缺少合法 sha256: " + name);
+            string fp = Path.Combine(Path.Combine(dataDir, "features"), name + ".z9f");
+            if (!File.Exists(fp)) throw new Exception("缺少功能资产: " + fp);
+            if (it.ContainsKey("bytes") && it["bytes"] != null) {
+                long want = Convert.ToInt64(it["bytes"]);
+                long got = new FileInfo(fp).Length;
+                if (want != got) throw new Exception(String.Format("资产大小不符: {0} manifest={1} actual={2}", name, want, got));
+            }
+            string actual = Sha256Hex(File.ReadAllBytes(fp));
+            if (actual != sha)
+                throw new Exception(String.Format("资产 SHA-256 不符: {0} manifest={1} actual={2}", name, sha, actual));
+            shaByName[name] = sha;
+        }
+        foreach (string n in ExpectedAssets)
+            if (!shaByName.ContainsKey(n)) throw new Exception("资产清单缺少条目: " + n);
+        return shaByName;
     }
 
     static byte[] DecryptOrEncrypt(byte[] input) {
@@ -183,12 +292,20 @@ public static class Z9CustomEngine {
         Buffer.BlockCopy(sig, 0, plain, 0, 20);
     }
 
-    public static Z9CustomBuildInfo Build(string officialPath, string outPath, string basePatchPath, string[] featurePaths) {
+    public static Z9CustomBuildInfo Build(string officialPath, string outPath, string basePatchPath, string[] featurePaths, string dataDir) {
+        if (String.IsNullOrEmpty(dataDir)) throw new Exception("引擎要求显式 dataDir(含 features_manifest.json 与 features\\)，拒绝未经清单校验的构建");
         if (!File.Exists(officialPath)) throw new Exception("找不到官方固件文件");
+        // 1) engine-level manifest validation (anti-bypass: runs for ALL callers)
+        Dictionary<string, string> manifest = ValidateAssetManifest(dataDir);
         byte[] raw = File.ReadAllBytes(officialPath);
         if (raw.Length != OfficialSize) throw new Exception("官方固件大小不符: " + raw.Length + " B (应为 " + OfficialSize + ")");
         if (Sha256Hex(raw) != OfficialSha256) throw new Exception("官方固件 SHA-256 不符，请确认是官方 Z9 C5.32 Z_9_0532.bin");
-        if (!string.IsNullOrEmpty(basePatchPath)) raw = ApplyBasePatch(raw, basePatchPath);
+        if (!string.IsNullOrEmpty(basePatchPath)) {
+            raw = ApplyBasePatch(raw, basePatchPath);
+            string b3 = Sha256Hex(raw);
+            if (b3 != BaseV3Sha256)
+                throw new Exception("base_v3 底座哈希不符: " + b3 + " (应为 " + BaseV3Sha256 + ")");
+        }
         byte[] plain = DecryptOrEncrypt(raw);
         int bodyLen;
         List<ModuleInfo> mods = ParseModules(plain, out bodyLen);
@@ -200,28 +317,114 @@ public static class Z9CustomEngine {
         if (eg == null) throw new Exception("找不到 eg 模块");
         int egStart = 0x20 + eg.Start;
         int egLen = eg.Length - 2;
+        // pristine snapshot of the whole image for whitelist old-byte checks
+        byte[] plainOrig = (byte[])plain.Clone();
+        Dictionary<long, WlEntry> whitelist = ParseWhitelist();
         int totalEntries = 0;
         long changed = 0;
+        List<PatchEntry> applied = new List<PatchEntry>();
         for (int fi = 0; fi < featurePaths.Length; fi++) {
             string fp = featurePaths[fi];
             if (!File.Exists(fp)) throw new Exception("找不到功能文件: " + Path.GetFileName(fp));
+            // every applied asset must be one of the 17 manifest-pinned assets,
+            // and its content must match the pinned hash (anti-swap)
+            string stem = Path.GetFileNameWithoutExtension(fp);
+            if (!manifest.ContainsKey(stem)) throw new Exception("功能资产不在清单内(拒绝未登记资产): " + Path.GetFileName(fp));
             byte[] fb = File.ReadAllBytes(fp);
+            if (Sha256Hex(fb) != manifest[stem]) throw new Exception("功能资产与清单哈希不符: " + Path.GetFileName(fp));
             if (fb.Length < 8 || Encoding.ASCII.GetString(fb, 0, 4) != "Z9F1")
                 throw new Exception("功能文件格式无效: " + Path.GetFileName(fp));
             uint n = ReadLE32(fb, 4);
             int pos = 8;
+            string featureName = Path.GetFileName(fp);
             for (uint j = 0; j < n; j++) {
-                if (pos + 8 > fb.Length) throw new Exception("功能文件截断: " + Path.GetFileName(fp));
+                if (pos + 8 > fb.Length) throw new Exception("功能文件截断: " + featureName);
                 uint off = ReadLE32(fb, pos); pos += 4;
                 uint len = ReadLE32(fb, pos); pos += 4;
-                if (pos + (int)len > fb.Length) throw new Exception("功能条目截断: " + Path.GetFileName(fp));
-                if ((ulong)off + len > (ulong)egLen) throw new Exception("功能写入越界: " + Path.GetFileName(fp));
-                Buffer.BlockCopy(fb, pos, plain, egStart + (int)off, (int)len);
+                if (pos + (int)len > fb.Length) throw new Exception("功能条目截断: " + featureName);
+                if ((ulong)off + len > (ulong)egLen) throw new Exception("功能写入越界: " + featureName);
+                byte[] entryData = new byte[len];
+                if (len != 0) Buffer.BlockCopy(fb, pos, entryData, 0, (int)len);
+
+                long vaStart = EgVaBase + (long)off;
+                long vaEnd = vaStart + (long)len - 1;
+                if (len != 0 && vaEnd >= 0x40C00000L && vaStart <= 0x412A817CL) {
+                    int cbIdx = (off == (uint)CbOff[0]) ? 0 : (off == (uint)CbOff[1]) ? 1 : -1;
+                    if (cbIdx >= 0) {
+                        // copy-bound explicit exemption: only the lifted word may be
+                        // written, and only over a known old state
+                        // (official pair / base_v3 pair / already-lifted pair).
+                        if (len != 4) throw new Exception("copy-bound 站点只接受 4 字节写入: " + featureName);
+                        uint newW = ReadLE32(entryData, 0);
+                        uint oldW = ReadLE32(plain, egStart + (int)off);
+                        if (newW != CbLift[cbIdx])
+                            throw new Exception(String.Format(
+                                "copy-bound 站点 eg+0x{0:X} 只能写入提升值 0x{1:X8}，实际 0x{2:X8} ({3})",
+                                CbOff[cbIdx], CbLift[cbIdx], newW, featureName));
+                        if (oldW != CbOldOfficial[cbIdx] && oldW != CbOldBaseV3[cbIdx] && oldW != CbLift[cbIdx])
+                            throw new Exception(String.Format(
+                                "copy-bound 站点 eg+0x{0:X} 旧值未知: 0x{1:X8} ({2})",
+                                CbOff[cbIdx], oldW, featureName));
+                    } else {
+                        WlEntry we;
+                        bool ok = whitelist.TryGetValue((long)off, out we)
+                                  && we.New.Length == (int)len && BytesEqual(we.New, entryData);
+                        if (!ok) {
+                            bool anyOldNonZero = false;
+                            for (int k = 0; k < (int)len; k++) {
+                                if (plain[egStart + (int)off + k] != 0) { anyOldNonZero = true; break; }
+                            }
+                            if (!anyOldNonZero)
+                                throw new Exception(String.Format(
+                                    "禁区注入: {0} eg+0x{1:X} VA 0x{2:X} len {3} 目标全零 (禁区 VA 0x40C00000..0x412A817C)",
+                                    featureName, off, vaStart, len));
+                            throw new Exception(String.Format(
+                                "禁区写入未登记: {0} eg+0x{1:X} VA 0x{2:X} len {3} 不在白名单 (禁区 VA 0x40C00000..0x412A817C)",
+                                featureName, off, vaStart, len));
+                        }
+                        for (int k = 0; k < (int)len; k++) {
+                            if (plainOrig[egStart + (int)off + k] != we.Old[k])
+                                throw new Exception(String.Format(
+                                    "禁区白名单旧字节不符: {0} eg+0x{1:X} VA 0x{2:X} (底座镜像不匹配?)",
+                                    featureName, off, vaStart));
+                        }
+                    }
+                }
+
+                for (int pi = 0; pi < applied.Count; pi++) {
+                    PatchEntry prev = applied[pi];
+                    long prevEnd = (long)prev.Off + (long)prev.Data.Length;
+                    long curEnd = (long)off + (long)len;
+                    if ((long)off < prevEnd && (long)prev.Off < curEnd) {
+                        int lo = (int)Math.Max((long)off, (long)prev.Off);
+                        int hi = (int)Math.Min(curEnd, prevEnd);
+                        for (int k = lo; k < hi; k++) {
+                            if (entryData[k - (int)off] != prev.Data[k - prev.Off]) {
+                                throw new Exception(String.Format(
+                                    "功能重叠冲突: VA 0x{0:X} ({1} 与 {2}); 同一字节值不同",
+                                    EgVaBase + k, featureName, prev.FeatureName));
+                            }
+                        }
+                    }
+                }
+
+                if (len != 0) Buffer.BlockCopy(entryData, 0, plain, egStart + (int)off, (int)len);
+                PatchEntry cur = new PatchEntry();
+                cur.Off = (int)off; cur.FeatureIndex = fi; cur.FeatureName = featureName; cur.Data = entryData;
+                applied.Add(cur);
                 pos += (int)len;
                 changed += len;
                 totalEntries++;
             }
         }
+        // copy-bound engine-level guarantee: the lift must have happened via the
+        // pinned assets; otherwise refuse to emit an image with a stale bound.
+        uint ca0 = ReadLE32(plain, egStart + (int)CbOff[0]);
+        uint ca4 = ReadLE32(plain, egStart + (int)CbOff[1]);
+        if (ca0 != CbLift[0] || ca4 != CbLift[1])
+            throw new Exception(String.Format(
+                "copy-bound 未提升: eg+0x1029CA0/CA4 = 0x{0:X8}/0x{1:X8} (应为 0x{2:X8}/0x{3:X8}；功能 01_og_slots_labels 必须包含提升条目)",
+                ca0, ca4, CbLift[0], CbLift[1]));
         Reseal(plain, mods, bodyLen);
         byte[] cipher = DecryptOrEncrypt(plain);
         string tmp = outPath + ".tmp-" + Guid.NewGuid().ToString("N");
@@ -242,7 +445,7 @@ public static class Z9CustomEngine {
     }
 }
 
-'@ -ReferencedAssemblies System.IO.Compression
+'@ -ReferencedAssemblies System.IO.Compression, System.Web.Extensions
 }
 $script:Z9Order = @(
   '01_og_slots_labels','02_og_dyn_hdr','03_og_slots','04_og_slots_hdr7','05_og_slots_menu_fix',
@@ -274,11 +477,56 @@ function Expand-Z9CustomPlan {
   foreach ($n in $script:Z9Order) { if ($names -contains $n) { $p = Join-Path (Join-Path $DataDir 'features') ($n + '.z9f'); if (-not (Test-Path -LiteralPath $p)) { throw ('缺少功能资产: ' + $p) }; $files += $p; $ordered += $n } }
   return [pscustomobject]@{ Selected = $sel; FeatureNames = $ordered; FeatureFiles = $files; BasePatch = $basePatch }
 }
+function Get-Z9FileSha256Hex {
+  param([string]$Path)
+  $sha = [System.Security.Cryptography.SHA256]::Create()
+  try {
+    $fs = [System.IO.File]::Open($Path, [System.IO.FileMode]::Open, [System.IO.FileAccess]::Read, [System.IO.FileShare]::Read)
+    try { $hash = $sha.ComputeHash($fs) } finally { $fs.Dispose() }
+    return ([System.BitConverter]::ToString($hash) -replace '-', '').ToLowerInvariant()
+  } finally { $sha.Dispose() }
+}
+function Assert-Z9AssetManifest {
+  param([string]$DataDir)
+  $manifestPath = Join-Path $DataDir 'features_manifest.json'
+  if (-not (Test-Path -LiteralPath $manifestPath -PathType Leaf)) { throw ('缺少资产清单: ' + $manifestPath) }
+  try {
+    $items = Get-Content -LiteralPath $manifestPath -Raw -Encoding UTF8 | ConvertFrom-Json
+    $items = @($items)
+  }
+  catch { throw ('资产清单无法解析: ' + $_.Exception.Message) }
+  if ($items.Count -ne $script:Z9Order.Count) { throw ('资产清单条目数不符: ' + $items.Count + ' != ' + $script:Z9Order.Count) }
+  $seen = @{}
+  foreach ($item in $items) {
+    $name = [string]$item.name
+    if ([string]::IsNullOrWhiteSpace($name)) { throw '资产清单存在空名称' }
+    if ($seen.ContainsKey($name)) { throw ('资产清单名称重复: ' + $name) }
+    if (-not ($script:Z9Order -contains $name)) { throw ('资产清单包含未知资产: ' + $name) }
+    $expectedHash = ([string]$item.sha256).ToLowerInvariant()
+    if ($expectedHash -notmatch '^[0-9a-f]{64}$') { throw ('资产清单缺少合法 sha256: ' + $name) }
+    $fp = Join-Path (Join-Path $DataDir 'features') ($name + '.z9f')
+    if (-not (Test-Path -LiteralPath $fp -PathType Leaf)) { throw ('缺少功能资产: ' + $fp) }
+    $actualLen = (Get-Item -LiteralPath $fp).Length
+    if ($null -ne $item.bytes -and [long]$item.bytes -ne $actualLen) {
+      throw ('资产大小不符: ' + $name + ' manifest=' + $item.bytes + ' actual=' + $actualLen)
+    }
+    $actualHash = Get-Z9FileSha256Hex -Path $fp
+    if ($actualHash -ne $expectedHash) {
+      throw ('资产 SHA-256 不符: ' + $name + ' manifest=' + $expectedHash + ' actual=' + $actualHash)
+    }
+    $seen[$name] = $true
+  }
+  foreach ($name in $script:Z9Order) {
+    if (-not $seen.ContainsKey($name)) { throw ('资产清单缺少条目: ' + $name) }
+  }
+  return $items
+}
 function Build-Z9Custom {
   param([string]$OfficialPath, [string]$OutPath, [string[]]$Features, [string]$DataDir = '')
   if (-not $DataDir) { $DataDir = Join-Path (Split-Path -Parent $PSScriptRoot) 'data' }
   $plan = Expand-Z9CustomPlan -Keys $Features -DataDir $DataDir
+  [void](Assert-Z9AssetManifest -DataDir $DataDir)   # wrapper-layer early check; the engine re-validates
   $outDir = Split-Path -Parent $OutPath; if ($outDir -and -not (Test-Path -LiteralPath $outDir)) { New-Item -ItemType Directory -Path $outDir -Force | Out-Null }
-  $info = [Z9CustomEngine]::Build($OfficialPath, $OutPath, $plan.BasePatch, $plan.FeatureFiles)
+  $info = [Z9CustomEngine]::Build($OfficialPath, $OutPath, $plan.BasePatch, $plan.FeatureFiles, $DataDir)
   return [pscustomobject]@{ Info = $info; Plan = $plan }
 }

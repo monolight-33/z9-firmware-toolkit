@@ -3,102 +3,119 @@
     "name": "01_og_slots_labels",
     "entries": 5,
     "bytes": 380486,
+    "sha256": "54f69df0d5a0d03f3865b78309f98885c443ad3d10ea490ce8bea980cc49afa6",
     "source": "features\\final35\\01_og_slots_labels.json"
   },
   {
     "name": "02_og_dyn_hdr",
     "entries": 2,
     "bytes": 92,
+    "sha256": "5309a48b274cf6075bd179b9d5349d487e3d49084e3259017200d302e92c7b0d",
     "source": "features\\final35\\02_og_dyn_hdr.json"
   },
   {
     "name": "03_og_slots",
     "entries": 21,
     "bytes": 1592,
+    "sha256": "ee8a3bf1a7133e8ee5ac2cf056e90f823894d6e10f53170a9fcd9af27c18ccd7",
     "source": "features\\final35\\03_og_slots.json"
   },
   {
     "name": "04_og_slots_hdr7",
     "entries": 2,
     "bytes": 36,
+    "sha256": "24073d77a36030dcc7e5ae72e5772b2e42dd66dc73489c6a98352ca8a83ae4e7",
     "source": "features\\final35\\04_og_slots_hdr7.json"
   },
   {
     "name": "05_og_slots_menu_fix",
     "entries": 7,
     "bytes": 6472,
+    "sha256": "4343672b202a3561e6002609b947b2ae320092905a1a04102b429c4670af08a2",
     "source": "features\\final40_ogtest\\05_og_slots_menu.json"
   },
   {
     "name": "06_h265_prores_vft34",
     "entries": 17,
     "bytes": 15508,
+    "sha256": "51a69a2205ed539180f32e52604f284a67f17d30340fe12335f67dcf3685d1d7",
     "source": "features\\final35\\06_h265_prores_vft34.json"
   },
   {
     "name": "07_log_tone",
     "entries": 28,
     "bytes": 11216,
+    "sha256": "a2849767cfd2a2b99b6006b23bc0ed2935c21f23f1d7fdb9de7b8c13afde6269",
     "source": "features\\final35\\07_log_tone.json"
   },
   {
     "name": "08_prores_core",
     "entries": 10,
     "bytes": 576,
+    "sha256": "0eae58f0c09dc0dfe3e0f305e496793267eeafb659437bd86fc252c583d22662",
     "source": "features\\final35\\08_prores_core.json"
   },
   {
     "name": "09_prores_ui_row",
     "entries": 3,
     "bytes": 208,
+    "sha256": "ddaa4f62e449b9b42f835ae1dfa5c64b794f1f9c12a251fbd6e87eaaf0014e4d",
     "source": "features\\final35\\09_prores_ui_row.json"
   },
   {
     "name": "10_flash_fix_b3",
     "entries": 2,
     "bytes": 484,
+    "sha256": "44ca57fa568122eeee97914d53c1aa70d290565289abcc8ae10742057ed5077b",
     "source": "features\\final35\\10_flash_fix_b3.json"
   },
   {
     "name": "11_nraw41k32_safe",
     "entries": 165,
     "bytes": 2298,
+    "sha256": "a3e689cc742b86af394e6af5974384b514e22c7e05384dc0affab7449065e127",
     "source": "features\\final35\\11_nraw41k32_safe.json"
   },
   {
     "name": "12_k41_32_delta",
     "entries": 38,
     "bytes": 594,
+    "sha256": "12467fcba9fd12bea8b0fe1353ce0bcdb5dd22ceb64b773950a15ac2261cf0e1",
     "source": "features\\final35\\12_k41_32_delta.json"
   },
   {
     "name": "13_af_models",
     "entries": 5,
     "bytes": 6681042,
+    "sha256": "a36147e30fe956ddce488b625f3b18f85232f5a94b8ad523071d9a0e8fe6804d",
     "source": "features\\final35\\13_af_models.json"
   },
   {
     "name": "14_qdata_models",
     "entries": 2,
     "bytes": 2126136,
+    "sha256": "1d53ce43b07a0f12e01b54d088ee81646d64076a0b22ac1995c33d31a24efc48",
     "source": "features\\final35\\14_qdata_models.json"
   },
   {
     "name": "15_og_scan",
     "entries": 6,
     "bytes": 80,
+    "sha256": "3aecca77d81f2cc1c5d9d6e91d77f56ad8de3873191ee914f0f23ff7d1012039",
     "source": "features\\final40_ogtest\\15_og_scan.json"
   },
   {
     "name": "hn35_buffer_full",
     "entries": 5,
     "bytes": 448,
+    "sha256": "ae106da66460d54ef6b4c6d91aa6dab91a5226b3db2292182d0b15736992f5b9",
     "source": "features\\final41\\hn35_buffer_full.json"
   },
   {
     "name": "hn48_det60_gated",
     "entries": 2,
     "bytes": 364,
+    "sha256": "fad565c7122f53fb005fca9c60fff51029e2264587c1e0038553fb5ad357d91e",
     "source": "features\\final41\\hn48_det60_gated.json"
   }
 ]
